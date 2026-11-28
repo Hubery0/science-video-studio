@@ -7,6 +7,21 @@ description: 从选题到成片的竖屏短视频主力工作流：7 种叙事�
 
 把知识变成可看的画面，而不是把字幕做成幻灯片。这个 Skill 负责"怎么把一条竖屏视频做出来"：宿主 Agent 负责调研、编导、扩展组件与验收，随附 CLI 负责确定性的排版、配音、时间线、渲染与合成。
 
+## 用户说"我想做一条视频"时，先读这一节
+
+**人只说想做什么；检索、执行命令、落盘都是你的工作。** 不要让用户去敲 node。
+
+完整剧本在 `references/agent-playbook.md`，四步是：
+
+1. **检索**：`node <插件根目录>/engine/cli.mjs catalog --filter 赛博`
+   一次拿到风格（含版式与适用场景）、运镜（可直接粘的句子）、3D 素材、示例项目。
+2. **提问**：最多三个，一次问完——时长、观众、最想让人记住哪一句话。风格包、帧率、音效这些用默认值，不要问。
+3. **落盘**：`node <插件根目录>/engine/cli.mjs make "做一条 40 秒的赛博朋克视频，讲…"`
+   生成结构正确、运镜已定的项目 JSON，你只改 `heading` / `description` / `narration[].text`。
+4. **确认**：先 `--stills-only` 出静帧给用户看，确认后再 `--quality final` 出片。
+
+用户说法 → 风格包的映射见 `references/agent-playbook.md` 第 6 节；说"要高级一点"默认给 `atelier`，不要给赛博。
+
 ## 定位工具
 
 当前文件向上两级是插件根目录。调用 `<插件根目录>/engine/cli.mjs`，不要依赖用户工作目录，也不要只复制本文件而丢掉 `engine/`、`video/`、`styles/`、`examples/` 与 `package.json`。

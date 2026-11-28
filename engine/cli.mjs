@@ -18,6 +18,7 @@ import {composeShot, remotionSnippet, MOVES, STYLE_IDS as MOTION_STYLES} from '.
 import {synthSfx, wavFromSamples, SFX_PRESETS} from './sfx.mjs';
 import {detectEnvironment, installBlender, environmentAdvice} from './setup_env.mjs';
 import {makeProject, parsePrompt} from './make.mjs';
+import {buildCatalog, filterCatalog} from './catalog.mjs';
 
 /** fps 参数做一次范围保护，避免用户传 0 或 999 */
 const pickFps = values => {
@@ -301,7 +302,7 @@ async function batch(manifest, options) {
 
 try {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
-    runtime: {type: 'string'}, model: {type: 'string'}, blender: {type: 'string'}, browser: {type: 'string'}, quality: {type: 'string'}, style: {type: 'string'}, output: {type: 'string'}, scene: {type: 'string'}, mute: {type: 'boolean'}, 'prepare-only': {type: 'boolean'}, 'stills-only': {type: 'boolean'}, 'dry-run': {type: 'boolean'}, 'axes': {type: 'string'}, 'duration': {type: 'string'}, 'limit': {type: 'string'}, 'tag': {type: 'string'}, 'search': {type: 'string'}, 'executor': {type: 'string'}, 'only': {type: 'string'}, 'bpm': {type: 'string'}, 'preset': {type: 'string'}, 'styles': {type: 'string'}, 'all': {type: 'boolean'}, 'move': {type: 'string'}, 'speed': {type: 'string'}, 'size': {type: 'string'}, 'transition': {type: 'string'}, 'list': {type: 'boolean'}, 'kind': {type: 'string'}, 'install': {type: 'boolean'}, 'prompt': {type: 'string'}, 'blender-version': {type: 'string'}, help: {type: 'boolean'},
+    runtime: {type: 'string'}, model: {type: 'string'}, blender: {type: 'string'}, browser: {type: 'string'}, quality: {type: 'string'}, style: {type: 'string'}, output: {type: 'string'}, scene: {type: 'string'}, mute: {type: 'boolean'}, 'prepare-only': {type: 'boolean'}, 'stills-only': {type: 'boolean'}, 'dry-run': {type: 'boolean'}, 'axes': {type: 'string'}, 'duration': {type: 'string'}, 'limit': {type: 'string'}, 'tag': {type: 'string'}, 'search': {type: 'string'}, 'executor': {type: 'string'}, 'only': {type: 'string'}, 'bpm': {type: 'string'}, 'preset': {type: 'string'}, 'styles': {type: 'string'}, 'all': {type: 'boolean'}, 'move': {type: 'string'}, 'speed': {type: 'string'}, 'size': {type: 'string'}, 'transition': {type: 'string'}, 'list': {type: 'boolean'}, 'kind': {type: 'string'}, 'install': {type: 'boolean'}, 'prompt': {type: 'string'}, 'blender-version': {type: 'string'}, 'filter': {type: 'string'}, help: {type: 'boolean'},
   }});
   const [command, second, third] = positionals;
   if (values['dry-run'] && !['batch', 'produce'].includes(command)) throw new Error('--dry-run 仅用于 batch 或 produce');
@@ -419,6 +420,21 @@ try {
     await saveJson(path.join(directory, 'generation-report.json'), result);
     emit(result);
     if (!result.ok || !verify.ok) process.exitCode = 1;
+  } else if (command === 'catalog') {
+    // 供 AI 检索的能力目录：风格 / 运镜 / 素材 / 命令一次拿全
+    const catalog = await buildCatalog({root});
+    const result = values.filter ? filterCatalog(catalog, values.filter) : catalog;
+    emit({
+      ok: true,
+      filter: values.filter ?? null,
+      counts: {
+        styles: result.styles.length,
+        moves: result.moves.length,
+        plates: result.plates.length,
+        examples: result.examples.length,
+      },
+      ...result,
+    });
   } else if (command === 'setup') {
     // 一条命令装环境：默认只体检，--install 尝试自动安装
     const report = await detectEnvironment({root});

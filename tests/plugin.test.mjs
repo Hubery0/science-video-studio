@@ -23,7 +23,7 @@ test('plugin manifest matches source directory and has no phantom components', a
     'engine/narration_profiles.mjs', 'engine/speech_models.mjs', 'engine/measurement.mjs',
     'engine/styles.mjs', 'engine/modes.mjs', 'engine/grammar.mjs', 'engine/beats.mjs',
     'engine/deliver.mjs', 'engine/genvideo.mjs', 'engine/reference.mjs', 'engine/variants.mjs',
-    'engine/executors.mjs', 'engine/illustration.mjs', 'engine/allocation.mjs', 'engine/music.mjs', 'engine/promptcard.mjs', 'engine/art-cyberpunk.mjs', 'engine/art-ink.mjs', 'engine/art-pixel.mjs', 'engine/art-print.mjs', 'engine/art-anime.mjs', 'engine/art-scenes.mjs', 'engine/gallery.mjs', 'engine/motion_vocab.mjs', 'engine/sfx.mjs', 'engine/setup_env.mjs', 'engine/make.mjs', 'engine/safe_area.mjs',
+    'engine/executors.mjs', 'engine/illustration.mjs', 'engine/allocation.mjs', 'engine/music.mjs', 'engine/promptcard.mjs', 'engine/art-cyberpunk.mjs', 'engine/art-ink.mjs', 'engine/art-pixel.mjs', 'engine/art-print.mjs', 'engine/art-anime.mjs', 'engine/art-scenes.mjs', 'engine/gallery.mjs', 'engine/motion_vocab.mjs', 'engine/sfx.mjs', 'engine/setup_env.mjs', 'engine/make.mjs', 'engine/catalog.mjs', 'engine/safe_area.mjs',
     'styles/packs.mjs',
     'video/kit/index.ts', 'video/kit/theme.ts', 'video/kit/layout.ts', 'video/kit/caption.tsx',
     'video/kit/chrome.tsx', 'video/kit/text.tsx', 'video/kit/texture.tsx', 'video/kit/entrance.ts',

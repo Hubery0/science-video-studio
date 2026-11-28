@@ -332,3 +332,24 @@ test('自然语言可解析成风格 / 模式 / 时长', () => {
   assert.equal(project.style.pack, 'cyberpunk');
   assert.ok(project.scenes.every(scene => scene.direction.action.length > 0), '每个镜头都要有运镜描述');
 });
+
+import {buildCatalog, filterCatalog} from '../engine/catalog.mjs';
+
+test('能力目录可被关键词检索', async () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const catalog = await buildCatalog({root});
+  assert.ok(catalog.styles.length >= 40, '风格包应全部出现在目录里');
+  assert.ok(catalog.moves.length >= 15, '运镜条目应完整');
+  assert.ok(catalog.commands.length > 0);
+
+  const cyber = filterCatalog(catalog, '赛博');
+  assert.ok(cyber.styles.some(s => s.id === 'cyberpunk'), '搜"赛博"应命中 cyberpunk');
+  const ink = filterCatalog(catalog, '水墨');
+  assert.ok(ink.styles.some(s => s.id === 'ink-wash'), '搜"水墨"应命中 ink-wash');
+  const plate = filterCatalog(catalog, '隧');
+  assert.ok(plate.plates.length >= 1, '搜"隧"应命中 3D 素材');
+  for (const style of catalog.styles) {
+    assert.ok(style.archetype, `${style.id} 缺少版式`);
+    assert.ok(style.layoutHint, `${style.id} 缺少版式说明`);
+  }
+});

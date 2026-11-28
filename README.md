@@ -1,6 +1,11 @@
 # 科学视频工坊 · Science Video Studio
 
-用代码生成竖屏讲解视频：**风格卡库 + 运镜词库 + 3D 素材 + 音效混音**，一条命令出片。
+用代码生成竖屏讲解视频：**风格卡库 + 运镜词库 + 3D 素材 + 音效混音**。
+
+> **这是个给 AI 用的技能。** 你不需要记命令，只要说想要什么：
+> 「做一条 40 秒的赛博朋克视频，讲清楚短视频前三秒为什么重要」
+> AI 会自动检索本项目的风格/运镜/素材，问你三个关键问题，然后出静帧给你确认，最后出片。
+> 人只负责回答问题和看结果；命令由 AI 执行。
 
 为抖音/竖屏短视频设计（1080×1920），也支持横屏。所有画面由代码绘制或 Blender 程序化渲染，不依赖任何素材网站。
 
@@ -39,6 +44,16 @@ node engine/cli.mjs render examples/pirates.json --stills-only --output output/s
 产出的 mp4 在 `output/demo/<时间戳>/`，同目录还有 `delivery.json`（时长、帧数、响度、检查项）。
 
 ---
+
+## 给 AI 的三件入口
+
+| 你要做的 | AI 会执行的 |
+|---|---|
+| 问"有什么风格" | `node engine/cli.mjs catalog --filter 赛博` |
+| 说"我想做…" | 检索 → 提三个问题 → `make` 生成骨架 → 填文案 → 出静帧确认 |
+| 说"看看某风格长什么样" | 打开 `gallery/index.html` |
+
+完整剧本在 `skills/create-science-video/references/agent-playbook.md`。
 
 ## 一条命令装环境
 
