@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "id": "plate-demo",
+  "title": "3D 背景板叠字验证",
+  "domain": "视觉测试",
+  "audience": "测试",
+  "mode": "essay",
+  "style": {
+    "pack": "dusk-teal",
+    "motion": "calm"
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "targetDurationSeconds": 4,
+  "voice": {
+    "mode": "none"
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontSize": 32
+  },
+  "sources": [
+    {
+      "id": "plate",
+      "title": "Blender 程序化素材",
+      "url": "https://example.com/plate",
+      "supports": "本项目自产素材，用于验证背景板叠字。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "plate",
+      "durationSeconds": 4,
+      "eyebrow": "3D 背景板",
+      "heading": "素材在下，字在上",
+      "emphasis": "字在上",
+      "description": "验证 media 类型能否当满幅背景，并保证标题可读。",
+      "keyPoints": [],
+      "caveat": "背景为 Blender 程序化渲染，非实拍。",
+      "sourceIds": [
+        "plate"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "scene",
+        "subject": "线框隧道",
+        "action": "固定机位缓慢推近，画面由全景收至近景，主体始终位于中心",
+        "takeaway": "3D 素材可以直接当背景板，文字压在上层"
+      },
+      "narration": [
+        {
+          "text": "背景素材在下，文字在上。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "plate"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "media",
+        "kind": "video",
+        "asset": "assets/wire-tunnel.mp4"
+      }
+    }
+  ]
+}

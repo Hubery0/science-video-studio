@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "id": "sky-is-not-blue",
+  "title": "天空为什么不是蓝的",
+  "domain": "光学",
+  "audience": "对日常现象好奇的普通观众",
+  "mode": "punch",
+  "style": {
+    "pack": "aurora",
+    "motion": "energetic"
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "timing": {
+    "bpm": 120,
+    "beatsPerBar": 4
+  },
+  "targetDurationSeconds": 23,
+  "voice": {
+    "mode": "none"
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontSize": 34
+  },
+  "creative": {
+    "route": "concept",
+    "subject": "天空的蓝",
+    "question": "天空为什么呈现蓝色，而不是紫色？",
+    "thesis": "蓝色不是太阳光里的一种成分，而是大气对短波更强的散射与视觉系统敏感度共同筛出的结果。",
+    "visualThread": "同一束阳光依次穿过大气、进入眼睛，颜色在两处被改变。",
+    "styleRules": [
+      "深空底 + 光束与粒子，每个镜头至少一个有体积的光源",
+      "标题压在画面上方，图形铺满全屏，不留给文字独占的版块",
+      "字幕落在竖屏安全带，不贴底"
+    ]
+  },
+  "sources": [
+    {
+      "id": "rayleigh",
+      "title": "Rayleigh scattering — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rayleigh_scattering",
+      "supports": "瑞利散射强度与波长的四次方成反比，短波散射更强。"
+    },
+    {
+      "id": "bluesky",
+      "title": "Diffuse sky radiation — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Diffuse_sky_radiation",
+      "supports": "天空的漫射辐射以短波为主，因此肉眼呈蓝；人眼对紫光敏感度较低。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSeconds": 2,
+      "eyebrow": "先说结论",
+      "heading": "天空本来不该是蓝的",
+      "emphasis": "不该",
+      "description": "太阳光是白色的，里面没有一种颜色叫蓝。",
+      "keyPoints": [],
+      "caveat": "程序化示意动画，非实拍",
+      "sourceIds": ["rayleigh"],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "hook",
+        "subject": "白光从太阳射向地面",
+        "action": "光柱向画面下方延伸，星尘缓慢漂移",
+        "takeaway": "蓝不是阳光自带的成分"
+      },
+      "narration": [
+        {"text": "你抬头看到的蓝，其实是个意外。", "evidence": {"kind": "question", "sourceIds": []}},
+        {"text": "太阳光里，没有一种颜色叫蓝。", "evidence": {"kind": "fact", "sourceIds": ["rayleigh"]}}
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {"kind": "sky", "top": "#050814", "bottom": "#16233d"},
+          {"kind": "particles", "count": 46, "color": "#e8f4ff", "size": 0.3, "speed": 0.25, "opacity": 0.5},
+          {"kind": "sun", "x": 0.5, "y": 0.34, "r": 0.075, "color": "#fff6d8", "glow": 0.9},
+          {"kind": "beam", "from": [0.5, 0.37], "to": [0.74, 0.97], "color": "#ffffff", "width": 1, "bend": 0.06}
+        ]
+      }
+    },
+    {
+      "id": "claim",
+      "durationSeconds": 4,
+      "eyebrow": "机制",
+      "heading": "蓝是被散射出来的",
+      "emphasis": "散射",
+      "description": "短波被空气分子抛向四面八方，长波继续直行。",
+      "keyPoints": [],
+      "caveat": "示意动画，比例非真实",
+      "sourceIds": ["rayleigh"],
+      "motion": "explode",
+      "anchor": "overlay",
+      "direction": {
+        "role": "claim",
+        "subject": "一束白光进入大气，短波四散",
+        "action": "主轴保持笔直，青蓝粒子从轴上被抛出",
+        "takeaway": "散射有选择性地偏向短波"
+      },
+      "narration": [
+        {"text": "空气分子把短波抛向四面八方。", "evidence": {"kind": "fact", "sourceIds": ["rayleigh"]}},
+        {"text": "红光波长长，更容易一路直穿。", "evidence": {"kind": "fact", "sourceIds": ["rayleigh"]}}
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {"kind": "sky", "top": "#050814", "bottom": "#0d1b30"},
+          {"kind": "sun", "x": 0.14, "y": 0.48, "r": 0.055, "color": "#fff1c9", "glow": 0.8},
+          {"kind": "beam", "from": [0.16, 0.5], "to": [0.95, 0.58], "color": "#fff1c9", "width": 0.9, "bend": 0.02},
+          {"kind": "scatter", "origin": [0.55, 0.55], "direction": [0.2, 0.15], "count": 46, "spread": 0.5, "color": "#59f5c4", "size": 0.42},
+          {"kind": "scatter", "origin": [0.74, 0.57], "direction": [0.2, 0.2], "count": 26, "spread": 0.4, "color": "#7b6bff", "size": 0.38}
+        ]
+      }
+    },
+    {
+      "id": "support",
+      "durationSeconds": 5,
+      "eyebrow": "数据",
+      "heading": "差四倍波长，差几十倍强度",
+      "emphasis": "四次方",
+      "description": "散射强度大致与波长的四次方成反比，这就是蓝光压倒红光的原因。",
+      "keyPoints": ["以 700nm 红光为 1", "400nm 紫光的相对散射接近 9.4"],
+      "caveat": "数值为瑞利散射近似，未计入气溶胶",
+      "sourceIds": ["rayleigh"],
+      "motion": "data",
+      "direction": {
+        "role": "support",
+        "subject": "四个波长的相对散射强度",
+        "action": "柱子由红到紫依次升高",
+        "takeaway": "短波散射强度远高于长波"
+      },
+      "narration": [
+        {"text": "散射强度和波长的四次方成反比。", "evidence": {"kind": "fact", "sourceIds": ["rayleigh"]}},
+        {"text": "波长差一点，强度就差好几倍。", "evidence": {"kind": "fact", "sourceIds": ["rayleigh"]}}
+      ],
+      "visual": {
+        "type": "chart",
+        "labels": ["红 700", "绿 550", "蓝 450", "紫 400"],
+        "values": [1, 2.6, 5.9, 9.4],
+        "unit": "相对值"
+      }
+    },
+    {
+      "id": "counter",
+      "durationSeconds": 5,
+      "eyebrow": "反直觉",
+      "heading": "那为什么不是紫色",
+      "emphasis": "紫色",
+      "description": "紫光散射更强，但太阳给的紫光少，眼睛也不敏感。",
+      "keyPoints": [],
+      "caveat": "人眼响应为近似描述，个体有差异",
+      "sourceIds": ["bluesky"],
+      "motion": "compare",
+      "anchor": "overlay",
+      "direction": {
+        "role": "counter",
+        "subject": "紫光与蓝光的散射粒子密度",
+        "action": "紫色粒子稀少，青蓝粒子密集",
+        "takeaway": "散射最强不等于看起来最亮"
+      },
+      "narration": [
+        {"text": "紫光散射更强，为什么看不到紫？", "evidence": {"kind": "question", "sourceIds": []}},
+        {"text": "太阳给的紫光少，眼睛也不敏感。", "evidence": {"kind": "fact", "sourceIds": ["bluesky"]}}
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {"kind": "sky", "top": "#0b0a1a", "bottom": "#1b1330"},
+          {"kind": "sun", "x": 0.5, "y": 0.4, "r": 0.08, "color": "#fff1c9", "glow": 0.75},
+          {"kind": "scatter", "origin": [0.5, 0.46], "direction": [0.1, 0.36], "count": 22, "spread": 0.42, "color": "#a58bff", "size": 0.4},
+          {"kind": "scatter", "origin": [0.5, 0.47], "direction": [0.05, 0.4], "count": 52, "spread": 0.5, "color": "#59f5c4", "size": 0.44}
+        ]
+      }
+    },
+    {
+      "id": "payoff",
+      "durationSeconds": 4,
+      "eyebrow": "带走一句",
+      "heading": "你看到的天空是筛出来的",
+      "emphasis": "筛",
+      "description": "散射在前，眼睛在后，两次筛选才拼出这天蓝。",
+      "keyPoints": [],
+      "caveat": "示意动画，非实拍",
+      "sourceIds": ["bluesky"],
+      "motion": "scale",
+      "anchor": "overlay",
+      "direction": {
+        "role": "payoff",
+        "subject": "被大气包裹的星球",
+        "action": "镜头缓慢推近，光环自转",
+        "takeaway": "颜色是过程的结果，不是光的标签"
+      },
+      "narration": [
+        {"text": "天空的颜色，是两次筛选的结果。", "evidence": {"kind": "fact", "sourceIds": ["bluesky"]}}
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {"kind": "sky", "top": "#04060f", "bottom": "#0b1830"},
+          {"kind": "particles", "count": 60, "color": "#e8f4ff", "size": 0.26, "speed": 0.2, "opacity": 0.45},
+          {"kind": "sphere", "x": 0.5, "y": 0.56, "r": 0.27, "color": "#1b3a63", "rim": "#7b6bff"},
+          {"kind": "ring", "x": 0.5, "y": 0.56, "r": 0.42, "color": "#59f5c4", "width": 0.28, "dash": 2}
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "durationSeconds": 3,
+      "eyebrow": "下一步",
+      "heading": "下次日落，看西边",
+      "emphasis": "日落",
+      "description": "光程变长，蓝被散尽，剩下的就是橘红。",
+      "keyPoints": [],
+      "caveat": "观察提示，不构成安全建议",
+      "sourceIds": ["rayleigh"],
+      "motion": "traverse",
+      "anchor": "overlay",
+      "direction": {
+        "role": "payoff",
+        "subject": "低角度的太阳与长光程",
+        "action": "太阳落到地平线附近，光带横贯画面",
+        "takeaway": "换个角度就能验证同一个机制"
+      },
+      "narration": [
+        {"text": "想看同一套机制，等一次日落。", "evidence": {"kind": "transition", "sourceIds": []}}
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {"kind": "sky", "top": "#1a0b2e", "bottom": "#ff8a3d"},
+          {"kind": "sun", "x": 0.5, "y": 0.6, "r": 0.1, "color": "#ffd9a0", "glow": 0.9},
+          {"kind": "ground", "y": 0.7, "color": "#120a16", "opacity": 0.95},
+          {"kind": "beam", "from": [0.1, 0.52], "to": [0.92, 0.56], "color": "#ffd9a0", "width": 0.9, "bend": -0.04}
+        ]
+      }
+    }
+  ]
+}

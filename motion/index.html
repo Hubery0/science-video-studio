@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运镜语言库 · Motion Library</title>
+<style>
+  :root{
+    --bg:#0B0B0C;--panel:#141416;--card:#191A1D;--line:#2A2A2E;
+    --ink:#F3F1EC;--dim:#8B8A85;--accent:#D97757;--cool:#7EA6C9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:9;background:rgba(11,11,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:16px 26px}
+  .bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  h1{font-size:15px;letter-spacing:4px;font-weight:600}
+  h1 b{color:var(--accent)}
+  .count{color:var(--dim);font-size:12px}
+  input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 13px;font-size:13px;outline:none}
+  input:focus{border-color:var(--accent)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1px solid var(--line);background:var(--panel);color:var(--dim);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
+  .chip[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+  main{padding:22px 26px 90px;max-width:1500px;margin:0 auto}
+
+  /* 镜头生成器 */
+  .maker{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:26px}
+  .maker h2{font-size:13px;letter-spacing:3px;color:var(--accent);margin-bottom:14px;font-weight:600}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  label{display:block;font-size:11px;letter-spacing:2px;color:var(--dim);margin-bottom:6px}
+  select,textarea{width:100%;background:#0E0E10;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 11px;font-size:13px;outline:none;font-family:inherit}
+  select:focus,textarea:focus{border-color:var(--accent)}
+  .out{margin-top:14px}
+  textarea{min-height:78px;resize:vertical;line-height:1.7;color:#CFCEC8}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  button.act{background:var(--accent);color:#1a0f0a;border:0;border-radius:9px;padding:9px 16px;font-size:12.5px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 16px;font-size:12.5px;cursor:pointer}
+  button.act:hover{filter:brightness(1.08)}
+
+  /* 卡片 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card:hover{border-color:#4a4a50}
+  .demo{position:relative;aspect-ratio:9/13;background:#0A0A0B;overflow:hidden}
+  .demo svg{position:absolute;inset:0;width:100%;height:100%}
+  .meta{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column;gap:6px;min-height:0}
+  .hint{color:#6E6D68;font-size:11px}
+  .card .copy{margin-top:auto}
+  .name{font-size:14px;font-weight:600;letter-spacing:1px}
+  .name small{color:var(--dim);font-weight:400;letter-spacing:0;margin-left:6px;font-size:11px}
+  .desc{color:var(--dim);font-size:12px;line-height:1.55}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .tag{font-size:10px;letter-spacing:1px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+  .prompt{background:#0E0E10;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:11.5px;line-height:1.6;color:#CFCEC8;margin-top:4px}
+  .card .copy{margin-top:8px;background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:7px;font-size:11.5px;cursor:pointer}
+  .card .copy:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* 动画关键帧：世界层反向运动 = 镜头运动 */
+  .world{transform-origin:50% 50%}
+  @keyframes push{from{transform:scale(1)}to{transform:scale(1.24)}}
+  @keyframes pull{from{transform:scale(1.24)}to{transform:scale(1)}}
+  @keyframes panL{from{transform:translateX(0)}to{transform:translateX(-78px)}}
+  @keyframes panR{from{transform:translateX(-78px)}to{transform:translateX(0)}}
+  @keyframes tiltUp{from{transform:translateY(52px)}to{transform:translateY(-34px)}}
+  @keyframes tiltDown{from{transform:translateY(-34px)}to{transform:translateY(52px)}}
+  @keyframes truck{from{transform:translateX(34px)}to{transform:translateX(-34px)}}
+  @keyframes crane{from{transform:translateY(70px) scale(1.12)}to{transform:translateY(-46px) scale(1)}}
+  @keyframes orbit{0%{transform:translateX(-52px) scale(1.08)}50%{transform:translateX(0) scale(1)}100%{transform:translateX(52px) scale(1.08)}}
+  @keyframes handheld{0%{transform:translate(0,0)}20%{transform:translate(1.4px,-1px)}40%{transform:translate(-1.2px,1.4px)}60%{transform:translate(1px,1.2px)}80%{transform:translate(-1.4px,-1px)}100%{transform:translate(0,0)}}
+  @keyframes dutch{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+  @keyframes rackFront{0%,38%{filter:blur(0)}62%,100%{filter:blur(4px)}}
+  @keyframes rackBack{0%,38%{filter:blur(4px)}62%,100%{filter:blur(0)}}
+  @keyframes dissolveA{0%,25%{opacity:1}65%,100%{opacity:0}}
+  @keyframes dissolveB{0%,25%{opacity:0}65%,100%{opacity:1}}
+  @keyframes wipe{0%,10%{clip-path:inset(0 100% 0 0)}70%,100%{clip-path:inset(0 0 0 0)}}
+  @keyframes jumpcut{0%,30%{transform:translateX(0)}31%,60%{transform:translateX(-30px)}61%,100%{transform:translateX(18px)}}
+  @keyframes crash{0%{transform:scale(2.6);opacity:0}35%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+  @keyframes whip{0%{transform:translateX(0);filter:blur(0)}45%{transform:translateX(-120px);filter:blur(6px)}55%{transform:translateX(120px);filter:blur(6px)}100%{transform:translateX(0);filter:blur(0)}}
+  @keyframes freeze{0%,45%{transform:scale(1)}46%,100%{transform:scale(1.02)}}
+  @keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .anim{animation-duration:3.2s;animation-iteration-count:infinite;animation-direction:alternate;animation-timing-function:ease-in-out}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>运镜语言库 <b>MOTION</b></h1>
+    <span class="count" id="count"></span>
+    <input id="q" type="search" placeholder="搜索：推近 / 手持 / 变焦 / 溶解 / 跟拍 / 荷兰角 …">
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <section class="maker">
+    <h2>镜头生成器 · 用下拉框拼出一句专业描述</h2>
+    <div class="fields">
+      <div><label>景别 SHOT SIZE</label><select id="f-size"></select></div>
+      <div><label>运镜 CAMERA</label><select id="f-move"></select></div>
+      <div><label>速度 SPEED</label><select id="f-speed">
+        <option value="缓慢">缓慢</option><option value="匀速" selected>匀速</option><option value="快速">快速</option>
+      </select></div>
+      <div><label>时长 DURATION</label><select id="f-dur">
+        <option>2 秒</option><option selected>4 秒</option><option>6 秒</option><option>8 秒</option>
+      </select></div>
+      <div><label>转场 TRANSITION</label><select id="f-trans"></select></div>
+      <div><label>风格 STYLE（决定缓动）</label><select id="f-style"></select></div>
+    </div>
+    <div class="out">
+      <textarea id="out" readonly></textarea>
+      <div class="row">
+        <button class="act" id="copy-out">复制描述</button>
+        <button class="ghost" id="copy-json">复制镜头 JSON</button>
+        <button class="ghost" id="copy-code">复制 Remotion 片段</button>
+        <button class="ghost" id="regen">重新组合</button>
+      </div>
+      <pre id="code" style="margin-top:12px;background:#0E0E10;border:1px solid #2A2A2E;border-radius:10px;padding:12px;font-size:11.5px;line-height:1.7;color:#CFCEC8;white-space:pre-wrap;overflow:auto"></pre>
+    </div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="maker" style="margin-top:26px">
+    <h2>怎么用这套词库</h2>
+    <div style="color:#8B8A85;font-size:12.5px;line-height:1.9">
+      1. 先用上面的<b>镜头生成器</b>拼出一句描述，粘进项目 JSON 的 <code style="color:#D97757">direction.action</code> 字段。<br>
+      2. 一个镜头只做<b>一件事</b>：要么动，要么不动。两个运动叠在一起，观众会看不清主体。<br>
+      3. <b>方向要连贯</b>：连续三个镜头都从左往右，第四个突然反向，会读成"对象变了"。<br>
+      4. <b>速度是情绪</b>：缓慢＝思考，匀速＝陈述，快速＝冲击。全片只用一种速度会平。<br>
+      5. 转场是<b>句读</b>：硬切＝逗号，溶解＝句号，划像＝分号。别每镜都换。
+    </div>
+  </section>
+</main>
+
+<script>
+/* ───────── 数据：每个条目 = 术语 + 何时用 + 参数 + 专业描述 ───────── */
+const SIZES = [
+  ['大远景', '环境为主，人只是点'],
+  ['远景', '看清全貌与位置关系'],
+  ['全景', '人物全身 + 环境'],
+  ['中景', '腰部以上，最接近日常视线'],
+  ['近景', '胸部以上，看表情'],
+  ['特写', '局部充满画面，强调细节'],
+  ['大特写', '只给一个细节，制造压迫'],
+];
+
+const MOVES = [
+  {id:'push-in', zh:'推近', en:'Push In', cat:'运镜', anim:'push 3.2s ease-in-out infinite alternate',
+   desc:'镜头向主体靠近。视线收拢，观众被"要求在意"。', when:'情绪升温、要人注意细节、结尾强调',
+   param:'每 2 秒推进 10–20%；超过 30% 会变成"冲"',
+   prompt:'固定机位缓慢推近，画面由全景收至近景，主体始终位于中心偏左三分线'},
+  {id:'pull-back', zh:'拉远', en:'Pull Back', cat:'运镜', anim:'pull 3.4s ease-in-out infinite alternate',
+   desc:'镜头远离主体，露出更多环境。常用于"揭示"与收尾。', when:'揭示环境、结尾留白、从细节抽离',
+   param:'起幅靠近、落幅留白；留白比例 40% 以上才有"松"感',
+   prompt:'缓慢拉远，从特写退到全景，主体渐小并落到画面下三分之一，四周露出环境'},
+  {id:'pan-lr', zh:'横摇', en:'Pan', cat:'运镜', anim:'panL 3.6s ease-in-out infinite alternate',
+   desc:'机位不动，镜头左右转。用来扫视空间或跟随。', when:'展示横向空间、跟人物走动、扫过信息',
+   param:'摇速 15–30°/秒；超过 60°/秒要接甩镜',
+   prompt:'机位固定，镜头从左向右匀速横摇，扫过整片空间，摇到右端时停在主体上'},
+  {id:'tilt', zh:'纵摇', en:'Tilt', cat:'运镜', anim:'tiltUp 3.6s ease-in-out infinite alternate',
+   desc:'镜头上下转。向上显高、向下显小。', when:'表现高度、从脚摇到头、揭示上方',
+   param:'幅度 20–45°；上摇配仰角更有"仰望感"',
+   prompt:'机位固定，镜头由下向上匀速纵摇，从细节摇到主体面部，结束时停住'},
+  {id:'truck', zh:'横移', en:'Truck / Tracking', cat:'运镜', anim:'truck 3.2s ease-in-out infinite alternate',
+   desc:'机位整体横移，前景与背景产生视差。', when:'跟拍行走、空间纵深展示',
+   param:'前景速度约为背景 2 倍，视差才明显',
+   prompt:'机位与主体同速横向移动，前景快速掠过、背景缓慢后移，主体保持画面同一位置'},
+  {id:'crane', zh:'升降', en:'Crane', cat:'运镜', anim:'crane 4s ease-in-out infinite alternate',
+   desc:'机位整体上下移动，常配俯仰。', when:'场次开头建立空间、结尾拉升收束',
+   param:'上升 1–2 米配 20° 下俯最稳',
+   prompt:'机位由低处缓慢升起，视角从平视转为轻微俯视，主体在画面中的占比逐渐变小'},
+  {id:'orbit', zh:'环绕', en:'Orbit', cat:'运镜', anim:'orbit 4.2s ease-in-out infinite alternate',
+   desc:'围绕主体转，背景流动。信息量大，慎用。', when:'高光时刻、展示立体主体',
+   param:'环绕 45–90° 足够；超过 180° 会晕',
+   prompt:'机位以主体为圆心缓慢环绕约 45 度，背景持续横向流动，主体保持居中'},
+  {id:'handheld', zh:'手持', en:'Handheld', cat:'运镜', anim:'handheld .5s steps(2,end) infinite',
+   desc:'轻微晃动，制造纪录感与不安。', when:'现场感、紧张、跟拍',
+   param:'位移 1–2px、频率 4–8Hz；超过就是"地震"',
+   prompt:'手持跟拍，画面有 1–2 像素的轻微抖动，随人物走动上下起伏'},
+  {id:'dutch', zh:'荷兰角', en:'Dutch Angle', cat:'角度', anim:'dutch 3.4s ease-in-out infinite alternate',
+   desc:'画面倾斜。制造失衡与不安。', when:'心理失衡、危险将至',
+   param:'倾斜 5–15°；超过 20° 变喜剧',
+   prompt:'画面整体倾斜约 10 度，地平线不再水平，人物保持竖直感'},
+  {id:'rack', zh:'变焦对焦', en:'Rack Focus', cat:'运镜', anim:'rackFront 3.6s ease-in-out infinite alternate',
+   desc:'焦点从一个物体移到另一个，不动机位。', when:'两个主体之间的注意力转移',
+   param:'转移 0.4–0.8 秒；太快会像故障',
+   prompt:'机位不动，焦点由前景缓缓移到背景主体，前景虚化、背景逐渐清晰'},
+  {id:'whip', zh:'甩镜', en:'Whip Pan', cat:'运镜', anim:'whip 1.8s ease-in-out infinite',
+   desc:'极快的横摇，画面糊成一片。', when:'快速切换场景、制造冲击',
+   param:'0.15–0.3 秒完成；必须带运动模糊',
+   prompt:'极速横摇，画面在 0.2 秒内被拖成横向模糊，落幅直接切到下一个场景'},
+  {id:'zoom', zh:'变焦', en:'Zoom', cat:'运镜', anim:'push 2.4s ease-in-out infinite alternate',
+   desc:'焦距变化，透视不变（与推近不同）。', when:'强调、复古感、电视播报',
+   param:'推与拉要成对使用；单独用显得廉价',
+   prompt:'机位不动，焦距由广角推到长焦，透视关系不变，只有主体变大'},
+  {id:'dolly-zoom', zh:'希区柯克变焦', en:'Dolly Zoom', cat:'运镜', anim:'orbit 3.6s ease-in-out infinite alternate',
+   desc:'机位前进同时缩小焦距，背景被"拉开"。', when:'世界观崩塌、眩晕',
+   param:'位移与焦距必须反向等量',
+   prompt:'机位前推的同时反向变焦，主体大小不变，背景透视被急剧拉伸'},
+  {id:'cut', zh:'硬切', en:'Cut', cat:'转场', anim:'jumpcut 2.6s steps(1,end) infinite',
+   desc:'直接切换，最干净也最常用。', when:'同场景推进、节奏加快',
+   param:'切口落在动作中段最自然',
+   prompt:'镜头直接切换，不加任何过渡，切口落在动作进行中'},
+  {id:'dissolve', zh:'溶解', en:'Dissolve', cat:'转场', anim:'dissolveA 3.6s ease-in-out infinite alternate',
+   desc:'两个画面交叠淡入淡出。', when:'时间流逝、情绪衔接',
+   param:'0.5–1.5 秒；超过 2 秒像回忆',
+   prompt:'前后两个镜头叠化 0.8 秒，前一个渐隐的同时后一个渐现'},
+  {id:'wipe', zh:'划像', en:'Wipe', cat:'转场', anim:'wipe 3.6s ease-in-out infinite alternate',
+   desc:'一个画面把另一个推开。', when:'对比、章节切换',
+   param:'方向要与画面运动方向一致',
+   prompt:'新画面从左侧边缘推入，把旧画面推到画面外，接缝处保持锐利'},
+  {id:'crash', zh:'冲击入画', en:'Crash In', cat:'节奏', anim:'crash 2.4s ease-out infinite',
+   desc:'画面从极小猛地放大，或从画外冲入。', when:'开场第一击、转折',
+   param:'0.2–0.35 秒；超过就拖',
+   prompt:'画面由极小瞬间放大到满幅，0.25 秒完成，伴随一次硬切音效'},
+  {id:'freeze', zh:'定格', en:'Freeze Frame', cat:'节奏', anim:'freeze 3s steps(1,end) infinite',
+   desc:'运动突然停住，时间被"钉住"。', when:'强调瞬间、结束',
+   param:'定格 0.8–1.5 秒；配文字最有效',
+   prompt:'运动到高潮时突然定格，画面静止 1 秒，仅字幕继续出现'},
+];
+
+/* ───────── 演示图：一小块世界 + 一个主体 ───────── */
+function demo(move){
+  const id = move.id;
+  const extra = id === 'rack'
+    ? `<g class="anim" style="animation-name:rackBack">${block(120, 92, 66, 46, '#7EA6C9')}</g>`
+    : '';
+  return `<svg viewBox="0 0 180 260" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1B2333"/><stop offset="100%" stop-color="#0C1018"/>
+      </linearGradient>
+    </defs>
+    <rect width="180" height="260" fill="url(#sky-${id})"/>
+    <g class="world anim" style="animation-name:${move.anim.split(' ')[0]}">
+      ${gridLines()}
+      ${block(30, 150, 120, 90, '#232A38')}
+      ${extra}
+      <g class="anim" style="animation-name:${id === 'rack' ? 'rackFront' : 'sway'};animation-duration:3.2s">
+        ${block(72, 108, 36, 52, '#D97757')}
+        <circle cx="90" cy="98" r="12" fill="#E8A65C"/>
+      </g>
+    </g>
+    <rect x="8" y="8" width="164" height="244" fill="none" stroke="#2A2A2E" stroke-width="1"/>
+    <text x="90" y="248" text-anchor="middle" font-size="9" fill="#4A4A50" font-family="monospace">${id.toUpperCase()}</text>
+  </svg>`;
+}
+
+function gridLines(){
+  let s = '';
+  for (let x = 0; x <= 180; x += 30) s += `<line x1="${x}" y1="0" x2="${x}" y2="260" stroke="#171B24" stroke-width="1"/>`;
+  for (let y = 0; y <= 260; y += 30) s += `<line x1="0" y1="${y}" x2="180" y2="${y}" stroke="#171B24" stroke-width="1"/>`;
+  return s;
+}
+
+function block(x, y, w, h, fill){
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="2"/>`;
+}
+
+/* ───────── 渲染 ───────── */
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+const q = document.getElementById('q');
+const cats = ['全部', ...new Set(MOVES.map(m => m.cat))];
+let activeCat = '全部';
+
+function renderChips(){
+  const box = document.getElementById('chips');
+  box.innerHTML = '';
+  cats.forEach(cat => {
+    const el = document.createElement('div');
+    el.className = 'chip';
+    el.textContent = cat;
+    el.setAttribute('aria-pressed', cat === activeCat);
+    el.onclick = () => { activeCat = cat; renderChips(); renderGrid(); };
+    box.appendChild(el);
+  });
+}
+
+function renderGrid(){
+  const needle = q.value.trim().toLowerCase();
+  const list = MOVES.filter(m => {
+    if (activeCat !== '全部' && m.cat !== activeCat) return false;
+    if (!needle) return true;
+    return [m.zh, m.en, m.cat, m.desc, m.when, m.prompt].join(' ').toLowerCase().includes(needle);
+  });
+  countEl.textContent = `${list.length} / ${MOVES.length}`;
+  grid.innerHTML = list.map((m, i) => `
+    <article class="card">
+      <div class="demo">${demo(m)}</div>
+      <div class="meta">
+        <div class="name">${m.zh}<small>${m.en}</small></div>
+        <div class="desc">${m.desc}<br><span class="hint">适合：${m.when}</span></div>
+        <div class="tags"><span class="tag">${m.cat}</span><span class="tag">${m.param.split('；')[0]}</span></div>
+        <div class="prompt">${m.prompt}</div>
+        <button class="copy" data-i="${i}">复制这句描述</button>
+      </div>
+    </article>`).join('')
+    .replace(/data-i="(\d+)"/g, (_, n) => `data-i="${list[Number(n)] ? list[Number(n)].id : ''}"`);
+
+  grid.querySelectorAll('.copy').forEach(btn => {
+    btn.onclick = async () => {
+      const move = MOVES.find(m => m.id === btn.dataset.i);
+      if (!move) return;
+      const ok = await copyText(move.prompt);
+      btn.textContent = ok ? '已复制 ✓' : '复制失败';
+      setTimeout(() => { btn.textContent = '复制这句描述'; }, 1200);
+    };
+  });
+}
+
+/* ───────── 镜头生成器 ───────── */
+const fSize = document.getElementById('f-size');
+const fMove = document.getElementById('f-move');
+const fSpeed = document.getElementById('f-speed');
+const fDur = document.getElementById('f-dur');
+const fTrans = document.getElementById('f-trans');
+const out = document.getElementById('out');
+
+SIZES.forEach(([name]) => fSize.add(new Option(name, name)));
+MOVES.filter(m => m.cat === '运镜').forEach(m => fMove.add(new Option(`${m.zh} ${m.en}`, m.id)));
+MOVES.filter(m => m.cat === '转场').forEach(m => fTrans.add(new Option(`${m.zh} ${m.en}`, m.id)));
+
+/* 风格 → 缓动：与 engine/motion_vocab.mjs 同源（改一处要同步另一处） */
+  const STYLE_EASE = {
+    'ink-wash':  {label:'水墨留白', tempo:1.8, easing:'Easing.bezier(0.22, 1, 0.36, 1)', amp:0.7, step:0, forbid:['whip','crash']},
+    'dusk-teal': {label:'电影青橙', tempo:1.4, easing:'Easing.bezier(0.33, 0, 0.67, 1)', amp:0.85, step:0, forbid:['crash']},
+    'cyberpunk': {label:'赛博朋克', tempo:0.7, easing:'Easing.out(Easing.back(1.4))', amp:1.3, step:0, forbid:[]},
+    'anime-cel': {label:'动漫赛璐璐', tempo:0.75, easing:'Easing.out(Easing.back(2))', amp:1.5, step:0, forbid:[]},
+    'pixel':     {label:'像素游戏', tempo:0.6, easing:'Easing.step0', amp:1, step:6, forbid:['orbit','dolly-zoom']},
+    'clay':      {label:'黏土定格', tempo:1.2, easing:'Easing.step0', amp:0.9, step:8, forbid:['whip']},
+    'risograph': {label:'丝网印刷', tempo:1, easing:'Easing.step0', amp:1, step:4, forbid:['orbit']},
+    'woodcut':   {label:'木刻版画', tempo:1.3, easing:'Easing.step0', amp:0.9, step:6, forbid:['whip','dolly-zoom']},
+    'atelier':   {label:'Claude 暖白', tempo:2.2, easing:'Easing.bezier(0.16, 1, 0.3, 1)', amp:0.4, step:0, forbid:['whip','orbit','dutch','crash','dolly-zoom']},
+    'default':   {label:'通用', tempo:1, easing:'Easing.inOut(Easing.ease)', amp:1, step:0, forbid:[]},
+  };
+  /* 运镜 → 幅度向量（scale / px / deg） */
+  const DELTA = {
+    'push-in':['scale',1,0.16], 'pull-back':['scale',1.16,-0.16], 'zoom':['scale',1,0.28],
+    'dolly-zoom':['scale',1,0.22], 'crash':['scale',2.4,-1.4],
+    'pan-lr':['x',0,-60], 'truck':['x',30,-30], 'orbit':['x',-50,50], 'whip':['x',0,-140],
+    'tilt':['y',40,-30], 'crane':['y',60,-40],
+    'dutch':['deg',-6,6], 'rack':['blur',0,4], 'handheld':['jitter',1.5,0],
+    'cut':['none',0,0], 'dissolve':['opacity',0,1], 'wipe':['clip',0,1], 'freeze':['none',0,0],
+  };
+
+  const fStyle = document.getElementById('f-style');
+  const codeEl = document.getElementById('code');
+  Object.entries(STYLE_EASE).forEach(([id, conf]) => fStyle.add(new Option(conf.label, id)));
+
+  function buildCode(){
+    const conf = STYLE_EASE[fStyle.value] || STYLE_EASE.default;
+    const move = MOVES.find(m => m.id === fMove.value);
+    const [kind, a, d] = DELTA[fMove.value] || DELTA['push-in'];
+    const seconds = parseFloat(fDur.value) * conf.tempo;
+    const frames = Math.round(seconds * 30);
+    const blocked = conf.forbid.includes(fMove.value);
+    const factor = blocked ? 0.4 : 1;
+    const delta = d * conf.amp * factor;
+    const lines = [
+      '// ' + move.zh + ' · ' + conf.label + ' · ' + frames + ' 帧（' + seconds.toFixed(1) + 's @30fps）' + (blocked ? '  ⚠ 该风格不建议用这个运镜' : ''),
+      "const p = interpolate(frame, [0, " + frames + "], [0, 1], {extrapolateRight: 'clamp'});",
+      conf.step > 0
+        ? 'const eased = Math.floor(p * ' + Math.max(2, Math.round(frames / conf.step)) + ') / ' + Math.max(2, Math.round(frames / conf.step)) + '; // ' + conf.step + ' 帧一档'
+        : 'const eased = interpolate(p, [0, 1], [0, 1], {easing: ' + conf.easing + '});',
+    ];
+    if (kind === 'scale') lines.push('const scale = ' + a + ' + ' + delta.toFixed(3) + ' * eased;');
+    else if (kind === 'x' || kind === 'y') lines.push('const shift = ' + a + ' + ' + delta.toFixed(3) + ' * eased; // ' + kind + ' 轴');
+    else if (kind === 'deg') lines.push('const deg = ' + a + ' + ' + delta.toFixed(3) + ' * eased;');
+    else if (kind === 'blur') lines.push('const blur = ' + a + ' + ' + delta.toFixed(3) + ' * eased;');
+    else if (kind === 'opacity') lines.push('const opacity = ' + a + ' + ' + delta.toFixed(3) + ' * eased;');
+    else if (kind === 'clip') lines.push('const pct = (' + a + ' + ' + delta.toFixed(3) + ' * eased) * 100; // clipPath inset');
+    else if (kind === 'jitter') lines.push('const jitter = Math.sin(frame * 1.7) * ' + a + ';');
+    else lines.push('// 无相机运动');
+    if (blocked) lines.push('// ' + conf.label + ' 不建议「' + move.zh + '」，幅度已压到 40%');
+    return lines.join('\n');
+  }
+
+  function compose(){
+  const move = MOVES.find(m => m.id === fMove.value);
+  const trans = MOVES.find(m => m.id === fTrans.value);
+  const lines = [
+    `【${fSize.value}】${fSpeed.value}${move.zh}，时长 ${fDur.value.replace(' ', '')}，${move.prompt}。`,
+    `【结尾】动作落定后停顿 0.4 秒，再${trans.zh === '硬切' ? '直接硬切' : `接 ${trans.zh}`}到下一镜。`,
+    `【约束】主体不离开安全区（上 13% / 下 22%），字幕在下方 26% 内，运动全片保持同一方向感。`,
+    `【风格】${(STYLE_EASE[fStyle.value] || STYLE_EASE.default).label}：缓动 ${(STYLE_EASE[fStyle.value] || STYLE_EASE.default).easing}，幅度倍率 ${(STYLE_EASE[fStyle.value] || STYLE_EASE.default).amp}。`,
+  ];
+  out.value = lines.join('\n');
+  codeEl.textContent = buildCode();
+}
+
+function shotJson(){
+  const move = MOVES.find(m => m.id === fMove.value);
+  const trans = MOVES.find(m => m.id === fTrans.value);
+  return JSON.stringify({
+    shot: fSize.value,
+    camera: {move: move.id, name: move.en, speed: fSpeed.value},
+    duration: fDur.value,
+    transition: {type: trans.id, name: trans.en},
+    note: move.prompt,
+  }, null, 2);
+}
+
+document.getElementById('regen').onclick = () => { compose(); };
+document.getElementById('copy-out').onclick = async e => {
+  const ok = await copyText(out.value);
+  e.target.textContent = ok ? '已复制 ✓' : '复制失败';
+  setTimeout(() => { e.target.textContent = '复制描述'; }, 1200);
+};
+document.getElementById('copy-json').onclick = async e => {
+  const ok = await copyText(shotJson());
+  e.target.textContent = ok ? '已复制 ✓' : '复制失败';
+  setTimeout(() => { e.target.textContent = '复制镜头 JSON'; }, 1200);
+};
+[fSize, fMove, fSpeed, fDur, fTrans, fStyle].forEach(el => el.onchange = compose);
+
+document.getElementById("copy-code").onclick = async e => {
+  const ok = await copyText(codeEl.textContent);
+  e.target.textContent = ok ? "已复制 ✓" : "复制失败";
+  setTimeout(() => { e.target.textContent = "复制 Remotion 片段"; }, 1200);
+};
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const a = document.createElement('textarea');
+    a.value = text; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+    a.remove(); return ok;
+  }
+}
+
+q.addEventListener('input', renderGrid);
+renderChips();
+renderGrid();
+compose();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "project": "web-request.json",
+  "narrationProfile": {"preset": "science", "speaker": "kokoro-zh-003"},
+  "durationRange": {"minSeconds": 10, "maxSeconds": 40},
+  "scenes": [{
+    "id": "request-flow",
+    "engine": "local-neural",
+    "events": [
+      {"target": "diagram-event-1", "cue": 1, "offsetSeconds": 0.2},
+      {"target": "diagram-event-2", "cue": 2, "offsetSeconds": 0.2},
+      {"target": "diagram-event-3", "cue": 2, "edge": "end", "offsetSeconds": -1.4},
+      {"target": "diagram-event-4", "cue": 3, "offsetSeconds": 0.2}
+    ]
+  }]
+}

@@ -1,0 +1,996 @@
+{
+  "version": 1,
+  "id": "pirate-gold",
+  "title": "五个海盗怎么分一百枚金币",
+  "domain": "博弈论",
+  "audience": "喜欢逻辑谜题的普通观众",
+  "mode": "deconstruct",
+  "style": {
+    "pack": "cinema-gold",
+    "motion": "balanced"
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "timing": {
+    "bpm": 96,
+    "beatsPerBar": 4
+  },
+  "targetDurationSeconds": 77,
+  "voice": {
+    "mode": "sapi",
+    "name": "Microsoft Huihui Desktop",
+    "rate": 0
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontSize": 34
+  },
+  "mix": {
+    "targetLufs": -16,
+    "ceilingDbtp": -1,
+    "bgm": {
+      "audio": "bgm/atelier-bed.wav",
+      "levelDb": -22,
+      "duckDb": -12,
+      "rampSeconds": 0.25
+    }
+  },
+  "creative": {
+    "route": "concept",
+    "subject": "海盗分金",
+    "question": "一百枚金币由五个海盗按顺序提案瓜分，第一个提案的人怎样才能拿到最多？",
+    "thesis": "答案不是平分，而是倒着推：只要比对方下一轮能拿到的多一枚，就能买到他的票。",
+    "visualThread": "前两镜是同一群海盗与同一堆金币；中间四镜把每一轮的结果累积成一张表。",
+    "styleRules": [
+      "暖白纸底、墨黑人物、哑光金币、珊瑚标记提案者",
+      "推理段落用累积表格，当前轮高亮，历史轮压暗",
+      "字幕与标题不进底部交互区"
+    ]
+  },
+  "sources": [
+    {
+      "id": "pirate-game",
+      "title": "Pirate game — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pirate_game",
+      "supports": "五个海盗、一百枚金币、过半数通过的经典解为九十八、零、一、零、一。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "durationSeconds": 6,
+      "eyebrow": "经典谜题",
+      "heading": "五个海盗，一百枚金币",
+      "emphasis": "一百枚",
+      "description": "按资历排号，从第一号开始依次提案。",
+      "keyPoints": [],
+      "caveat": "经典海盗分金问题；按过半数通过、平票通过、金币不可拆分的常见设定。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "hook",
+        "subject": "五个海盗与一堆金币",
+        "action": "金币堆在人物上方堆起，五个人依次出现",
+        "takeaway": "这是一个分配问题，不是运气问题"
+      },
+      "narration": [
+        {
+          "text": "五个海盗，分一百枚金币。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "按规矩，提案要拿到过半数的票。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "particles",
+            "count": 34,
+            "color": "#E8B44A",
+            "size": 0.28,
+            "speed": 0.18,
+            "opacity": 0.55
+          },
+          {
+            "kind": "ground",
+            "y": 0.64,
+            "color": "#171309",
+            "opacity": 1
+          },
+          {
+            "kind": "coins",
+            "x": 0.5,
+            "y": 0.42,
+            "count": 18,
+            "size": 2.6,
+            "color": "#F2C75C",
+            "rim": "#8A5B1C"
+          },
+          {
+            "kind": "figure",
+            "x": 0.12,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8B44A",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.31,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.5,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.69,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.88,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rules",
+      "durationSeconds": 12,
+      "eyebrow": "先把规则说清",
+      "heading": "过半数才算通过",
+      "emphasis": "过半数",
+      "description": "顺序固定，每个人都投票，包括提案的人。",
+      "keyPoints": [
+        "五人时三票通过",
+        "被否决就被扔下海，下一位接着提案"
+      ],
+      "caveat": "规则不同结论会变；这里采用最常见的一种设定。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "sequence",
+      "anchor": "overlay",
+      "direction": {
+        "role": "parts",
+        "subject": "投票规则与提案顺序",
+        "action": "三只手举起表示投票，顺序从右向左传递",
+        "takeaway": "提案者自己的一票也算，这让问题变得可算"
+      },
+      "narration": [
+        {
+          "text": "顺序是定好的，第一号先提。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "拿不到票，提案的人就被扔下海。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "每个人都有票，包括提案的人。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "五个人时，三票就算通过。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "particles",
+            "count": 34,
+            "color": "#E8B44A",
+            "size": 0.28,
+            "speed": 0.18,
+            "opacity": 0.55
+          },
+          {
+            "kind": "ground",
+            "y": 0.64,
+            "color": "#171309",
+            "opacity": 1
+          },
+          {
+            "kind": "figure",
+            "x": 0.12,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8B44A",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.31,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A",
+            "raise": true
+          },
+          {
+            "kind": "figure",
+            "x": 0.5,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A",
+            "raise": true
+          },
+          {
+            "kind": "figure",
+            "x": 0.69,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A",
+            "raise": true
+          },
+          {
+            "kind": "figure",
+            "x": 0.88,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-left",
+      "durationSeconds": 9,
+      "eyebrow": "倒着推 · 第一层",
+      "heading": "只剩两个人：独吞",
+      "emphasis": "独吞",
+      "description": "第四号自己一票就是一半，提案必过。",
+      "keyPoints": [
+        "第四号一百，第五号零"
+      ],
+      "caveat": "倒推法：从人数最少的局面开始。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "compare",
+      "anchor": "stack",
+      "direction": {
+        "role": "interaction",
+        "subject": "只剩第四号和第五号",
+        "action": "表格出现第一行，金币整堆归第四号",
+        "takeaway": "最后一人没有筹码"
+      },
+      "narration": [
+        {
+          "text": "先看最简单的，只剩两个人。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        },
+        {
+          "text": "第四号自己一票，就是一半。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "所以他能独吞，第五号什么也没有。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "allocation",
+        "columns": [
+          "第一号",
+          "第二号",
+          "第三号",
+          "第四号",
+          "第五号"
+        ],
+        "rows": [
+          {
+            "label": "两人",
+            "values": [
+              null,
+              null,
+              null,
+              100,
+              0
+            ]
+          }
+        ],
+        "highlight": 0
+      }
+    },
+    {
+      "id": "three-left",
+      "durationSeconds": 9,
+      "eyebrow": "倒着推 · 第二层",
+      "heading": "三个人：一枚买一票",
+      "emphasis": "一枚",
+      "description": "第三号需要两票，用一枚金币收买第五号。",
+      "keyPoints": [
+        "第三号九十九，第四号零，第五号一"
+      ],
+      "caveat": "收买价只要比对方下一轮的收益多一枚即可。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "compare",
+      "anchor": "stack",
+      "direction": {
+        "role": "interaction",
+        "subject": "第三号、第四号、第五号",
+        "action": "表格增加第二行，第五号那一格变亮",
+        "takeaway": "投票可以定价"
+      },
+      "narration": [
+        {
+          "text": "再加一个人，第三号要两票。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "他自己一票，还差一票。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "第五号下一轮是零，给一枚就够。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "allocation",
+        "columns": [
+          "第一号",
+          "第二号",
+          "第三号",
+          "第四号",
+          "第五号"
+        ],
+        "rows": [
+          {
+            "label": "两人",
+            "values": [
+              null,
+              null,
+              null,
+              100,
+              0
+            ]
+          },
+          {
+            "label": "三人",
+            "values": [
+              null,
+              null,
+              99,
+              0,
+              1
+            ]
+          }
+        ],
+        "highlight": 1
+      }
+    },
+    {
+      "id": "four-left",
+      "durationSeconds": 9,
+      "eyebrow": "倒着推 · 第三层",
+      "heading": "四个人：同理再买一票",
+      "emphasis": "同理",
+      "description": "上一轮拿零的是第四号，一枚就能收买。",
+      "keyPoints": [
+        "第二号九十九，第三号零，第四号一"
+      ],
+      "caveat": "每轮只需收买最便宜的那几个人。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "compare",
+      "anchor": "stack",
+      "direction": {
+        "role": "interaction",
+        "subject": "第二号与其余三人",
+        "action": "表格出现第三行，第三号被跳过、第四号变亮",
+        "takeaway": "被跳过的人没有议价能力"
+      },
+      "narration": [
+        {
+          "text": "轮到第二号，他也要两票。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "上一轮，第四号拿的是零。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "一枚金币，就把他买过来。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "allocation",
+        "columns": [
+          "第一号",
+          "第二号",
+          "第三号",
+          "第四号",
+          "第五号"
+        ],
+        "rows": [
+          {
+            "label": "两人",
+            "values": [
+              null,
+              null,
+              null,
+              100,
+              0
+            ]
+          },
+          {
+            "label": "三人",
+            "values": [
+              null,
+              null,
+              99,
+              0,
+              1
+            ]
+          },
+          {
+            "label": "四人",
+            "values": [
+              null,
+              99,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "highlight": 2
+      }
+    },
+    {
+      "id": "five-left",
+      "durationSeconds": 12,
+      "eyebrow": "倒着推 · 最后一层",
+      "heading": "他只需买两张最便宜的票",
+      "emphasis": "最便宜",
+      "description": "上一轮拿零的是第三号和第五号，一人一枚。",
+      "keyPoints": [
+        "第一号九十八",
+        "第三号一，第五号一"
+      ],
+      "caveat": "买票成本取决于对方在下一轮能拿到多少。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "path",
+      "anchor": "stack",
+      "direction": {
+        "role": "tradeoff",
+        "subject": "第一号与四个下属",
+        "action": "表格补齐第四行，第三号与第五号两格同时高亮",
+        "takeaway": "用最小的代价凑够三票"
+      },
+      "narration": [
+        {
+          "text": "现在回到五个人，第一号要三票。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "他要买票，而且只买最便宜的。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "上一轮拿零的，是第三号和第五号。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "一人一枚，两张票到手。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "allocation",
+        "columns": [
+          "第一号",
+          "第二号",
+          "第三号",
+          "第四号",
+          "第五号"
+        ],
+        "rows": [
+          {
+            "label": "两人",
+            "values": [
+              null,
+              null,
+              null,
+              100,
+              0
+            ]
+          },
+          {
+            "label": "三人",
+            "values": [
+              null,
+              null,
+              99,
+              0,
+              1
+            ]
+          },
+          {
+            "label": "四人",
+            "values": [
+              null,
+              99,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "label": "五人",
+            "values": [
+              98,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "highlight": 3
+      }
+    },
+    {
+      "id": "answer",
+      "durationSeconds": 6,
+      "eyebrow": "答案",
+      "heading": "98 / 0 / 1 / 0 / 1",
+      "emphasis": "98",
+      "description": "第一号九十八枚，第三号和第五号各一枚。",
+      "keyPoints": [
+        "第二号和第四号拿零"
+      ],
+      "caveat": "这是过半数通过设定下的经典解。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "emphasis",
+      "anchor": "overlay",
+      "direction": {
+        "role": "rebuild",
+        "subject": "最终分配结果",
+        "action": "金币堆落在第一号上方，两枚分别落到第三、第五号",
+        "takeaway": "看起来不公平，但每一步都符合规则"
+      },
+      "narration": [
+        {
+          "text": "算下来，第一号能拿九十八枚。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "第三号和第五号各拿一枚。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "particles",
+            "count": 34,
+            "color": "#E8B44A",
+            "size": 0.28,
+            "speed": 0.18,
+            "opacity": 0.55
+          },
+          {
+            "kind": "ground",
+            "y": 0.64,
+            "color": "#171309",
+            "opacity": 1
+          },
+          {
+            "kind": "coins",
+            "x": 0.24,
+            "y": 0.42,
+            "count": 20,
+            "size": 2.5,
+            "color": "#F2C75C",
+            "rim": "#8A5B1C"
+          },
+          {
+            "kind": "coins",
+            "x": 0.5,
+            "y": 0.36,
+            "count": 1,
+            "size": 2.2,
+            "color": "#F2C75C",
+            "rim": "#8A5B1C"
+          },
+          {
+            "kind": "coins",
+            "x": 0.88,
+            "y": 0.36,
+            "count": 1,
+            "size": 2.2,
+            "color": "#F2C75C",
+            "rim": "#8A5B1C"
+          },
+          {
+            "kind": "figure",
+            "x": 0.12,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8B44A",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.31,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#6E675B",
+            "accent": "#4A4438"
+          },
+          {
+            "kind": "figure",
+            "x": 0.5,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.69,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#6E675B",
+            "accent": "#4A4438"
+          },
+          {
+            "kind": "figure",
+            "x": 0.88,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "durationSeconds": 8,
+      "eyebrow": "真正的关键",
+      "heading": "关键是下一轮他能拿多少",
+      "emphasis": "下一轮",
+      "description": "你出的价，只要比他在下一轮的收益多一枚，就够了。",
+      "keyPoints": [],
+      "caveat": "这是逆推法的核心，也是本题反直觉之处。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "rebuild",
+        "subject": "两个人之间的议价关系",
+        "action": "一枚金币在两人之间来回移动",
+        "takeaway": "定价权来自对方的替代选择"
+      },
+      "narration": [
+        {
+          "text": "真正的问题，不是他能拿多少。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "而是下一轮，那个人能拿多少。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "整道题，都要倒着推。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "particles",
+            "count": 34,
+            "color": "#E8B44A",
+            "size": 0.28,
+            "speed": 0.18,
+            "opacity": 0.55
+          },
+          {
+            "kind": "ground",
+            "y": 0.64,
+            "color": "#171309",
+            "opacity": 1
+          },
+          {
+            "kind": "coins",
+            "x": 0.5,
+            "y": 0.36,
+            "count": 3,
+            "size": 2.2,
+            "color": "#F2C75C",
+            "rim": "#8A5B1C"
+          },
+          {
+            "kind": "figure",
+            "x": 0.34,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8B44A",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.66,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          }
+        ]
+      }
+    },
+    {
+      "id": "limits",
+      "durationSeconds": 6,
+      "eyebrow": "边界",
+      "heading": "规则一变，答案就变",
+      "emphasis": "规则",
+      "description": "如果平票算否决，或者金币可以拆分，结论都会改写。",
+      "keyPoints": [
+        "换设定就要重新推一遍"
+      ],
+      "caveat": "不同教材对平票与投票门槛的设定不同，结论也不同。",
+      "sourceIds": [
+        "pirate-game"
+      ],
+      "motion": "compare",
+      "anchor": "overlay",
+      "direction": {
+        "role": "rebuild",
+        "subject": "两组不同的规则设定",
+        "action": "同一群人与同一堆金币保持不变",
+        "takeaway": "结论依赖于前提，前提必须说清"
+      },
+      "narration": [
+        {
+          "text": "规则一改，答案就变。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        },
+        {
+          "text": "如果平票算否决，结果完全不同。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "pirate-game"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "particles",
+            "count": 34,
+            "color": "#E8B44A",
+            "size": 0.28,
+            "speed": 0.18,
+            "opacity": 0.55
+          },
+          {
+            "kind": "ground",
+            "y": 0.64,
+            "color": "#171309",
+            "opacity": 1
+          },
+          {
+            "kind": "coins",
+            "x": 0.5,
+            "y": 0.42,
+            "count": 16,
+            "size": 2.4,
+            "color": "#F2C75C",
+            "rim": "#8A5B1C"
+          },
+          {
+            "kind": "figure",
+            "x": 0.12,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.31,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.5,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.69,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          },
+          {
+            "kind": "figure",
+            "x": 0.88,
+            "y": 0.64,
+            "height": 0.3,
+            "color": "#E8DFCB",
+            "accent": "#3A342A"
+          }
+        ]
+      }
+    }
+  ]
+}

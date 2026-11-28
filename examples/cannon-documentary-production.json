@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "project": "cannon.json",
+  "narrationProfile": {"preset": "documentary", "speaker": "melo-zh"},
+  "durationRange": {"minSeconds": 15, "maxSeconds": 30},
+  "scenes": [{
+    "id": "experiment",
+    "engine": "local-neural",
+    "events": [
+      {"target": "launch-1", "cue": 1, "offsetSeconds": 0.1},
+      {"target": "launch-2", "cue": 2, "offsetSeconds": 0.1},
+      {"target": "launch-3", "cue": 3, "offsetSeconds": 0.1},
+      {"target": "comparison", "cue": 4, "offsetSeconds": 0.2}
+    ]
+  }]
+}

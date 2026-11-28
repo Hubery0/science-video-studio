@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 动效素材 · Motion Plates</title>
+<style>
+  :root{--bg:#0B0B0C;--panel:#141416;--line:#2A2A2E;--ink:#F3F1EC;--dim:#8B8A85;--accent:#D97757;--cool:#7EA6C9}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{padding:26px 30px 18px;border-bottom:1px solid var(--line)}
+  h1{font-size:16px;letter-spacing:4px;font-weight:600}
+  h1 b{color:var(--accent)}
+  .sub{color:var(--dim);font-size:12.5px;margin-top:8px;max-width:760px}
+  main{padding:24px 30px 90px;max-width:1400px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .stage{background:#05060A;aspect-ratio:9/16;overflow:hidden;position:relative}
+  .stage video{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{padding:14px 16px 16px}
+  .name{font-size:14px;font-weight:600;letter-spacing:1px}
+  .name small{color:var(--dim);font-weight:400;letter-spacing:0;margin-left:6px;font-size:11px}
+  .desc{color:var(--dim);font-size:12.5px;margin-top:6px}
+  .kv{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:10px;letter-spacing:1px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+  pre{background:#0E0E10;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px;
+      font-size:11px;line-height:1.6;color:#CFCEC8;white-space:pre-wrap;font-family:"JetBrains Mono",Consolas,monospace}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:var(--accent);color:#1a0f0a;border-color:var(--accent);font-weight:700}
+  section.how{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  section.how h2{font-size:12px;letter-spacing:3px;color:var(--accent);margin-bottom:12px}
+  section.how p{color:var(--dim);font-size:12.5px;line-height:2}
+  code{color:var(--accent);font-family:"JetBrains Mono",Consolas,monospace}
+</style>
+</head>
+<body>
+<header>
+  <h1>3D 动效素材 <b>MOTION PLATES</b></h1>
+  <p class="sub">由 Blender 程序化生成的循环背景板：无外部模型、无贴图，参数全在 <code>blender/plates.py</code> 里。
+  每段 2 秒（48 帧 @24fps）、竖屏 9:16，可直接当视频底层叠字。</p>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+
+  <section class="how">
+    <h2>怎么用</h2>
+    <p>
+      1. 作为背景板：把 mp4 放进项目 <code>assets/</code>，镜头里用 <code>aivideo</code> 或直接当 <code>visual</code> 的底片，文字压在上层。<br>
+      2. 作为开场：配 <code>crash</code>（冲击入画）或 <code>push-in</code>，2 秒内结束。<br>
+      3. 重新生成：<code>blender -b -P blender/plates.py -- --preset orbit-rings --out out.mp4 --frames 48 --res 1080</code><br>
+      4. 只要单帧检查构图：加 <code>--still --frame 12</code>，输出 PNG。
+    </p>
+  </section>
+</main>
+
+<script>
+const PLATES = [
+  {
+    id: 'orbit-rings', name: '轨道环', en: 'Orbit Rings',
+    desc: '三枚金属环 + 发光核心，相机绕行 78 度。冷暖对置光：暖光在右前、冷光在左后。',
+    tags: ['抽象', '科技', '开场'], prompt: '深色背景中三枚金属环缓慢自转，中心为青白发光球体，相机绕主体缓慢环绕',
+    best: '科技、AI、数据类开场 / 结论页背景',
+  },
+  {
+    id: 'dust-field', name: '尘埃场', en: 'Dust Field',
+    desc: '320 颗发光微粒散布在三米见方的空间里，单一暖色平行光斜切，相机缓慢推近。',
+    tags: ['氛围', '粒子', '转场'], prompt: '暗场中大量细小光尘缓慢漂浮，一束暖光从右上方斜射，相机缓慢前推',
+    best: '情绪铺垫、时间流逝、章节过渡',
+  },
+  {
+    id: 'wire-tunnel', name: '线框隧道', en: 'Wire Tunnel',
+    desc: '14 层线框立方体逐级收缩，尽头发光片，相机匀速前推。',
+    tags: ['赛博', '纵深', '冲击'], prompt: '过曝青色线框构成的方形隧道向纵深收缩，镜头匀速向前穿过',
+    best: '赛博/科幻题材的开场与转场',
+  },
+];
+
+const grid = document.getElementById('grid');
+grid.innerHTML = PLATES.map(p => `
+  <article class="card">
+    <div class="stage">
+      <video src="plates/${p.id}.mp4" poster="plates/${p.id}.png" autoplay loop muted playsinline preload="metadata"></video>
+    </div>
+    <div class="meta">
+      <div class="name">${p.name}<small>${p.en}</small></div>
+      <div class="desc">${p.desc}</div>
+      <div class="kv">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="kv" style="margin-top:8px"><span class="tag">适合：${p.best}</span></div>
+      <pre>${p.prompt}</pre>
+      <div class="row">
+        <button class="primary" data-copy="${p.id}">复制描述</button>
+        <button data-open="plates/${p.id}.mp4">单独打开</button>
+      </div>
+    </div>
+  </article>`).join('');
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const a = document.createElement('textarea');
+    a.value = text; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
+    a.remove(); return ok;
+  }
+}
+
+grid.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.onclick = async () => {
+    const plate = PLATES.find(p => p.id === btn.dataset.copy);
+    if (!plate) return;
+    const ok = await copyText(plate.prompt);
+    btn.textContent = ok ? '已复制 ✓' : '复制失败';
+    setTimeout(() => { btn.textContent = '复制描述'; }, 1200);
+  };
+});
+grid.querySelectorAll('[data-open]').forEach(btn => {
+  btn.onclick = () => window.open(btn.dataset.open, '_blank');
+});
+</script>
+</body>
+</html>

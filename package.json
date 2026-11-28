@@ -1,0 +1,36 @@
+{
+  "name": "science-video-studio",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent-driven vertical video studio: narrative modes, tokenized style packs, motion grammar, beat grid, AI shot lists, batch variants (Remotion + Blender)",
+  "bin": {
+    "science-video": "engine/cli.mjs"
+  },
+  "scripts": {
+    "doctor": "node engine/cli.mjs doctor",
+    "validate": "node engine/cli.mjs validate examples/moon.json",
+    "test": "node --test tests/engine.test.mjs tests/plugin.test.mjs tests/cannon.test.mjs tests/review.test.mjs tests/batch.test.mjs tests/production.test.mjs tests/diagram.test.mjs tests/measurement.test.mjs tests/setup-speech.test.mjs tests/mix.test.mjs tests/creative.test.mjs tests/pipeline.test.mjs tests/executors.test.mjs tests/illustration.test.mjs tests/allocation.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio video/index.tsx",
+    "preview": "node engine/cli.mjs produce examples/cannon-production.json --quality preview"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.545",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "typescript": "5.8.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

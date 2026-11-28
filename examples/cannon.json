@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "cannon-continuous",
+  "title": "横着飞，为什么还能一直往下掉？",
+  "domain": "物理 / 轨道形成",
+  "audience": "没有力学基础的普通观众",
+  "creative": {
+    "route": "mechanism",
+    "question": "持续下落的小球为什么可以不碰到地面？",
+    "thesis": "在理想球对称引力下，恰当的切向速度使下落轨迹与地球曲面持续错开。",
+    "visualThread": "同一发射器、同一地球和保留的三条轨迹",
+    "styleRules": ["深色背景与暖金引力标记，青色表示横向运动", "连续场景保留落点和轨迹，只在需要全貌时拉远", "底部留出独立字幕和模型假设说明区"]
+  },
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "targetDurationSeconds": 20,
+  "style": {"preset": "midnight", "motion": "calm", "colors": {"background": "#080f17", "accent": "#eac075", "secondary": "#73d7cf"}},
+  "voice": {"mode": "imported", "name": "local-neural", "rate": 0},
+  "subtitles": {"enabled": true, "fontSize": 29},
+  "sources": [{"id": "nasa-orbits", "title": "NASA — Chapter 3: Gravity & Mechanics", "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/", "supports": "牛顿大炮思想实验：同一高度增加切向初速度，可从坠地过渡到绕行；用无空气阻力、球对称引力模型解释轨道。"}],
+  "scenes": [{
+    "id": "experiment",
+    "durationSeconds": 20,
+    "eyebrow": "一个变量，三种结果",
+    "heading": "不断错过地面",
+    "description": "保持同一高度和引力定律，只改变初始侧向速度。",
+    "keyPoints": [],
+    "caveat": "牛顿大炮思想实验 · 忽略空气与地球自转，发射高度夸张 · 按平方反比引力计算轨迹，动画时间已压缩 · 资料：NASA",
+    "sourceIds": ["nasa-orbits"],
+    "direction": {
+      "role": "mechanism",
+      "subject": "同高度横向发射的三颗小球与地球曲面",
+      "action": "依次增加初速度，保留前两次落点，再跟随第三颗球绕行并显示无引力的切线对照",
+      "takeaway": "绕行并非不受引力，而是向前运动和持续向内下落同时发生"
+    },
+    "narrationTrack": {"audio": "cannon-narration.wav", "offsetSeconds": 0.25},
+    "narration": [
+      {"text": "从同一高度，把小球横着发射。", "startSeconds": 0, "endSeconds": 3.5, "evidence": {"kind": "transition", "sourceIds": []}},
+      {"text": "速度小，很快落地。", "startSeconds": 3.5, "endSeconds": 6.1, "evidence": {"kind": "fact", "sourceIds": ["nasa-orbits"]}},
+      {"text": "再快一些，就落得更远。", "startSeconds": 6.1, "endSeconds": 9.1, "evidence": {"kind": "fact", "sourceIds": ["nasa-orbits"]}},
+      {"text": "速度恰好时，它仍被引力往下拉。", "startSeconds": 9.1, "endSeconds": 13.1, "evidence": {"kind": "fact", "sourceIds": ["nasa-orbits"]}},
+      {"text": "可地面也在向下弯，小球总是错过地面。", "startSeconds": 13.1, "endSeconds": 16.5, "evidence": {"kind": "analogy", "sourceIds": ["nasa-orbits"]}},
+      {"text": "这样一边飞一边落，就绕了起来。", "startSeconds": 16.5, "endSeconds": 19.2, "evidence": {"kind": "fact", "sourceIds": ["nasa-orbits"]}}
+    ],
+    "visual": {
+      "type": "cannon",
+      "launchRadius": 1.16,
+      "timeScale": 0.9,
+      "comparisonAtSeconds": 13,
+      "launches": [
+        {"atSeconds": 3.7, "speedFraction": 0.28, "label": "速度小：落在附近"},
+        {"atSeconds": 6.45, "speedFraction": 0.78, "label": "再快些：落得更远"},
+        {"atSeconds": 9.35, "speedFraction": 1, "label": "恰好绕行：不再撞地"}
+      ]
+    }
+  }]
+}

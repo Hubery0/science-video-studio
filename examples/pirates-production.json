@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "project": "pirates.json",
+  "narrationProfile": {
+    "preset": "documentary",
+    "speaker": "melo-zh"
+  },
+  "durationRange": {
+    "minSeconds": 55,
+    "maxSeconds": 130
+  },
+  "scenes": [
+    {"id": "hook", "engine": "local-neural", "tailSeconds": 0.8, "events": []},
+    {"id": "rules", "engine": "local-neural", "tailSeconds": 0.7, "events": []},
+    {"id": "two-left", "engine": "local-neural", "tailSeconds": 0.7, "events": []},
+    {"id": "three-left", "engine": "local-neural", "tailSeconds": 0.7, "events": []},
+    {"id": "four-left", "engine": "local-neural", "tailSeconds": 0.7, "events": []},
+    {"id": "five-left", "engine": "local-neural", "tailSeconds": 0.7, "events": []},
+    {"id": "answer", "engine": "local-neural", "tailSeconds": 0.9, "events": []},
+    {"id": "why", "engine": "local-neural", "tailSeconds": 0.7, "events": []},
+    {"id": "limits", "engine": "local-neural", "tailSeconds": 0.9, "events": []}
+  ]
+}

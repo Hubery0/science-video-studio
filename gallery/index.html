@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风格卡库 · 渲染样张</title>
+<style>
+  :root{--bg:#0B0B0C;--panel:#141416;--line:#2A2A2E;--ink:#F3F1EC;--dim:#8B8A85;--accent:#D97757}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:9;background:rgba(11,11,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:16px 26px}
+  .bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  h1{font-size:15px;letter-spacing:4px;font-weight:600}
+  h1 b{color:var(--accent)}
+  .count{color:var(--dim);font-size:12px}
+  input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 13px;font-size:13px;outline:none}
+  input:focus{border-color:var(--accent)}
+  main{padding:22px 26px 80px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card:hover{border-color:#4a4a50}
+  .thumb{background:#000;aspect-ratio:9/16;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{padding:12px 14px 6px;flex:1}
+  .name{font-size:14px;font-weight:600;letter-spacing:1px}
+  .vibe{color:var(--dim);font-size:12px;margin-top:4px;line-height:1.5}
+  .tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .tag{font-size:10px;letter-spacing:1px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+  .chipsrow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .pill{font-size:10px;color:#0B0B0C;background:var(--accent);border-radius:999px;padding:2px 8px;letter-spacing:1px}
+  .open{margin:10px 14px 14px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px;font-size:12px;cursor:pointer}
+  .open:hover{border-color:var(--accent);color:var(--accent)}
+  dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:0;width:min(1100px,94vw);max-height:92vh;overflow:hidden}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  .dlg{display:grid;grid-template-columns:minmax(300px,38%) 1fr;height:min(860px,88vh)}
+  .prev{background:#000;overflow:auto;display:flex;justify-content:center;padding:16px}
+  .prev img{width:100%;height:auto;align-self:flex-start;border-radius:8px}
+  .detail{padding:26px;overflow:auto;position:relative}
+  .detail h2{font-size:18px;letter-spacing:2px;margin-bottom:8px}
+  .block{margin-top:16px}
+  .block h3{font-size:11px;letter-spacing:3px;color:var(--accent);margin-bottom:7px}
+  pre{background:#0E0E10;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",Consolas,monospace;color:#CFCEC8;max-height:320px;overflow:auto}
+  .row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  button.act{background:var(--accent);color:#1a0f0a;border:0;border-radius:9px;padding:8px 15px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .close{position:absolute;top:10px;right:16px;background:transparent;border:0;color:var(--dim);font-size:26px;cursor:pointer}
+  .empty{color:var(--dim);text-align:center;padding:60px 0}
+</style></head>
+<body>
+<header><div class="bar">
+  <h1>风格卡库 <b>RENDERED</b></h1>
+  <span class="count" id="count"></span>
+  <input id="q" type="search" placeholder="搜索：claude / 竖排 / 电影 / 网格 / 印刷 …">
+</div></header>
+<main><div class="grid" id="grid">
+<article class="card" data-tags="art chinese ink calm" data-text="ink-wash 水墨留白 art chinese ink calm 宣纸底、浓淡墨层、朱红印章、大面积留白。">
+  <div class="thumb"><img loading="lazy" src="renders/ink-wash.svg" alt="水墨留白"></div>
+  <div class="meta">
+    <div class="name">水墨留白</div>
+    <div class="vibe">宣纸底、浓淡墨层、朱红印章、大面积留白。</div>
+    <div class="tags"><span class="tag">art</span><span class="tag">chinese</span><span class="tag">ink</span><span class="tag">calm</span></div>
+    <div class="chipsrow">
+      <span class="pill">vertical</span>
+      <span class="pill">calm</span>
+      <span class="pill">dissolve</span>
+    </div>
+  </div>
+  <button class="open" data-id="ink-wash">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 水墨留白（ink-wash）\n\n> 宣纸底、浓淡墨层、朱红印章、大面积留白。\n\n## 什么时候用\n东方美学、山水、哲思、诗意叙事。\n\n## 取景\n- **构图锚点**：`full`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：72（设计画布 720 宽为基准）\n- **信息密度**：sparse\n- **标题缩放**：1；分隔线粗细 1\n\n## 材质\n- **纹理**：`paper`，强度 0.14\n- **圆角 / 描边 / 投影**：0px / none / 0\n- **暗角 / 辉光**：0.2 / 0\n\n## 颜色\n- **底色**：`#f6f3ea`\n- **主文字**：`#1b1b18`\n- **次要文字**：`#7d776c`\n- **强调**：`#a6301f`\n- **二次强调**：`#4d6b62`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：楷体（手写感），字重 600，字距 2，行高 1.5\n- **正文**：中文衬线（书卷气），字重 400\n- **字幕**：楷体（手写感），带底框，每行 ≤18 字，整句同色\n\n## 运动\n- **节奏**：calm（拍长 40 帧）\n- **入场**：`fade`，缓动 `cubic-bezier(0.4, 0, 0.2, 1)`，错峰 10 帧\n- **镜头漂移**：0.35（持续运镜开启）\n- **转场**：`dissolve`，18 帧\n- **声音密度**：sparse\n\n## 禁止\n- 英文标点混排\n- 简体与繁体混用\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#f6f3ea\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#7d776c\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"ink-wash\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#f6f3ea","foreground":"#1b1b18","muted":"#7d776c","accent":"#a6301f","secondary":"#4d6b62","archetype":"vertical","anchor":"full","density":"sparse","glow":0,"grade":"none","tempo":"calm","entrance":"fade","transition":"dissolve"},"html":null,"image":"renders/ink-wash.svg"}</script>
+</article>
+<article class="card" data-tags="art print rough historic" data-text="woodcut 木刻版画 art print rough historic 高对比黑白、粗颗粒刀痕、朱红套色，版画质感。">
+  <div class="thumb"><img loading="lazy" src="renders/woodcut.svg" alt="木刻版画"></div>
+  <div class="meta">
+    <div class="name">木刻版画</div>
+    <div class="vibe">高对比黑白、粗颗粒刀痕、朱红套色，版画质感。</div>
+    <div class="tags"><span class="tag">art</span><span class="tag">print</span><span class="tag">rough</span><span class="tag">historic</span></div>
+    <div class="chipsrow">
+      <span class="pill">editorial</span>
+      <span class="pill">balanced</span>
+      <span class="pill">wipe</span>
+    </div>
+  </div>
+  <button class="open" data-id="woodcut">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 木刻版画（woodcut）\n\n> 高对比黑白、粗颗粒刀痕、朱红套色，版画质感。\n\n## 什么时候用\n历史事件、民间故事、斗争与变迁。\n\n## 取景\n- **构图锚点**：`stack`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：46（设计画布 720 宽为基准）\n- **信息密度**：dense\n- **标题缩放**：1；分隔线粗细 5\n\n## 材质\n- **纹理**：`woodcut`，强度 0.22\n- **圆角 / 描边 / 投影**：0px / none / 0\n- **暗角 / 辉光**：0.3 / 0\n\n## 颜色\n- **底色**：`#12100e`\n- **主文字**：`#efe7d7`\n- **次要文字**：`#8a7f6c`\n- **强调**：`#c0392b`\n- **二次强调**：`#e9c46a`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：超粗黑（口号感），字重 900，字距 0，行高 1.3\n- **正文**：中文衬线（书卷气），字重 400\n- **字幕**：中文衬线（书卷气），带底框，每行 ≤18 字，整句同色\n\n## 运动\n- **节奏**：balanced（拍长 24 帧）\n- **入场**：`slide-left`，缓动 `cubic-bezier(0.22, 1, 0.36, 1)`，错峰 4 帧\n- **镜头漂移**：0.35（持续运镜开启）\n- **转场**：`wipe`，6 帧\n- **声音密度**：medium\n\n## 禁止\n- 柔边模糊的硬边印刷元素混用\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#12100e\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#8a7f6c\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"woodcut\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#12100e","foreground":"#efe7d7","muted":"#8a7f6c","accent":"#c0392b","secondary":"#e9c46a","archetype":"editorial","anchor":"stack","density":"dense","glow":0,"grade":"none","tempo":"balanced","entrance":"slide-left","transition":"wipe"},"html":null,"image":"renders/woodcut.svg"}</script>
+</article>
+<article class="card" data-tags="art print colorful zine" data-text="risograph 丝网印刷 art print colorful zine 两到三套荧光油墨叠印、错版偏移、网点颗粒。">
+  <div class="thumb"><img loading="lazy" src="renders/risograph.svg" alt="丝网印刷"></div>
+  <div class="meta">
+    <div class="name">丝网印刷</div>
+    <div class="vibe">两到三套荧光油墨叠印、错版偏移、网点颗粒。</div>
+    <div class="tags"><span class="tag">art</span><span class="tag">print</span><span class="tag">colorful</span><span class="tag">zine</span></div>
+    <div class="chipsrow">
+      <span class="pill">editorial</span>
+      <span class="pill">energetic</span>
+      <span class="pill">wipe</span>
+    </div>
+  </div>
+  <button class="open" data-id="risograph">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 丝网印刷（risograph）\n\n> 两到三套荧光油墨叠印、错版偏移、网点颗粒。\n\n## 什么时候用\n青年文化、音乐、设计、亚文化话题。\n\n## 取景\n- **构图锚点**：`overlay`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：44（设计画布 720 宽为基准）\n- **信息密度**：balanced\n- **标题缩放**：1；分隔线粗细 1\n\n## 材质\n- **纹理**：`risograph`，强度 0.25\n- **圆角 / 描边 / 投影**：0px / none / 0\n- **暗角 / 辉光**：0 / 0\n\n## 颜色\n- **底色**：`#fdf6e3`\n- **主文字**：`#16130f`\n- **次要文字**：`#7a6f63`\n- **强调**：`#ff4f79`\n- **二次强调**：`#2b6cff`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：窄体无衬线（力量、标题张力），字重 800，字距 -1，行高 1.3\n- **正文**：系统无衬线，字重 400\n- **字幕**：系统无衬线，带底框，每行 ≤18 字，整句同色\n\n## 运动\n- **节奏**：energetic（拍长 16 帧）\n- **入场**：`pop`，缓动 `cubic-bezier(0.22, 1, 0.36, 1)`，错峰 3 帧\n- **镜头漂移**：0.35（持续运镜开启）\n- **转场**：`wipe`，6 帧\n- **声音密度**：high\n\n## 禁止\n- 柔边模糊的硬边印刷元素混用\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#fdf6e3\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#7a6f63\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"risograph\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#fdf6e3","foreground":"#16130f","muted":"#7a6f63","accent":"#ff4f79","secondary":"#2b6cff","archetype":"editorial","anchor":"overlay","density":"balanced","glow":0,"grade":"none","tempo":"energetic","entrance":"pop","transition":"wipe"},"html":null,"image":"renders/risograph.svg"}</script>
+</article>
+<article class="card" data-tags="art clay cute 3d" data-text="clay 黏土定格 art clay cute 3d 圆润造型、柔和顶光、橡皮泥质感，亲切可爱。">
+  <div class="thumb"><img loading="lazy" src="renders/clay.svg" alt="黏土定格"></div>
+  <div class="meta">
+    <div class="name">黏土定格</div>
+    <div class="vibe">圆润造型、柔和顶光、橡皮泥质感，亲切可爱。</div>
+    <div class="tags"><span class="tag">art</span><span class="tag">clay</span><span class="tag">cute</span><span class="tag">3d</span></div>
+    <div class="chipsrow">
+      <span class="pill">editorial</span>
+      <span class="pill">balanced</span>
+      <span class="pill">dissolve</span>
+    </div>
+  </div>
+  <button class="open" data-id="clay">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 黏土定格（clay）\n\n> 圆润造型、柔和顶光、橡皮泥质感，亲切可爱。\n\n## 什么时候用\n儿童、科普入门、生活常识、轻松话题。\n\n## 取景\n- **构图锚点**：`overlay`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：56（设计画布 720 宽为基准）\n- **信息密度**：sparse\n- **标题缩放**：1；分隔线粗细 1\n\n## 材质\n- **纹理**：`none`，强度 0.06\n- **圆角 / 描边 / 投影**：24px / none / 20\n- **暗角 / 辉光**：0 / 0\n\n## 颜色\n- **底色**：`#fdf1e7`\n- **主文字**：`#3a2e28`\n- **次要文字**：`#8a7a70`\n- **强调**：`#e8825a`\n- **二次强调**：`#6fae8f`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：圆体（亲和），字重 700，字距 0，行高 1.3\n- **正文**：圆体（亲和），字重 400\n- **字幕**：圆体（亲和），带底框，每行 ≤18 字，整句同色\n\n## 运动\n- **节奏**：balanced（拍长 24 帧）\n- **入场**：`scale-in`，缓动 `cubic-bezier(0.22, 1, 0.36, 1)`，错峰 6 帧\n- **镜头漂移**：0.35（持续运镜开启）\n- **转场**：`dissolve`，10 帧\n- **声音密度**：medium\n\n## 禁止\n- 没有额外限制，但仍要避免元素互相遮挡\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#fdf1e7\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#8a7a70\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"clay\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#fdf1e7","foreground":"#3a2e28","muted":"#8a7a70","accent":"#e8825a","secondary":"#6fae8f","archetype":"editorial","anchor":"overlay","density":"sparse","glow":0,"grade":"none","tempo":"balanced","entrance":"scale-in","transition":"dissolve"},"html":null,"image":"renders/clay.svg"}</script>
+</article>
+<article class="card" data-tags="art pixel retro game" data-text="pixel 像素游戏 art pixel retro game 低分辨率色板、硬边、像素网格与 8bit 节奏。">
+  <div class="thumb"><img loading="lazy" src="renders/pixel.svg" alt="像素游戏"></div>
+  <div class="meta">
+    <div class="name">像素游戏</div>
+    <div class="vibe">低分辨率色板、硬边、像素网格与 8bit 节奏。</div>
+    <div class="tags"><span class="tag">art</span><span class="tag">pixel</span><span class="tag">retro</span><span class="tag">game</span></div>
+    <div class="chipsrow">
+      <span class="pill">editorial</span>
+      <span class="pill">energetic</span>
+      <span class="pill">cut</span>
+    </div>
+  </div>
+  <button class="open" data-id="pixel">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 像素游戏（pixel）\n\n> 低分辨率色板、硬边、像素网格与 8bit 节奏。\n\n## 什么时候用\n游戏、计算机史、极客文化。\n\n## 取景\n- **构图锚点**：`stack`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：38（设计画布 720 宽为基准）\n- **信息密度**：balanced\n- **标题缩放**：1；分隔线粗细 3\n\n## 材质\n- **纹理**：`grid`，强度 0.12\n- **圆角 / 描边 / 投影**：0px / thick / 0\n- **暗角 / 辉光**：0 / 0\n\n## 颜色\n- **底色**：`#1a1c2c`\n- **主文字**：`#f4f4f4`\n- **次要文字**：`#94b0c2`\n- **强调**：`#ef7d57`\n- **二次强调**：`#41a6f6`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：等宽（数据、仪表），字重 700，字距 2，行高 1.3\n- **正文**：等宽（数据、仪表），字重 400\n- **字幕**：等宽（数据、仪表），带底框，每行 ≤18 字，逐字高亮\n\n## 运动\n- **节奏**：energetic（拍长 12 帧）\n- **入场**：`pop`，缓动 `steps(6)`，错峰 2 帧\n- **镜头漂移**：0（画面保持静止，便于读图）\n- **转场**：`cut`，0 帧\n- **声音密度**：high\n\n## 禁止\n- 没有额外限制，但仍要避免元素互相遮挡\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#1a1c2c\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#94b0c2\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"pixel\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#1a1c2c","foreground":"#f4f4f4","muted":"#94b0c2","accent":"#ef7d57","secondary":"#41a6f6","archetype":"editorial","anchor":"stack","density":"balanced","glow":0,"grade":"none","tempo":"energetic","entrance":"pop","transition":"cut"},"html":null,"image":"renders/pixel.svg"}</script>
+</article>
+<article class="card" data-tags="art neon dystopia tech" data-text="cyberpunk 赛博朋克 art neon dystopia tech 霓虹都市夜景：青品撞色、边缘辉光、湿面反光、HUD 与故障闪断。">
+  <div class="thumb"><img loading="lazy" src="renders/cyberpunk.svg" alt="赛博朋克"></div>
+  <div class="meta">
+    <div class="name">赛博朋克</div>
+    <div class="vibe">霓虹都市夜景：青品撞色、边缘辉光、湿面反光、HUD 与故障闪断。</div>
+    <div class="tags"><span class="tag">art</span><span class="tag">neon</span><span class="tag">dystopia</span><span class="tag">tech</span></div>
+    <div class="chipsrow">
+      <span class="pill">cinematic</span>
+      <span class="pill">energetic</span>
+      <span class="pill">flash</span>
+    </div>
+  </div>
+  <button class="open" data-id="cyberpunk">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 赛博朋克（cyberpunk）\n\n> 霓虹都市夜景：青品撞色、边缘辉光、湿面反光、HUD 与故障闪断。\n\n## 什么时候用\n科技、AI、都市、赛博题材；需要\"信息密度 + 霓虹\"的强视觉。\n\n## 取景\n- **构图锚点**：`overlay`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：40（设计画布 720 宽为基准）\n- **信息密度**：dense\n- **标题缩放**：1；分隔线粗细 1\n\n## 材质\n- **纹理**：`scanline`，强度 0.12\n- **圆角 / 描边 / 投影**：2px / none / 18\n- **暗角 / 辉光**：0.5 / 1（已开启 bloom、舞台光池与调色层）\n\n## 颜色\n- **底色**：`#05060E`\n- **主文字**：`#E8F4FF`\n- **次要文字**：`#6E7B96`\n- **强调**：`#3CE0FF`\n- **二次强调**：`#FF3DA6`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：窄体无衬线（力量、标题张力），字重 900，字距 -1，行高 1.18\n- **正文**：系统无衬线，字重 400\n- **字幕**：系统无衬线，带底框，每行 ≤18 字，逐字高亮\n\n## 运动\n- **节奏**：energetic（拍长 12 帧）\n- **入场**：`pop`，缓动 `cubic-bezier(0.22, 1, 0.36, 1)`，错峰 2 帧\n- **镜头漂移**：0.4（持续运镜开启）\n- **转场**：`flash`，4 帧\n- **声音密度**：high\n\n## 禁止\n- 没有额外限制，但仍要避免元素互相遮挡\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"sun\",\n      \"x\": 0.5,\n      \"y\": 0.3,\n      \"r\": 0.08,\n      \"color\": \"#3CE0FF\",\n      \"glow\": 1\n    },\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#05060E\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#6E7B96\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"cyberpunk\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#05060E","foreground":"#E8F4FF","muted":"#6E7B96","accent":"#3CE0FF","secondary":"#FF3DA6","archetype":"cinematic","anchor":"overlay","density":"dense","glow":1,"grade":"cinematic","tempo":"energetic","entrance":"pop","transition":"flash"},"html":null,"image":"renders/cyberpunk.svg"}</script>
+</article>
+<article class="card" data-tags="premium editorial warm claude" data-text="atelier 暖白工作室 premium editorial warm claude 暖白纸底、墨黑正文、珊瑚强调，衬线标题配无衬线正文，留白宽裕。">
+  <div class="thumb"><img loading="lazy" src="renders/atelier.svg" alt="暖白工作室"></div>
+  <div class="meta">
+    <div class="name">暖白工作室</div>
+    <div class="vibe">暖白纸底、墨黑正文、珊瑚强调，衬线标题配无衬线正文，留白宽裕。</div>
+    <div class="tags"><span class="tag">premium</span><span class="tag">editorial</span><span class="tag">warm</span><span class="tag">claude</span></div>
+    <div class="chipsrow">
+      <span class="pill">editorial</span>
+      <span class="pill">balanced</span>
+      <span class="pill">dissolve</span>
+    </div>
+  </div>
+  <button class="open" data-id="atelier">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 暖白工作室（atelier）\n\n> 暖白纸底、墨黑正文、珊瑚强调，衬线标题配无衬线正文，留白宽裕。\n\n## 什么时候用\n知识讲解、产品思维、需要\"高级感但不冷淡\"的竖屏内容。\n\n## 取景\n- **构图锚点**：`overlay`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：60（设计画布 720 宽为基准）\n- **信息密度**：balanced\n- **标题缩放**：1；分隔线粗细 1\n\n## 材质\n- **纹理**：`paper`，强度 0.05\n- **圆角 / 描边 / 投影**：16px / hairline / 24\n- **暗角 / 辉光**：0.08 / 0\n\n## 颜色\n- **底色**：`#F0EEE6`\n- **主文字**：`#141413`\n- **次要文字**：`#5E5D59`\n- **强调**：`#D97757`\n- **二次强调**：`#788C5D`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：衬线（编辑感、有观点），字重 600，字距 -0.6，行高 1.34\n- **正文**：系统无衬线，字重 400\n- **字幕**：系统无衬线，带底框，每行 ≤18 字，整句同色\n\n## 运动\n- **节奏**：balanced（拍长 24 帧）\n- **入场**：`fade-up`，缓动 `cubic-bezier(0.16, 1, 0.3, 1)`，错峰 6 帧\n- **镜头漂移**：0.28（持续运镜开启）\n- **转场**：`dissolve`，16 帧\n- **声音密度**：medium\n\n## 禁止\n- 彩色渐变发光（除非 glow 已开）\n- 多于一个强调色\n- 满屏元素\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#F0EEE6\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#5E5D59\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"atelier\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#F0EEE6","foreground":"#141413","muted":"#5E5D59","accent":"#D97757","secondary":"#788C5D","archetype":"editorial","anchor":"overlay","density":"balanced","glow":0,"grade":"none","tempo":"balanced","entrance":"fade-up","transition":"dissolve"},"html":null,"image":"renders/atelier.svg"}</script>
+</article>
+<article class="card" data-tags="showcase cinematic film dark" data-text="dusk-teal 暮色青橙 showcase cinematic film dark 青蓝暮色与金橙逆光对置，人物只有剪影与轮廓光，强调景深与体积光。">
+  <div class="thumb"><img loading="lazy" src="renders/dusk-teal.svg" alt="暮色青橙"></div>
+  <div class="meta">
+    <div class="name">暮色青橙</div>
+    <div class="vibe">青蓝暮色与金橙逆光对置，人物只有剪影与轮廓光，强调景深与体积光。</div>
+    <div class="tags"><span class="tag">showcase</span><span class="tag">cinematic</span><span class="tag">film</span><span class="tag">dark</span></div>
+    <div class="chipsrow">
+      <span class="pill">cinematic</span>
+      <span class="pill">calm</span>
+      <span class="pill">dissolve</span>
+    </div>
+  </div>
+  <button class="open" data-id="dusk-teal">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 暮色青橙（dusk-teal）\n\n> 青蓝暮色与金橙逆光对置，人物只有剪影与轮廓光，强调景深与体积光。\n\n## 什么时候用\n需要\"电影镜头\"而不是\"插图\"的叙事：寓言、事件、人物；冷暖和对抗同步。\n\n## 取景\n- **构图锚点**：`overlay`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：64（设计画布 720 宽为基准）\n- **信息密度**：sparse\n- **标题缩放**：1；分隔线粗细 1\n\n## 材质\n- **纹理**：`grain`，强度 0.12\n- **圆角 / 描边 / 投影**：0px / none / 0\n- **暗角 / 辉光**：0.55 / 0.75（已开启 bloom、舞台光池与调色层）\n\n## 颜色\n- **底色**：`#0A1218`\n- **主文字**：`#EFE7D6`\n- **次要文字**：`#5A6E78`\n- **强调**：`#E8A65C`\n- **二次强调**：`#3E7C8C`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：衬线（编辑感、有观点），字重 500，字距 2，行高 1.5\n- **正文**：系统无衬线，字重 400\n- **字幕**：系统无衬线，无底框，每行 ≤18 字，整句同色\n\n## 运动\n- **节奏**：calm（拍长 36 帧）\n- **入场**：`fade`，缓动 `cubic-bezier(0.16, 1, 0.3, 1)`，错峰 10 帧\n- **镜头漂移**：0.65（持续运镜开启）\n- **转场**：`dissolve`，26 帧\n- **声音密度**：sparse\n\n## 禁止\n- 纯白底\n- 低对比灰字\n- 静止不动的整镜\n- 大面积纯白\n- 细字压暗背景\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"sun\",\n      \"x\": 0.5,\n      \"y\": 0.3,\n      \"r\": 0.08,\n      \"color\": \"#E8A65C\",\n      \"glow\": 0.75\n    },\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#0A1218\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#5A6E78\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"dusk-teal\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#0A1218","foreground":"#EFE7D6","muted":"#5A6E78","accent":"#E8A65C","secondary":"#3E7C8C","archetype":"cinematic","anchor":"overlay","density":"sparse","glow":0.75,"grade":"cinematic","tempo":"calm","entrance":"fade","transition":"dissolve"},"html":null,"image":"renders/dusk-teal.svg"}</script>
+</article>
+<article class="card" data-tags="art anime youth bright" data-text="anime-cel 动漫赛璐璐 art anime youth bright 赛璐璐分色：平涂两到三阶、硬边阴影、放射速度线、逆光轮廓。">
+  <div class="thumb"><img loading="lazy" src="renders/anime-cel.svg" alt="动漫赛璐璐"></div>
+  <div class="meta">
+    <div class="name">动漫赛璐璐</div>
+    <div class="vibe">赛璐璐分色：平涂两到三阶、硬边阴影、放射速度线、逆光轮廓。</div>
+    <div class="tags"><span class="tag">art</span><span class="tag">anime</span><span class="tag">youth</span><span class="tag">bright</span></div>
+    <div class="chipsrow">
+      <span class="pill">poster</span>
+      <span class="pill">energetic</span>
+      <span class="pill">flash</span>
+    </div>
+  </div>
+  <button class="open" data-id="anime-cel">查看提示词与代码</button>
+  <script type="application/json" class="prompt-data">{"prompt":"# 动漫赛璐璐（anime-cel）\n\n> 赛璐璐分色：平涂两到三阶、硬边阴影、放射速度线、逆光轮廓。\n\n## 什么时候用\n青春、校园、热血、情绪镜头；需要\"动画截图\"的强对比与速度感。\n\n## 取景\n- **构图锚点**：`overlay`（split 左文右图 / stack 上下 / overlay 满幅浮层 / full 满幅）\n- **页边距**：56（设计画布 720 宽为基准）\n- **信息密度**：sparse\n- **标题缩放**：1；分隔线粗细 2\n\n## 材质\n- **纹理**：`none`，强度 0\n- **圆角 / 描边 / 投影**：0px / none / 0\n- **暗角 / 辉光**：0.18 / 0.5（已开启 bloom、舞台光池与调色层）\n\n## 颜色\n- **底色**：`#2B6EDB`\n- **主文字**：`#FFFFFF`\n- **次要文字**：`#1B2340`\n- **强调**：`#FFE066`\n- **二次强调**：`#FF6FA5`\n强调色面积控制在 5% 以内：只给数字、一个关键词或一条下划线。\n\n## 字\n- **标题**：窄体无衬线（力量、标题张力），字重 900，字距 2，行高 1.16\n- **正文**：系统无衬线，字重 400\n- **字幕**：系统无衬线，无底框，每行 ≤18 字，逐字高亮\n\n## 运动\n- **节奏**：energetic（拍长 12 帧）\n- **入场**：`pop`，缓动 `cubic-bezier(0.22, 1, 0.36, 1)`，错峰 2 帧\n- **镜头漂移**：0.5（持续运镜开启）\n- **转场**：`flash`，3 帧\n- **声音密度**：high\n\n## 禁止\n- 没有额外限制，但仍要避免元素互相遮挡\n\n## 可直接用的画面骨架\n```json\n{\n  \"type\": \"illustration\",\n  \"layers\": [\n    {\n      \"kind\": \"mist\",\n      \"y\": 0.62,\n      \"thickness\": 0.1,\n      \"color\": \"#2B6EDB\",\n      \"opacity\": 0.5\n    },\n    {\n      \"kind\": \"mountain\",\n      \"x\": 0.5,\n      \"y\": 0.72,\n      \"width\": 1.1,\n      \"height\": 0.2,\n      \"peaks\": 3,\n      \"color\": \"#1B2340\",\n      \"opacity\": 0.55\n    }\n  ]\n}\n```\n\n---\n渲染时不要手写这些数值：项目里写 `\"style\": {\"pack\": \"anime-cel\"}` 即可，其余由 token 层保证一致。\n","tokens":{"background":"#2B6EDB","foreground":"#FFFFFF","muted":"#1B2340","accent":"#FFE066","secondary":"#FF6FA5","archetype":"poster","anchor":"overlay","density":"sparse","glow":0.5,"grade":"none","tempo":"energetic","entrance":"pop","transition":"flash"},"html":null,"image":"renders/anime-cel.svg"}</script>
+</article>
+</div><div class="empty" id="empty" hidden>没有匹配的风格</div></main>
+<dialog id="dlg"><div class="dlg">
+  <div class="prev"><img id="d-img" alt=""></div>
+  <div class="detail">
+    <button class="close" id="close">×</button>
+    <h2 id="d-name"></h2>
+    <div class="block"><h3>提示词 PROMPT（与左侧画面同源）</h3><pre id="d-prompt"></pre>
+      <div class="row"><button class="act" data-copy="prompt">复制提示词</button></div></div>
+    <div class="block"><h3>设计 TOKEN</h3><pre id="d-tokens"></pre>
+      <div class="row"><button class="act" data-copy="tokens">复制 JSON</button></div></div>
+  </div>
+</div></dialog>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var dlg=document.getElementById('dlg'), current=null;
+  var count=document.getElementById('count'), empty=document.getElementById('empty'), q=document.getElementById('q');
+  function update(){
+    var needle=(q.value||'').trim().toLowerCase(), shown=0;
+    cards.forEach(function(card){
+      var hit=!needle||(card.dataset.text||'').toLowerCase().indexOf(needle)>=0;
+      card.hidden=!hit; if(hit)shown++;
+    });
+    count.textContent=shown+' / '+cards.length;
+    empty.hidden=shown>0;
+  }
+  q.addEventListener('input',update);
+  cards.forEach(function(card){
+    card.querySelector('.open').addEventListener('click',function(){
+      current=JSON.parse(card.querySelector('.prompt-data').textContent);
+      document.getElementById('d-name').textContent=card.querySelector('.name').textContent;
+      document.getElementById('d-img').src=current.image;
+      document.getElementById('d-prompt').textContent=current.prompt;
+      document.getElementById('d-tokens').textContent=JSON.stringify(current.tokens,null,2);
+      dlg.showModal();
+    });
+  });
+  document.getElementById('close').addEventListener('click',function(){dlg.close();});
+  function copy(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(function(){return true;},function(){return fallback(text);});
+    return Promise.resolve(fallback(text));
+  }
+  function fallback(text){
+    var a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.select();
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}
+    a.remove();return ok;
+  }
+  [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!current)return;
+      var kind=btn.dataset.copy;
+      var text=kind==='prompt'?current.prompt:JSON.stringify(current.tokens,null,2);
+      copy(text).then(function(ok){
+        var label=btn.textContent;btn.textContent=ok?'已复制 ✓':'复制失败';
+        setTimeout(function(){btn.textContent=label;},1400);
+      });
+    });
+  });
+  update();
+})();
+</script>
+</body></html>

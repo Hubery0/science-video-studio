@@ -1,0 +1,14 @@
+{
+  "type": "command",
+  "command": "node",
+  "args": [
+    "./your-generator.mjs",
+    "--prompt", "{prompt}",
+    "--negative", "{negativePrompt}",
+    "--seed", "{seed}",
+    "--duration", "{duration}",
+    "--aspect", "{aspect}",
+    "--out", "{out}"
+  ],
+  "timeoutMs": 900000
+}

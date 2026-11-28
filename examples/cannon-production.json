@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "project": "cannon.json",
+  "durationRange": {"minSeconds": 15, "maxSeconds": 30},
+  "scenes": [{
+    "id": "experiment",
+    "engine": "local-neural",
+    "speed": 1,
+    "offsetSeconds": 0.25,
+    "tailSeconds": 0.7,
+    "events": [
+      {"target": "launch-1", "cue": 1, "offsetSeconds": 0.1},
+      {"target": "launch-2", "cue": 2, "offsetSeconds": 0.1},
+      {"target": "launch-3", "cue": 3, "offsetSeconds": 0.1},
+      {"target": "comparison", "cue": 4, "offsetSeconds": 0.2}
+    ]
+  }]
+}

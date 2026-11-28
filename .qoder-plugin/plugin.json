@@ -1,0 +1,6 @@
+{
+  "name": "science-video-studio",
+  "version": "0.3.0",
+  "description": "从选题到成片的竖屏短视频工作流：7 种叙事模式、40 个 token 化风格包、9 种动效语义、节拍网格与竖屏安全区，Remotion / Blender 代码渲染，AI 生成镜头清单，句级出处审查，批量变体去重与抖音交付清单。",
+  "keywords": ["qoder-plugin", "science-video", "remotion", "blender", "douyin", "vertical-video", "storyboard"]
+}

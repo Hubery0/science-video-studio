@@ -1,0 +1,736 @@
+{
+  "version": 1,
+  "id": "jing-ye-si",
+  "title": "静夜思：二十个字为什么能让人想家",
+  "domain": "古典诗词",
+  "audience": "对古诗有兴趣的普通观众",
+  "mode": "essay",
+  "style": {
+    "pack": "ink-wash",
+    "motion": "calm"
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "timing": {
+    "bpm": 72,
+    "beatsPerBar": 4
+  },
+  "targetDurationSeconds": 58,
+  "voice": {
+    "mode": "sapi",
+    "name": "Microsoft Huihui Desktop",
+    "rate": 0
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontSize": 34
+  },
+  "mix": {
+    "targetLufs": -16,
+    "ceilingDbtp": -1,
+    "bgm": {
+      "audio": "bgm/atelier-bed.wav",
+      "levelDb": -24,
+      "duckDb": -12,
+      "rampSeconds": 0.3
+    }
+  },
+  "creative": {
+    "route": "narrative",
+    "subject": "静夜思",
+    "question": "一首二十字、没有生僻词的诗，为什么能流传一千三百年？",
+    "thesis": "它不解释乡愁，只给了一个动作序列：抬头、低头。读者自己把乡愁填了进去。",
+    "visualThread": "同一片夜色：月、山、雾、霜地，逐镜推近再退回。",
+    "styleRules": [
+      "宣纸底、浓淡墨山、留白为主，朱红只用于一处",
+      "月为唯一光源，月光落地形成霜",
+      "镜头极慢，靠雾带分层制造纵深"
+    ]
+  },
+  "sources": [
+    {
+      "id": "jingyesi",
+      "title": "靜夜思 — 维基百科",
+      "url": "https://zh.wikipedia.org/wiki/%E9%9D%9C%E5%A4%9C%E6%80%9D",
+      "supports": "《静夜思》为李白五言绝句，全文二十字，历代传诵。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "night",
+      "durationSeconds": 6,
+      "eyebrow": "一个秋夜",
+      "heading": "李白睡不着",
+      "emphasis": "睡不着",
+      "description": "月光太亮，照到了床前。",
+      "keyPoints": [],
+      "caveat": "画面为程序化水墨示意，非古画复原。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "scene",
+        "subject": "月下的山与雾",
+        "action": "远山从雾里显形，月亮升起",
+        "takeaway": "这是一个安静的夜晚"
+      },
+      "narration": [
+        {
+          "text": "一个秋天的夜里，李白睡不着。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "mist",
+            "y": 0.52,
+            "thickness": 0.12,
+            "color": "#ffffff",
+            "opacity": 0.8
+          },
+          {
+            "kind": "mountain",
+            "x": 0.32,
+            "y": 0.66,
+            "width": 1.1,
+            "height": 0.135,
+            "peaks": 7,
+            "color": "#a8a294",
+            "opacity": 0.45
+          },
+          {
+            "kind": "mist",
+            "y": 0.66,
+            "thickness": 0.1,
+            "color": "#ffffff",
+            "opacity": 0.75
+          },
+          {
+            "kind": "mountain",
+            "x": 0.66,
+            "y": 0.8,
+            "width": 1.2,
+            "height": 0.171,
+            "peaks": 6,
+            "color": "#4a463c",
+            "opacity": 0.55
+          },
+          {
+            "kind": "sphere",
+            "x": 0.74,
+            "y": 0.3,
+            "r": 0.07,
+            "color": "#efe9dc",
+            "rim": "#7d776c"
+          },
+          {
+            "kind": "particles",
+            "count": 24,
+            "color": "#3a3a34",
+            "size": 0.22,
+            "speed": 0.1,
+            "opacity": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "twenty",
+      "durationSeconds": 6,
+      "eyebrow": "全文",
+      "heading": "一共二十个字",
+      "emphasis": "二十",
+      "description": "没有一个生僻词，没有一个典故。",
+      "keyPoints": [
+        "床前明月光，疑是地上霜",
+        "举头望明月，低头思故乡"
+      ],
+      "caveat": "诗题与作者为通行说法，个别版本字句略有差异。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "sequence",
+      "anchor": "overlay",
+      "direction": {
+        "role": "scene",
+        "subject": "四句诗与月",
+        "action": "月在山间，墨点缓缓浮起",
+        "takeaway": "语言极简，是它流传的前提"
+      },
+      "narration": [
+        {
+          "text": "他写下二十个字，没有一个生僻词。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "mountain",
+            "x": 0.5,
+            "y": 0.72,
+            "width": 1.3,
+            "height": 0.18000000000000002,
+            "peaks": 7,
+            "color": "#8c8678",
+            "opacity": 0.35
+          },
+          {
+            "kind": "sphere",
+            "x": 0.5,
+            "y": 0.26,
+            "r": 0.11,
+            "color": "#efe9dc",
+            "rim": "#7d776c"
+          },
+          {
+            "kind": "particles",
+            "count": 30,
+            "color": "#3a3a34",
+            "size": 0.2,
+            "speed": 0.08,
+            "opacity": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "durationSeconds": 6,
+      "eyebrow": "问题",
+      "heading": "为什么被念了一千多年",
+      "emphasis": "一千多年",
+      "description": "没有故事，没有议论，只有四个动作。",
+      "keyPoints": [],
+      "caveat": "流传时间按通常说法表述，非精确纪年。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "compare",
+      "anchor": "overlay",
+      "direction": {
+        "role": "drift",
+        "subject": "月光柱与霜地",
+        "action": "月光从月落到地面，形成一条光柱",
+        "takeaway": "关键不在辞藻，而在它给了读者一个位置"
+      },
+      "narration": [
+        {
+          "text": "可为什么，它被念了一千三百年？",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "mountain",
+            "x": 0.2,
+            "y": 0.7,
+            "width": 0.9,
+            "height": 0.14400000000000002,
+            "peaks": 6,
+            "color": "#b0aa9c",
+            "opacity": 0.3
+          },
+          {
+            "kind": "sphere",
+            "x": 0.72,
+            "y": 0.3,
+            "r": 0.08,
+            "color": "#efe9dc",
+            "rim": "#7d776c"
+          },
+          {
+            "kind": "beam",
+            "from": [
+              0.7,
+              0.24
+            ],
+            "to": [
+              0.52,
+              0.78
+            ],
+            "color": "#d8d2c2",
+            "width": 0.8800000000000001,
+            "bend": 0.02,
+            "arrow": false
+          },
+          {
+            "kind": "ground",
+            "y": 0.8,
+            "color": "#e9e3d3",
+            "opacity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "line-one",
+      "durationSeconds": 7,
+      "eyebrow": "第一句",
+      "heading": "床前明月光",
+      "emphasis": "明月光",
+      "description": "月光落在地上，像一层薄薄的白。",
+      "keyPoints": [],
+      "caveat": "「床」有井栏、坐具等不同解释，画面不指定具体器物。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "anchor",
+        "subject": "地上的光",
+        "action": "光柱落在霜地上，白点渐亮",
+        "takeaway": "读者先看见的是光，不是情绪"
+      },
+      "narration": [
+        {
+          "text": "床前明月光，疑是地上霜。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.62,
+            "color": "#e9e3d3",
+            "opacity": 1
+          },
+          {
+            "kind": "beam",
+            "from": [
+              0.62,
+              0.1
+            ],
+            "to": [
+              0.42,
+              0.66
+            ],
+            "color": "#ffffff",
+            "width": 1.2100000000000002,
+            "bend": 0.01,
+            "arrow": false
+          },
+          {
+            "kind": "scatter",
+            "origin": [
+              0.44,
+              0.66
+            ],
+            "direction": [
+              0.2,
+              0.05
+            ],
+            "count": 30,
+            "spread": 0.3,
+            "color": "#ffffff",
+            "size": 0.3
+          },
+          {
+            "kind": "sphere",
+            "x": 0.66,
+            "y": 0.3,
+            "r": 0.06,
+            "color": "#efe9dc",
+            "rim": "#7d776c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "line-two",
+      "durationSeconds": 7,
+      "eyebrow": "第二句",
+      "heading": "疑是地上霜",
+      "emphasis": "霜",
+      "description": "亮到让人认错，这才是诗眼。",
+      "keyPoints": [],
+      "caveat": "「疑」是错觉，不是比喻，画面因此保留光的形状。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "compare",
+      "anchor": "overlay",
+      "direction": {
+        "role": "anchor",
+        "subject": "霜与光的边界",
+        "action": "白色颗粒散开又凝住",
+        "takeaway": "一个错觉，把读者拉进现场"
+      },
+      "narration": [
+        {
+          "text": "月光太亮，他一时以为是霜。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.58,
+            "color": "#e3dccb",
+            "opacity": 1
+          },
+          {
+            "kind": "scatter",
+            "origin": [
+              0.5,
+              0.6
+            ],
+            "direction": [
+              0.3,
+              0.1
+            ],
+            "count": 48,
+            "spread": 0.5,
+            "color": "#ffffff",
+            "size": 0.34
+          },
+          {
+            "kind": "mountain",
+            "x": 0.18,
+            "y": 0.56,
+            "width": 0.7,
+            "height": 0.108,
+            "peaks": 6,
+            "color": "#b8b2a4",
+            "opacity": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "line-three",
+      "durationSeconds": 7,
+      "eyebrow": "第三句",
+      "heading": "举头望明月",
+      "emphasis": "举头",
+      "description": "他抬头，看见的还是那个月亮。",
+      "keyPoints": [],
+      "caveat": "画面不出现人物正脸，避免代入特定形象。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "scale",
+      "anchor": "overlay",
+      "direction": {
+        "role": "return",
+        "subject": "月亮",
+        "action": "镜头上移，月亮变大",
+        "takeaway": "抬头的动作，才是情绪的转折"
+      },
+      "narration": [
+        {
+          "text": "举头望明月，低头思故乡。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "mist",
+            "y": 0.74,
+            "thickness": 0.16,
+            "color": "#ffffff",
+            "opacity": 0.85
+          },
+          {
+            "kind": "mountain",
+            "x": 0.5,
+            "y": 0.86,
+            "width": 1.4,
+            "height": 0.14400000000000002,
+            "peaks": 7,
+            "color": "#4a463c",
+            "opacity": 0.45
+          },
+          {
+            "kind": "sphere",
+            "x": 0.5,
+            "y": 0.3,
+            "r": 0.16,
+            "color": "#efe9dc",
+            "rim": "#7d776c"
+          },
+          {
+            "kind": "ring",
+            "x": 0.5,
+            "y": 0.3,
+            "r": 0.22,
+            "color": "#a6301f",
+            "width": 0.18,
+            "dash": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "turn",
+      "durationSeconds": 7,
+      "eyebrow": "转折",
+      "heading": "一个抬头，一个低头",
+      "emphasis": "低头",
+      "description": "整首诗的力量，都在这个动作里。",
+      "keyPoints": [],
+      "caveat": "动作解读为常见赏析观点，非唯一解释。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "path",
+      "anchor": "overlay",
+      "direction": {
+        "role": "return",
+        "subject": "上下两个方向",
+        "action": "月亮在上，故乡在画面下方极远处",
+        "takeaway": "空间的方向就是情绪的方向"
+      },
+      "narration": [
+        {
+          "text": "一个抬头，一个低头。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        },
+        {
+          "text": "整首诗就成了。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "mist",
+            "y": 0.42,
+            "thickness": 0.1,
+            "color": "#ffffff",
+            "opacity": 0.7
+          },
+          {
+            "kind": "sphere",
+            "x": 0.5,
+            "y": 0.3,
+            "r": 0.09,
+            "color": "#efe9dc",
+            "rim": "#7d776c"
+          },
+          {
+            "kind": "mountain",
+            "x": 0.5,
+            "y": 0.92,
+            "width": 1.6,
+            "height": 0.18000000000000002,
+            "peaks": 7,
+            "color": "#3a3a34",
+            "opacity": 0.4
+          },
+          {
+            "kind": "particles",
+            "count": 18,
+            "color": "#a6301f",
+            "size": 0.24,
+            "speed": 0.12,
+            "opacity": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "id": "leave",
+      "durationSeconds": 6,
+      "eyebrow": "留白",
+      "heading": "他没说想家",
+      "emphasis": "没说",
+      "description": "只说了霜，剩下的交给读的人。",
+      "keyPoints": [],
+      "caveat": "这是赏析，不是诗人自述。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "return",
+        "subject": "霜地",
+        "action": "画面几乎静止，只剩墨点缓慢散开",
+        "takeaway": "不写情绪，情绪才留得住"
+      },
+      "narration": [
+        {
+          "text": "他没说想家，只说了霜。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.66,
+            "color": "#e9e3d3",
+            "opacity": 1
+          },
+          {
+            "kind": "scatter",
+            "origin": [
+              0.5,
+              0.7
+            ],
+            "direction": [
+              0.2,
+              0.1
+            ],
+            "count": 26,
+            "spread": 0.55,
+            "color": "#ffffff",
+            "size": 0.28
+          },
+          {
+            "kind": "mountain",
+            "x": 0.5,
+            "y": 0.62,
+            "width": 1.5,
+            "height": 0.07200000000000001,
+            "peaks": 7,
+            "color": "#c2bcae",
+            "opacity": 0.35
+          }
+        ]
+      }
+    },
+    {
+      "id": "now",
+      "durationSeconds": 6,
+      "eyebrow": "一千三百年后",
+      "heading": "你也会在这样的夜里想起谁",
+      "emphasis": "想起谁",
+      "description": "诗没有变，变的是读它的人。",
+      "keyPoints": [],
+      "caveat": "结尾为开放式提问，不是史料结论。",
+      "sourceIds": [
+        "jingyesi"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "return",
+        "subject": "同一片夜色的远景",
+        "action": "镜头退回最初的构图",
+        "takeaway": "首尾同一画面，读者完成一次往返"
+      },
+      "narration": [
+        {
+          "text": "一千三百年后，你也会在这样的夜里想起谁。",
+          "evidence": {
+            "kind": "fact",
+            "sourceIds": [
+              "jingyesi"
+            ]
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "mist",
+            "y": 0.52,
+            "thickness": 0.12,
+            "color": "#ffffff",
+            "opacity": 0.8
+          },
+          {
+            "kind": "mountain",
+            "x": 0.32,
+            "y": 0.66,
+            "width": 1.1,
+            "height": 0.135,
+            "peaks": 7,
+            "color": "#a8a294",
+            "opacity": 0.45
+          },
+          {
+            "kind": "mist",
+            "y": 0.66,
+            "thickness": 0.1,
+            "color": "#ffffff",
+            "opacity": 0.75
+          },
+          {
+            "kind": "mountain",
+            "x": 0.66,
+            "y": 0.8,
+            "width": 1.2,
+            "height": 0.171,
+            "peaks": 6,
+            "color": "#4a463c",
+            "opacity": 0.55
+          },
+          {
+            "kind": "sphere",
+            "x": 0.74,
+            "y": 0.3,
+            "r": 0.07,
+            "color": "#efe9dc",
+            "rim": "#7d776c"
+          }
+        ]
+      }
+    }
+  ]
+}

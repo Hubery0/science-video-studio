@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "id": "standard-measure",
+  "title": "统一度量衡，到底统一了什么？",
+  "domain": "历史 / 计量",
+  "audience": "对秦代历史和日常测量感兴趣的普通观众",
+  "creative": {
+    "route": "narrative",
+    "question": "统一度量衡只是把尺子的名字改成一样吗？",
+    "thesis": "共同标准不仅涉及单位名称，还涉及单位的实际大小；同物不同读数的示意解释了这个区别。",
+    "visualThread": "同一块布始终不变，两把尺从单位不同到单位相同，旧刻度保留作对照。",
+    "styleRules": ["纸色背景、织纹物件与朱砂/青绿双尺构成同一视觉体系", "物体长度、起点和终点始终固定，只改变测量单位", "历史事实逐句绑定博物馆资料，假想尺子的比例不作为历史数据", "画面主体连续保留，不用切换标题卡代替因果变化", "字幕与示意边界固定在底部安全区"]
+  },
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "targetDurationSeconds": 36,
+  "style": {"preset": "paper", "motion": "calm"},
+  "voice": {"mode": "imported", "name": "Melo 中文原音色"},
+  "subtitles": {"fontSize": 28},
+  "sources": [
+    {
+      "id": "henan-qin-weight",
+      "title": "河南博物院 — 秦始皇廿六年诏书权",
+      "url": "https://www.chnmus.net/ch/collection/appraise/details.html?id=512159158709033041",
+      "supports": "2026-11-22读取深度品鉴及秦权的管理和校检制度：诏书铭文年代为公元前221年；统一涉及单位、进位制和量值标准，长度、容积、重量须有具体参照物。支持旁白中历史日期和统一标准的含义，不支持画面六格/四格比例，不宣称各地当年已经毫无误差。"
+    },
+    {
+      "id": "shanghai-shangyang",
+      "title": "上海博物馆 — 商鞅方升",
+      "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/E00004176",
+      "supports": "2026-11-22读取商君之法：方升第二组铭文为秦王政二十六年即公元前221年诏书；秦始皇沿用并推广既定容量单位、单位量值及标准器形。仅佐证统一令与单位量值概念；方升是容量器，不作为尺长比例证据。"
+    }
+  ],
+  "scenes": [{
+    "id": "one-cloth-two-rulers",
+    "durationSeconds": 36,
+    "eyebrow": "公元前221年 · 从一道诏令，看懂共同标准",
+    "heading": "统一的，不只是名字",
+    "description": "不改布的长度，只改尺的单位，让读数变化直接可见。",
+    "caveat": "两尺与六格/四格为教学假设，不是古代尺长复原；刻度变化不表示当年全国瞬间完成。史料：河南博物院、上海博物馆。",
+    "sourceIds": ["henan-qin-weight", "shanghai-shangyang"],
+    "direction": {
+      "role": "mechanism",
+      "subject": "固定长度的同一块布、两把不同单位的尺及共同标准",
+      "action": "游标沿同一块布量出不同格数；保留原刻度，连续重排两尺单位，最后对齐并显示相同读数。",
+      "takeaway": "读数差异不等于物体变化；统一标准不仅是改名，还规定每个单位实际多大。"
+    },
+    "narrationTrack": {"audio": "standard-measure.wav", "offsetSeconds": 0.2},
+    "narration": [
+      {"text": "同一块布，用两把尺量会怎样？", "startSeconds": 0, "endSeconds": 4, "evidence": {"kind": "question", "sourceIds": []}},
+      {"text": "假设一把量出六格，另一把却量出四格。", "startSeconds": 4, "endSeconds": 8, "evidence": {"kind": "analogy", "sourceIds": []}},
+      {"text": "布没有变，变的是每一格的长度。", "startSeconds": 8, "endSeconds": 12, "evidence": {"kind": "analogy", "sourceIds": []}},
+      {"text": "公元前二百二十一年，秦始皇下令统一度量衡。", "startSeconds": 12, "endSeconds": 17, "evidence": {"kind": "fact", "sourceIds": ["henan-qin-weight", "shanghai-shangyang"]}},
+      {"text": "长度容量和重量，要有共同的标准。", "startSeconds": 17, "endSeconds": 21, "evidence": {"kind": "fact", "sourceIds": ["henan-qin-weight"]}},
+      {"text": "两把尺按同一单位重画，同一块布就有相同读数。", "startSeconds": 21, "endSeconds": 26, "evidence": {"kind": "analogy", "sourceIds": []}},
+      {"text": "统一的不只是名字，还有每个单位实际有多大。", "startSeconds": 26, "endSeconds": 31, "evidence": {"kind": "fact", "sourceIds": ["henan-qin-weight", "shanghai-shangyang"]}},
+      {"text": "尺子的比例只是示意，不是古代实物的复原。", "startSeconds": 31, "endSeconds": 35, "evidence": {"kind": "transition", "sourceIds": []}}
+    ],
+    "visual": {
+      "type": "measurement",
+      "objectLabel": "同一块布",
+      "unitLabel": "格",
+      "objectLength": 12,
+      "rulers": [{"label": "甲尺", "unitLength": 2}, {"label": "乙尺", "unitLength": 3}],
+      "standardUnitLength": 2,
+      "events": [
+        {"action": "compare", "atSeconds": 4.2, "transitionSeconds": 1.4},
+        {"action": "standardize", "atSeconds": 21.2, "transitionSeconds": 2},
+        {"action": "conclude", "atSeconds": 26.2, "transitionSeconds": 0.6}
+      ]
+    }
+  }]
+}

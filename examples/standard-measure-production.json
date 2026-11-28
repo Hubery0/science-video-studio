@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "project": "standard-measure.json",
+  "narrationProfile": {"preset": "science", "speaker": "melo-zh"},
+  "durationRange": {"minSeconds": 20, "maxSeconds": 50},
+  "scenes": [{
+    "id": "one-cloth-two-rulers",
+    "engine": "local-neural",
+    "tailSeconds": 0.9,
+    "events": [
+      {"target": "measurement-compare", "cue": 1, "offsetSeconds": 0.1},
+      {"target": "measurement-standardize", "cue": 5, "offsetSeconds": 0.1},
+      {"target": "measurement-conclude", "cue": 6, "offsetSeconds": 0.1}
+    ]
+  }]
+}

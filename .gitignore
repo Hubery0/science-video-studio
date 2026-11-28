@@ -1,0 +1,21 @@
+﻿node_modules/
+.cache/
+output/
+.tools/
+public/
+dist/
+*.log
+npm-debug.log*
+.env
+.env.*
+*.zip
+.DS_Store
+Thumbs.db
+
+# 画廊：动态 SVG 是源码级产物，保留；PNG 与渲染子目录是旧版静态渲染，可随时重生成
+gallery/renders/*.png
+gallery/renders/*/
+gallery/_specs/
+
+*.tmp
+*.pid

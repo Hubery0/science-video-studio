@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" shape-rendering="geometricPrecision">
+<defs>
+  <clipPath id="frameClip"><rect x="0" y="0" width="1080" height="1920"/></clipPath>
+</defs>
+
+<!-- 天空：四段硬边色带，不是渐变 -->
+<g clip-path="url(#frameClip)">
+  <rect x="0" y="0" width="1080" height="620" fill="#1F54B8"/>
+  <rect x="0" y="620" width="1080" height="420" fill="#3D8BE0"/>
+  <rect x="0" y="1040" width="1080" height="300" fill="#8FD0F5"/>
+  <rect x="0" y="1340" width="1080" height="580" fill="#CBEAFB"/>
+</g>
+
+<!-- 回转集中线：12 档离散旋转 -->
+<g opacity="0.5" clip-path="url(#frameClip)">
+  <g>
+    <g><polygon points="770,691 770,709 2320,700" fill="#FFFFFF" opacity="0.22"/><polygon points="766,734 761,751 2251,1179" fill="#FFFFFF" opacity="0.22"/><polygon points="751,773 741,789 2050,1619" fill="#FFFFFF" opacity="0.22"/><polygon points="725,807 711,819 1733,1985" fill="#FFFFFF" opacity="0.22"/><polygon points="690,832 674,840 1326,2246" fill="#FFFFFF" opacity="0.22"/><polygon points="650,847 632,849 862,2383" fill="#FFFFFF" opacity="0.22"/><polygon points="608,849 590,847 378,2383" fill="#FFFFFF" opacity="0.22"/><polygon points="566,840 550,832 -86,2246" fill="#FFFFFF" opacity="0.22"/><polygon points="529,819 515,807 -493,1985" fill="#FFFFFF" opacity="0.22"/><polygon points="499,789 489,773 -810,1619" fill="#FFFFFF" opacity="0.22"/><polygon points="479,751 474,734 -1011,1179" fill="#FFFFFF" opacity="0.22"/><polygon points="470,709 470,691 -1080,700" fill="#FFFFFF" opacity="0.22"/><polygon points="474,666 479,649 -1011,221" fill="#FFFFFF" opacity="0.22"/><polygon points="489,627 499,611 -810,-219" fill="#FFFFFF" opacity="0.22"/><polygon points="515,593 529,581 -493,-585" fill="#FFFFFF" opacity="0.22"/><polygon points="550,568 566,560 -86,-846" fill="#FFFFFF" opacity="0.22"/><polygon points="590,553 608,551 378,-983" fill="#FFFFFF" opacity="0.22"/><polygon points="632,551 650,553 862,-983" fill="#FFFFFF" opacity="0.22"/><polygon points="674,560 690,568 1326,-846" fill="#FFFFFF" opacity="0.22"/><polygon points="711,581 725,593 1733,-585" fill="#FFFFFF" opacity="0.22"/><polygon points="741,611 751,627 2050,-219" fill="#FFFFFF" opacity="0.22"/><polygon points="761,649 766,666 2251,221" fill="#FFFFFF" opacity="0.22"/></g>
+    <animateTransform attributeName="transform" type="rotate" values="0 620 700;8 620 700;16 620 700;24 620 700;32 620 700;40 620 700;48 620 700;56 620 700;64 620 700;72 620 700;80 620 700;88 620 700;0 620 700" dur="6s" calcMode="discrete" repeatCount="indefinite"/>
+  </g>
+</g>
+
+<!-- 太阳：平涂圆 + 硬边内圈，无发光 -->
+<g>
+  <circle cx="620" cy="700" r="300" fill="#FFE066"/>
+  <circle cx="620" cy="700" r="300" fill="none" stroke="#FFC94D" stroke-width="16"/>
+  <circle cx="620" cy="700" r="230" fill="none" stroke="#FFC94D" stroke-width="6" opacity="0.55"/>
+</g>
+
+<!-- 速度线：每 0.3s 跳一档脉冲 -->
+<g clip-path="url(#frameClip)">
+  <g>
+    <g><line x1="1281" y1="702" x2="1669" y2="702" stroke="#1B2340" stroke-width="3.8" opacity="0.47" stroke-linecap="round"/><line x1="1323" y1="802" x2="1948" y2="893" stroke="#1B2340" stroke-width="6.6" opacity="0.27" stroke-linecap="round"/><line x1="1307" y1="906" x2="1894" y2="1082" stroke="#1B2340" stroke-width="4.2" opacity="0.55" stroke-linecap="round"/><line x1="1234" y1="974" x2="1547" y2="1113" stroke="#1B2340" stroke-width="6.1" opacity="0.19" stroke-linecap="round"/><line x1="1222" y1="1086" x2="1699" y2="1391" stroke="#1B2340" stroke-width="2.1" opacity="0.28" stroke-linecap="round"/><line x1="1166" y1="1178" x2="1423" y2="1403" stroke="#1B2340" stroke-width="5.5" opacity="0.35" stroke-linecap="round"/><line x1="1036" y1="1166" x2="1398" y2="1571" stroke="#1B2340" stroke-width="6.8" opacity="0.27" stroke-linecap="round"/><line x1="988" y1="1235" x2="1344" y2="1751" stroke="#1B2340" stroke-width="3.5" opacity="0.30" stroke-linecap="round"/><line x1="950" y1="1339" x2="1084" y2="1598" stroke="#1B2340" stroke-width="6.3" opacity="0.29" stroke-linecap="round"/><line x1="836" y1="1381" x2="980" y2="1835" stroke="#1B2340" stroke-width="3.2" opacity="0.31" stroke-linecap="round"/><line x1="745" y1="1323" x2="817" y2="1681" stroke="#1B2340" stroke-width="3.7" opacity="0.49" stroke-linecap="round"/><line x1="649" y1="1406" x2="672" y2="1942" stroke="#1B2340" stroke-width="4.0" opacity="0.58" stroke-linecap="round"/><line x1="570" y1="1431" x2="533" y2="1965" stroke="#1B2340" stroke-width="6.2" opacity="0.21" stroke-linecap="round"/><line x1="481" y1="1324" x2="415" y2="1621" stroke="#1B2340" stroke-width="2.3" opacity="0.44" stroke-linecap="round"/><line x1="384" y1="1310" x2="268" y2="1610" stroke="#1B2340" stroke-width="3.0" opacity="0.41" stroke-linecap="round"/><line x1="306" y1="1258" x2="112" y2="1603" stroke="#1B2340" stroke-width="5.3" opacity="0.33" stroke-linecap="round"/><line x1="224" y1="1227" x2="55" y2="1453" stroke="#1B2340" stroke-width="2.3" opacity="0.23" stroke-linecap="round"/><line x1="111" y1="1237" x2="-143" y2="1505" stroke="#1B2340" stroke-width="2.1" opacity="0.23" stroke-linecap="round"/><line x1="103" y1="1102" x2="-316" y2="1428" stroke="#1B2340" stroke-width="6.0" opacity="0.36" stroke-linecap="round"/><line x1="67" y1="1010" x2="-513" y2="1335" stroke="#1B2340" stroke-width="3.8" opacity="0.28" stroke-linecap="round"/><line x1="-20" y1="949" x2="-380" y2="1089" stroke="#1B2340" stroke-width="3.6" opacity="0.55" stroke-linecap="round"/><line x1="-19" y1="857" x2="-449" y2="963" stroke="#1B2340" stroke-width="2.3" opacity="0.32" stroke-linecap="round"/><line x1="-75" y1="774" x2="-639" y2="835" stroke="#1B2340" stroke-width="7.0" opacity="0.49" stroke-linecap="round"/><line x1="-81" y1="672" x2="-448" y2="658" stroke="#1B2340" stroke-width="4.7" opacity="0.24" stroke-linecap="round"/><line x1="-112" y1="598" x2="-372" y2="562" stroke="#1B2340" stroke-width="2.9" opacity="0.19" stroke-linecap="round"/><line x1="-62" y1="488" x2="-601" y2="321" stroke="#1B2340" stroke-width="2.7" opacity="0.53" stroke-linecap="round"/><line x1="45" y1="436" x2="-284" y2="285" stroke="#1B2340" stroke-width="6.7" opacity="0.34" stroke-linecap="round"/><line x1="38" y1="333" x2="-395" y2="59" stroke="#1B2340" stroke-width="5.3" opacity="0.55" stroke-linecap="round"/><line x1="130" y1="299" x2="-104" y2="107" stroke="#1B2340" stroke-width="2.5" opacity="0.42" stroke-linecap="round"/><line x1="187" y1="211" x2="-174" y2="-198" stroke="#1B2340" stroke-width="3.7" opacity="0.30" stroke-linecap="round"/><line x1="218" y1="89" x2="-108" y2="-405" stroke="#1B2340" stroke-width="4.1" opacity="0.35" stroke-linecap="round"/><line x1="320" y1="111" x2="25" y2="-467" stroke="#1B2340" stroke-width="3.0" opacity="0.31" stroke-linecap="round"/><line x1="432" y1="101" x2="263" y2="-436" stroke="#1B2340" stroke-width="2.1" opacity="0.19" stroke-linecap="round"/><line x1="494" y1="74" x2="389" y2="-450" stroke="#1B2340" stroke-width="2.1" opacity="0.18" stroke-linecap="round"/><line x1="593" y1="-6" x2="572" y2="-555" stroke="#1B2340" stroke-width="2.4" opacity="0.57" stroke-linecap="round"/><line x1="674" y1="24" x2="701" y2="-304" stroke="#1B2340" stroke-width="3.5" opacity="0.52" stroke-linecap="round"/><line x1="765" y1="51" x2="895" y2="-536" stroke="#1B2340" stroke-width="2.5" opacity="0.27" stroke-linecap="round"/><line x1="864" y1="90" x2="975" y2="-187" stroke="#1B2340" stroke-width="5.4" opacity="0.57" stroke-linecap="round"/><line x1="952" y1="108" x2="1112" y2="-178" stroke="#1B2340" stroke-width="4.7" opacity="0.22" stroke-linecap="round"/><line x1="1036" y1="146" x2="1311" y2="-222" stroke="#1B2340" stroke-width="5.7" opacity="0.52" stroke-linecap="round"/><line x1="1125" y1="198" x2="1570" y2="-245" stroke="#1B2340" stroke-width="6.1" opacity="0.44" stroke-linecap="round"/><line x1="1147" y1="305" x2="1646" y2="-70" stroke="#1B2340" stroke-width="3.4" opacity="0.28" stroke-linecap="round"/><line x1="1258" y1="343" x2="1523" y2="195" stroke="#1B2340" stroke-width="5.9" opacity="0.41" stroke-linecap="round"/><line x1="1260" y1="433" x2="1531" y2="320" stroke="#1B2340" stroke-width="4.6" opacity="0.57" stroke-linecap="round"/><line x1="1292" y1="526" x2="1821" y2="389" stroke="#1B2340" stroke-width="6.7" opacity="0.22" stroke-linecap="round"/><line x1="1248" y1="625" x2="1821" y2="557" stroke="#1B2340" stroke-width="6.7" opacity="0.52" stroke-linecap="round"/></g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;-10 -8;0 0;-6 6;0 0" dur="0.6s" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" repeatCount="indefinite"/>
+  </g>
+</g>
+
+<!-- 硬边云：两层，整格横移 -->
+<g clip-path="url(#frameClip)">
+  <g opacity="0.92">
+    <g>
+    <path d="M-55,999 L515,990 L515,1060 L-55,1060 Z" fill="#B9D4EC"/>
+    <path d="M-80,1060 L-80,988 L-18,945 L56,916 L131,935 L193,906 L280,929 L342,910 L416,938 L478,954 L540,988 L540,1060 Z" fill="#FFFFFF"/>
+  </g>
+    <g>
+    <path d="M548,1073 L1192,1064 L1192,1130 L548,1130 Z" fill="#B9D4EC"/>
+    <path d="M520,1130 L520,1063 L590,1022 L674,995 L758,1013 L828,986 L926,1007 L996,989 L1080,1016 L1150,1031 L1220,1063 L1220,1130 Z" fill="#FFFFFF"/>
+  </g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;-24 0;-48 0;0 0" dur="9s" calcMode="discrete" keyTimes="0;0.33;0.66;1" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0.75">
+    <g>
+    <path d="M156,1214 L984,1207 L984,1260 L156,1260 Z" fill="#B9D4EC"/>
+    <path d="M120,1260 L120,1206 L210,1174 L318,1152 L426,1166 L516,1145 L642,1162 L732,1147 L840,1169 L930,1181 L1020,1206 L1020,1260 Z" fill="#FFFFFF"/>
+  </g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;-40 0;-80 0;0 0" dur="6s" calcMode="discrete" keyTimes="0;0.33;0.66;1" repeatCount="indefinite"/>
+  </g>
+</g>
+
+<!-- 飞鸟 -->
+<g transform="translate(720 880) scale(1.4)" fill="#1B2340">
+    <path d="M-16,0 q8,-10 16,0 q8,-10 16,0 q-10,4 -16,1 q-6,3 -16,-1 Z">
+      <animateTransform attributeName="transform" type="translate" values="0 0;14 -6;28 0" dur="2.4s" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite"/>
+    </path>
+  </g>
+<g transform="translate(830 830) scale(1)" fill="#1B2340">
+    <path d="M-16,0 q8,-10 16,0 q8,-10 16,0 q-10,4 -16,1 q-6,3 -16,-1 Z">
+      <animateTransform attributeName="transform" type="translate" values="0 0;14 -6;28 0" dur="2.4s" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite"/>
+    </path>
+  </g>
+<g transform="translate(660 810) scale(0.8)" fill="#1B2340">
+    <path d="M-16,0 q8,-10 16,0 q8,-10 16,0 q-10,4 -16,1 q-6,3 -16,-1 Z">
+      <animateTransform attributeName="transform" type="translate" values="0 0;14 -6;28 0" dur="2.4s" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+<!-- 四角星闪 -->
+<g transform="translate(200 760)" fill="#FFFFFF">
+    <polygon points="0,-22 4.84,-4.84 22,0 4.84,4.84 0,22 -4.84,4.84 -22,0 -4.84,-4.84"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="0ss" calcMode="discrete" keyTimes="0;0.15;0.6;1" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="200 760;200 754;200 760" dur="1.6s" begin="0ss" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite" additive="replace"/>
+  </g>
+<g transform="translate(860 420)" fill="#FFFFFF">
+    <polygon points="0,-16 3.52,-3.52 16,0 3.52,3.52 0,16 -3.52,3.52 -16,0 -3.52,-3.52"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="0.4ss" calcMode="discrete" keyTimes="0;0.15;0.6;1" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="860 420;860 414;860 420" dur="1.6s" begin="0.4ss" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite" additive="replace"/>
+  </g>
+<g transform="translate(760 1080)" fill="#FFFFFF">
+    <polygon points="0,-26 5.72,-5.72 26,0 5.72,5.72 0,26 -5.72,5.72 -26,0 -5.72,-5.72"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="0.8ss" calcMode="discrete" keyTimes="0;0.15;0.6;1" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="760 1080;760 1074;760 1080" dur="1.6s" begin="0.8ss" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite" additive="replace"/>
+  </g>
+<g transform="translate(160 1200)" fill="#FFFFFF">
+    <polygon points="0,-14 3.08,-3.08 14,0 3.08,3.08 0,14 -3.08,3.08 -14,0 -3.08,-3.08"/>
+    <animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="1.2ss" calcMode="discrete" keyTimes="0;0.15;0.6;1" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="160 1200;160 1194;160 1200" dur="1.6s" begin="1.2ss" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite" additive="replace"/>
+  </g>
+
+<!-- 天台栏杆 -->
+<g>
+    <rect x="60" y="1560" width="10" height="150" fill="#1B2340"/><rect x="114" y="1560" width="10" height="150" fill="#1B2340"/><rect x="168" y="1560" width="10" height="150" fill="#1B2340"/><rect x="222" y="1560" width="10" height="150" fill="#1B2340"/><rect x="276" y="1560" width="10" height="150" fill="#1B2340"/><rect x="330" y="1560" width="10" height="150" fill="#1B2340"/><rect x="384" y="1560" width="10" height="150" fill="#1B2340"/><rect x="438" y="1560" width="10" height="150" fill="#1B2340"/><rect x="492" y="1560" width="10" height="150" fill="#1B2340"/><rect x="546" y="1560" width="10" height="150" fill="#1B2340"/><rect x="600" y="1560" width="10" height="150" fill="#1B2340"/><rect x="654" y="1560" width="10" height="150" fill="#1B2340"/><rect x="708" y="1560" width="10" height="150" fill="#1B2340"/><rect x="762" y="1560" width="10" height="150" fill="#1B2340"/><rect x="816" y="1560" width="10" height="150" fill="#1B2340"/><rect x="870" y="1560" width="10" height="150" fill="#1B2340"/><rect x="924" y="1560" width="10" height="150" fill="#1B2340"/><rect x="978" y="1560" width="10" height="150" fill="#1B2340"/><rect x="1032" y="1560" width="10" height="150" fill="#1B2340"/>
+    <rect x="40" y="1550" width="1000" height="14" fill="#1B2340"/>
+    <rect x="40" y="1700" width="1000" height="220" fill="#1B2340"/>
+    <!-- 逆光轮廓：一条暖色硬边，不是发光 -->
+    <rect x="40" y="1548" width="1000" height="4" fill="#FFE066"/>
+  </g>
+
+<!-- 标题：白字 + 墨色描边（赛璐璐的典型处理），每 0.8s 抖 2px -->
+<g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;2 -1;0 0;-2 1;0 0" dur="0.8s" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" repeatCount="indefinite"/>
+  <text x="86" y="310" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="168" font-weight="900" fill="#FFFFFF" stroke="#1B2340" stroke-width="10" paint-order="stroke" letter-spacing="6">夏日</text>
+  <text x="90" y="392" font-family="'Helvetica Neue',Arial,sans-serif" font-size="38" font-weight="800" fill="#1B2340" letter-spacing="12">ANIME CEL / 6s</text>
+</g>
+
+<!-- 角标 -->
+<g>
+  <rect x="820" y="1770" width="200" height="72" fill="#FF6FA5"/>
+  <text x="830" y="1820" font-family="'Helvetica Neue',Arial,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" letter-spacing="4">2-TONE</text>
+</g>
+
+<!-- 片门框：极细黑边，像动画截图 -->
+<rect x="0.5" y="0.5" width="1079" height="1919" fill="none" stroke="#1B2340" stroke-width="3" opacity="0.85"/>
+</svg>

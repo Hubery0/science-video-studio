@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "moon-is-falling",
+  "title": "月球一直在下落，为什么不撞上地球？",
+  "domain": "物理 / 轨道运动",
+  "audience": "无天体力学基础的普通观众",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "targetDurationSeconds": 42,
+  "style": {"preset": "midnight", "motion": "balanced"},
+  "voice": {"mode": "sapi", "name": "Microsoft Huihui Desktop", "rate": 1},
+  "subtitles": {"enabled": true, "fontSize": 28},
+  "sources": [
+    {"id": "nasa-orbits", "title": "NASA — How Orbits Work", "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/", "supports": "重力与侧向运动共同形成轨道；轨道可理解为持续自由落体。"},
+    {"id": "nasa-moon", "title": "NASA — Moon Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html", "supports": "月球平均轨道速度1.022千米每秒，轨道偏心率0.0549；真实轨道不是正圆。"}
+  ],
+  "scenes": [
+    {
+      "id": "question", "durationSeconds": 8,
+      "eyebrow": "01 / 一个看似矛盾的问题",
+      "heading": "它一直在下落\n却从未落地",
+      "emphasis": "下落", "description": "月球不是悬停在太空，而是在运动。",
+      "keyPoints": ["先把问题换一个角度"],
+      "caveat": "地月大小、距离与时间均为示意；材质不代表真实地貌。",
+      "sourceIds": ["nasa-orbits"],
+      "narration": [{"text": "月球一直在向地球下落。"}, {"text": "但为什么，它没有撞上地球？"}],
+      "visual": {"type": "blender", "camera": {"position": [0, -10, 7], "target": [0, 0, 0], "lens": 46}, "rings": [{"radius": 2.65, "color": "#79d9ec"}], "objects": [
+        {"id": "earth", "shape": "sphere", "surface": "earth", "color": "#245b86", "scale": [1.05, 1.05, 1.05], "spin": {"axis": "z", "turns": 0.12}},
+        {"id": "moon", "shape": "sphere", "surface": "moon", "color": "#c0c4cf", "scale": [0.28, 0.28, 0.28], "orbit": {"radius": 2.65, "center": [0, 0, 0], "phase": 30, "turns": 0.45}}
+      ]}
+    },
+    {
+      "id": "gravity", "durationSeconds": 8,
+      "eyebrow": "02 / 第一股作用",
+      "heading": "引力，始终\n指向地球",
+      "emphasis": "引力", "description": "距离再远，地球的引力也没有消失。",
+      "keyPoints": ["箭头表示加速度方向", "不是一根看不见的绳子"],
+      "caveat": "地心参考系下的圆轨道近似；箭头仅示方向，未按数值比例。",
+      "sourceIds": ["nasa-orbits"],
+      "narration": [{"text": "地球的引力始终把月球拉向自己。"}, {"text": "它不断改变月球的运动方向。"}],
+      "visual": {"type": "orbit", "mode": "gravity", "turns": 0.28}
+    },
+    {
+      "id": "sideways", "durationSeconds": 9,
+      "eyebrow": "03 / 容易忽略的另一半",
+      "heading": "它同时\n向前运动",
+      "emphasis": "向前", "description": "月球平均轨道速度约为 1.022 千米 / 秒。",
+      "keyPoints": ["速度沿轨道切线方向", "若没有引力：沿切线直线运动"],
+      "caveat": "圆轨道示意；虚线为撤去引力的思想实验，不是真实月球路径。",
+      "sourceIds": ["nasa-orbits", "nasa-moon"],
+      "narration": [{"text": "同时，月球也有侧向速度。"}, {"text": "如果没有引力，它会沿切线飞走。"}],
+      "visual": {"type": "orbit", "mode": "inertia", "turns": 0.3}
+    },
+    {
+      "id": "orbit", "durationSeconds": 9,
+      "eyebrow": "04 / 两件事，同时发生",
+      "heading": "向前运动\n也不断下落",
+      "emphasis": "同时", "description": "引力不断使轨迹弯曲，形成绕行。",
+      "keyPoints": ["速度：沿切线", "引力加速度：指向中心"],
+      "caveat": "用匀速圆周运动解释方向关系；真实月球轨道略呈椭圆。",
+      "sourceIds": ["nasa-orbits", "nasa-moon"],
+      "narration": [{"text": "向前的运动，加上不断向内的下落，"}, {"text": "让它绕着地球运行。"}],
+      "visual": {"type": "orbit", "mode": "combined", "turns": 0.45}
+    },
+    {
+      "id": "takeaway", "durationSeconds": 8,
+      "eyebrow": "05 / 记住这一件事",
+      "heading": "绕行，是一种\n持续的下落",
+      "emphasis": "下落", "description": "不是没有引力，而是有恰当的运动状态。",
+      "keyPoints": [],
+      "caveat": "忽略太阳摄动等因素；地月实际绕共同质心运动。",
+      "sourceIds": ["nasa-orbits", "nasa-moon"],
+      "narration": [{"text": "所以，绕行不是摆脱引力。"}, {"text": "而是一种不断错过地面的下落。"}],
+      "visual": {"type": "steps", "items": [
+        {"label": "引力", "detail": "持续改变运动方向"},
+        {"label": "速度", "detail": "让月球向前运动"},
+        {"label": "轨道", "detail": "二者共同决定的路径"}
+      ]}
+    }
+  ]
+}

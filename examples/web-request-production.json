@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "project": "web-request.json",
+  "durationRange": {"minSeconds": 15, "maxSeconds": 40},
+  "scenes": [{
+    "id": "request-flow",
+    "engine": "local-neural",
+    "speed": 1,
+    "offsetSeconds": 0.2,
+    "tailSeconds": 0.6,
+    "events": [
+      {"target": "diagram-event-1", "cue": 1, "offsetSeconds": 0.2},
+      {"target": "diagram-event-2", "cue": 2, "offsetSeconds": 0.2},
+      {"target": "diagram-event-3", "cue": 2, "edge": "end", "offsetSeconds": -1.4},
+      {"target": "diagram-event-4", "cue": 3, "offsetSeconds": 0.2}
+    ]
+  }]
+}

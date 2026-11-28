@@ -1,0 +1,41 @@
+{
+  "count": 9,
+  "entries": [
+    {
+      "id": "ink-wash",
+      "image": "renders/ink-wash.svg"
+    },
+    {
+      "id": "woodcut",
+      "image": "renders/woodcut.svg"
+    },
+    {
+      "id": "risograph",
+      "image": "renders/risograph.svg"
+    },
+    {
+      "id": "clay",
+      "image": "renders/clay.svg"
+    },
+    {
+      "id": "pixel",
+      "image": "renders/pixel.svg"
+    },
+    {
+      "id": "cyberpunk",
+      "image": "renders/cyberpunk.svg"
+    },
+    {
+      "id": "atelier",
+      "image": "renders/atelier.svg"
+    },
+    {
+      "id": "dusk-teal",
+      "image": "renders/dusk-teal.svg"
+    },
+    {
+      "id": "anime-cel",
+      "image": "renders/anime-cel.svg"
+    }
+  ]
+}

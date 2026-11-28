@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<rect width="1080" height="1920" fill="#FAF9F5"/>
+
+<!-- 顶部细线：每隔 4s 重画一次 -->
+<rect x="88" y="150" width="904" height="1.5" fill="#E8E6DC">
+  <animate attributeName="width" values="904;904;0;904" dur="4s" calcMode="discrete" keyTimes="0;0.7;0.7001;1" repeatCount="indefinite"/>
+</rect>
+
+<text x="88" y="222" font-family="'Helvetica Neue',Arial,sans-serif" font-size="24" letter-spacing="10" fill="#D97757">EDITORIAL</text>
+
+<!-- 主标题：衬线，三行，逐行"打字"由遮罩扫出 -->
+<g font-family="'Noto Serif SC','Songti SC',Georgia,serif" font-size="104" font-weight="600" fill="#141413" letter-spacing="2">
+  <text x="88" y="400">好的画面</text>
+  <text x="88" y="520">不是加更多</text>
+  <text x="88" y="640" fill="#D97757">是让剩下的站住</text>
+</g>
+<g>
+  <rect x="80" y="300" width="0" height="360" fill="#FAF9F5">
+    <animate attributeName="width" values="0;920;920;0" dur="4s" calcMode="discrete" keyTimes="0;0.45;0.7001;1" repeatCount="indefinite"/>
+  </rect>
+</g>
+
+<!-- 珊瑚色下划线：缓慢扫过 -->
+<rect x="88" y="690" width="240" height="6" fill="#D97757">
+  <animate attributeName="width" values="180;420;180" dur="3s" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite"/>
+</rect>
+
+<!-- 白卡片：留白为主，只有一个数字 -->
+<g>
+  <rect x="88" y="820" width="904" height="520" rx="16" fill="#FFFFFF" stroke="#E8E6DC" stroke-width="1.5"/>
+  <text x="140" y="1080" font-family="'Noto Serif SC','Songti SC',serif" font-size="200" fill="#141413" font-weight="600">3<tspan fill="#D97757">×</tspan></text>
+  <text x="146" y="1180" font-family="'Helvetica Neue',Arial,sans-serif" font-size="26" letter-spacing="6" fill="#5E5D59">前期想清楚的时间投入</text>
+  <text x="146" y="1226" font-family="'Helvetica Neue',Arial,sans-serif" font-size="26" letter-spacing="6" fill="#5E5D59">换来的是一天少返工两次</text>
+  <rect x="140" y="880" width="64" height="4" fill="#D97757"/>
+</g>
+
+<!-- 底部信息条 -->
+<g font-family="'Helvetica Neue',Arial,sans-serif" font-size="20" letter-spacing="4" fill="#5E5D59">
+  <text x="88" y="1770">WARM IVORY · SERIF HEADLINE · ONE ACCENT</text>
+  <text x="88" y="1812">CLAUDE-STYLE EDITORIAL</text>
+</g>
+
+<!-- 一个缓慢呼吸的小圆点，给静态版式一点活气 -->
+<circle cx="960" cy="1792" r="10" fill="#D97757">
+  <animate attributeName="r" values="8;12;8" dur="2.4s" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite"/>
+</circle>
+</svg>

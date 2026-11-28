@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+
+<rect width="1080" height="1920" fill="#F3E7D8"/>
+<rect width="1080" height="1920" filter="url(#grain)" opacity="0.06"/>
+<ellipse cx="540" cy="300" rx="700" ry="420" fill="#FFF9F0" opacity="0.5" filter="url(#soft)"/>
+
+<g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;1 -1;0 0;-1 1;0 0" dur="0.36s" calcMode="discrete" keyTimes="0;0.25;0.5;0.75;1" repeatCount="indefinite"/>
+
+  <!-- 地面：一条压扁的黏土带 -->
+  <ellipse cx="540" cy="1620" rx="620" ry="150" fill="#E4D2BC"/>
+  <ellipse cx="540" cy="1600" rx="560" ry="110" fill="#7FA86B" opacity="0.85"/>
+
+  <!-- 场景：三个球 + 一棵黏土树（无人物） -->
+  <g>
+    <defs>
+      <radialGradient id="clay-300-1420" cx="36%" cy="30%" r="78%">
+        <stop offset="0%" stop-color="#9CC489"/>
+        <stop offset="58%" stop-color="#7FA86B"/>
+        <stop offset="100%" stop-color="#4F7A42"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="300" cy="1558" rx="122.99999999999999" ry="33" fill="#E4D2BC" opacity="0.55"/>
+    <circle cx="300" cy="1420" r="150" fill="url(#clay-300-1420)"/>
+    <circle cx="352" cy="1456" r="14" fill="#4F7A42" opacity="0.28"/><circle cx="264" cy="1472" r="14" fill="#4F7A42" opacity="0.28"/><circle cx="248" cy="1384" r="14" fill="#4F7A42" opacity="0.28"/><circle cx="336" cy="1368" r="14" fill="#4F7A42" opacity="0.28"/>
+    <ellipse cx="255" cy="1366" rx="36" ry="24" fill="#FFF9F0" opacity="0.55" transform="rotate(-24 255 1366)"/>
+  </g>
+  <g>
+    <defs>
+      <radialGradient id="clay-760-1360" cx="36%" cy="30%" r="78%">
+        <stop offset="0%" stop-color="#F4A96F"/>
+        <stop offset="58%" stop-color="#E4894F"/>
+        <stop offset="100%" stop-color="#B86434"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="760" cy="1544" rx="164" ry="44" fill="#E4D2BC" opacity="0.55"/>
+    <circle cx="760" cy="1360" r="200" fill="url(#clay-760-1360)"/>
+    <circle cx="829" cy="1407" r="18" fill="#B86434" opacity="0.28"/><circle cx="736" cy="1441" r="18" fill="#B86434" opacity="0.28"/><circle cx="676" cy="1362" r="18" fill="#B86434" opacity="0.28"/><circle cx="732" cy="1281" r="18" fill="#B86434" opacity="0.28"/><circle cx="827" cy="1309" r="18" fill="#B86434" opacity="0.28"/>
+    <ellipse cx="700" cy="1288" rx="48" ry="32" fill="#FFF9F0" opacity="0.55" transform="rotate(-24 700 1288)"/>
+  </g>
+  <g>
+    <defs>
+      <radialGradient id="clay-540-1080" cx="36%" cy="30%" r="78%">
+        <stop offset="0%" stop-color="#FFF9F0"/>
+        <stop offset="58%" stop-color="#F2E4CF"/>
+        <stop offset="100%" stop-color="#E4D2BC"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="540" cy="1190.4" rx="98.39999999999999" ry="26.4" fill="#E4D2BC" opacity="0.55"/>
+    <circle cx="540" cy="1080" r="120" fill="url(#clay-540-1080)"/>
+    <circle cx="582" cy="1108" r="11" fill="#E4D2BC" opacity="0.28"/><circle cx="498" cy="1052" r="11" fill="#E4D2BC" opacity="0.28"/>
+    <ellipse cx="504" cy="1036.8" rx="28.799999999999997" ry="19.2" fill="#FFF9F0" opacity="0.55" transform="rotate(-24 504 1036.8)"/>
+  </g>
+
+  <!-- 小树：柱 + 球 -->
+  <rect x="520" y="1180" width="26" height="120" rx="12" fill="#B86434"/>
+  <g>
+    <defs>
+      <radialGradient id="clay-532-1150" cx="36%" cy="30%" r="78%">
+        <stop offset="0%" stop-color="#9CC489"/>
+        <stop offset="58%" stop-color="#7FA86B"/>
+        <stop offset="100%" stop-color="#4F7A42"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="532" cy="1234.64" rx="75.44" ry="20.24" fill="#E4D2BC" opacity="0.55"/>
+    <circle cx="532" cy="1150" r="92" fill="url(#clay-532-1150)"/>
+    <circle cx="564" cy="1172" r="8" fill="#4F7A42" opacity="0.28"/><circle cx="497" cy="1167" r="8" fill="#4F7A42" opacity="0.28"/><circle cx="535" cy="1111" r="8" fill="#4F7A42" opacity="0.28"/>
+    <ellipse cx="504.4" cy="1116.88" rx="22.08" ry="14.72" fill="#FFF9F0" opacity="0.55" transform="rotate(-24 504.4 1116.88)"/>
+  </g>
+
+  <!-- 太阳：黏土圆片 -->
+  <g>
+    <defs>
+      <radialGradient id="clay-850-420" cx="36%" cy="30%" r="78%">
+        <stop offset="0%" stop-color="#FFE7A8"/>
+        <stop offset="58%" stop-color="#FFCE6B"/>
+        <stop offset="100%" stop-color="#E0A03F"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="850" cy="539.6" rx="106.6" ry="28.6" fill="#E4D2BC" opacity="0.55"/>
+    <circle cx="850" cy="420" r="130" fill="url(#clay-850-420)"/>
+    <circle cx="895" cy="451" r="12" fill="#E0A03F" opacity="0.28"/><circle cx="801" cy="444" r="12" fill="#E0A03F" opacity="0.28"/><circle cx="854" cy="366" r="12" fill="#E0A03F" opacity="0.28"/>
+    <ellipse cx="811" cy="373.2" rx="31.2" ry="20.8" fill="#FFF9F0" opacity="0.55" transform="rotate(-24 811 373.2)"/>
+  </g>
+</g>
+
+<!-- 标题：压在左下，深棕 -->
+<g font-family="'Noto Serif SC',Songti SC,serif" fill="#4A3527">
+  <text x="86" y="300" font-size="150" font-weight="900" letter-spacing="8">黏土</text>
+  <text x="90" y="380" font-family="'Helvetica Neue',Arial,sans-serif" font-size="36" font-weight="700" letter-spacing="10" fill="#B86434">CLAY STOP-MOTION</text>
+</g>
+
+<!-- 定格帧号：右下角闪烁，暗示逐格拍摄 -->
+<g font-family="'Helvetica Neue',Arial,sans-serif">
+  <text x="830" y="1800" font-size="34" font-weight="700" fill="#4A3527" opacity="0.55" letter-spacing="4">FRAME</text>
+  <text x="830" y="1850" font-size="52" font-weight="800" fill="#B86434" letter-spacing="2">
+    <animate attributeName="textContent" values="012;013;014;015;016;017" dur="0.72s" calcMode="discrete" repeatCount="indefinite"/>
+    <tspan>012</tspan>
+  </text>
+</g>
+</svg>

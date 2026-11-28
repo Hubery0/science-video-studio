@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "web-request-blueprint",
+  "title": "按下回车之后，网页是怎样出现的？",
+  "domain": "计算机 / 网络",
+  "audience": "没有网络知识基础的普通观众",
+  "creative": {
+    "route": "mechanism",
+    "question": "网址为什么会变成眼前的页面？",
+    "thesis": "解析地址、发出请求、接收文件和浏览器解释显示是不同的环节。",
+    "visualThread": "沿固定流程连续移动的请求标记，保留走过的连接和对象",
+    "styleRules": ["蓝图网格与固定节点保持空间身份", "连线逐段追踪，箭头表达流程方向而非网速", "字幕和省略条件独立放在底部安全区"]
+  },
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "targetDurationSeconds": 24,
+  "style": {"preset": "midnight", "motion": "calm"},
+  "voice": {"mode": "imported", "name": "local-neural"},
+  "subtitles": {"fontSize": 28},
+  "sources": [{
+    "id": "mdn-web",
+    "title": "MDN — How the web works",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+    "supports": "介绍域名解析得到服务器地址、浏览器发送请求、服务器返回资源以及浏览器显示网页的简化主流程；原文So what happens, exactly?一节，2026-11-22核对。"
+  }],
+  "scenes": [{
+    "id": "request-flow",
+    "durationSeconds": 24,
+    "eyebrow": "一次导航，四个不同环节",
+    "heading": "网址怎样变成页面？",
+    "description": "跟随同一个标记，区分地址、请求、文件与最终显示。",
+    "caveat": "正常联网访问的简化流程 · 省略缓存、加密连接与资源并行加载 · 连线不表示实际网络拓扑或耗时 · 资料：MDN",
+    "sourceIds": ["mdn-web"],
+    "direction": {"role": "mechanism", "subject": "网址、地址解析、请求、返回文件和显示结果", "action": "沿四段箭头依次推进，已到达节点保留高亮，显示每段传递的内容", "takeaway": "网页不是服务器发来的一张截图，而是浏览器处理返回资源后的显示结果"},
+    "narrationTrack": {"audio": "web-request.wav", "offsetSeconds": 0.2},
+    "narration": [
+      {"text": "打开一个网页，背后发生了什么？", "startSeconds": 0, "endSeconds": 4, "evidence": {"kind": "question", "sourceIds": []}},
+      {"text": "先解析域名，找到服务器地址。", "startSeconds": 4, "endSeconds": 8, "evidence": {"kind": "fact", "sourceIds": ["mdn-web"]}},
+      {"text": "浏览器发出请求，服务器返回所需文件。", "startSeconds": 8, "endSeconds": 14, "evidence": {"kind": "fact", "sourceIds": ["mdn-web"]}},
+      {"text": "浏览器解释这些文件，把页面显示出来。", "startSeconds": 14, "endSeconds": 19, "evidence": {"kind": "fact", "sourceIds": ["mdn-web"]}},
+      {"text": "图里只画主流程，缓存和加密连接暂时省略。", "startSeconds": 19, "endSeconds": 23, "evidence": {"kind": "transition", "sourceIds": []}}
+    ],
+    "visual": {
+      "type": "diagram",
+      "treatment": "blueprint",
+      "nodes": [
+        {"id": "address", "label": "输入网址", "detail": "浏览器发起导航", "x": 0.15, "y": 0.3},
+        {"id": "dns", "label": "解析域名", "detail": "得到服务器地址", "x": 0.47, "y": 0.2},
+        {"id": "request", "label": "发送请求", "detail": "向服务器请求资源", "x": 0.81, "y": 0.35},
+        {"id": "files", "label": "收到文件", "detail": "代码和图片等资源", "x": 0.69, "y": 0.81},
+        {"id": "page", "label": "显示页面", "detail": "浏览器解释并绘制", "x": 0.25, "y": 0.8}
+      ],
+      "edges": [
+        {"id": "resolve", "from": "address", "to": "dns", "label": "查询地址"},
+        {"id": "send", "from": "dns", "to": "request", "label": "定位后请求"},
+        {"id": "receive", "from": "request", "to": "files", "label": "服务器响应"},
+        {"id": "display", "from": "files", "to": "page", "label": "解释与绘制"}
+      ],
+      "events": [
+        {"atSeconds": 4.2, "edgeId": "resolve", "travelSeconds": 1.2},
+        {"atSeconds": 8.2, "edgeId": "send", "travelSeconds": 1.2},
+        {"atSeconds": 12.6, "edgeId": "receive", "travelSeconds": 1.2},
+        {"atSeconds": 14.2, "edgeId": "display", "travelSeconds": 1.2}
+      ]
+    }
+  }]
+}

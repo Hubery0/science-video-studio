@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "id": "cinema-motion",
+  "title": "北风与太阳 · 动态预览",
+  "domain": "寓言",
+  "audience": "测试",
+  "mode": "fable",
+  "style": {
+    "pack": "dusk-teal",
+    "motion": "calm"
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "targetDurationSeconds": 6,
+  "voice": {
+    "mode": "none"
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontSize": 32
+  },
+  "sources": [
+    {
+      "id": "aesop",
+      "title": "The North Wind and the Sun — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_North_Wind_and_the_Sun",
+      "supports": "伊索寓言，北风与太阳比赛让旅人脱下外套，温和胜过强力。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold",
+      "durationSeconds": 3,
+      "eyebrow": "北风",
+      "heading": "风越大，他裹得越紧",
+      "emphasis": "越紧",
+      "description": "",
+      "keyPoints": [],
+      "caveat": "示意画面，非实拍。",
+      "sourceIds": [
+        "aesop"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "turn",
+        "subject": "冷雾中的旅人",
+        "action": "风起，衣角被掀起",
+        "takeaway": "强力引发抵抗"
+      },
+      "narration": [
+        {
+          "text": "北风先来。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#060D12",
+            "opacity": 1
+          },
+          {
+            "kind": "mountain",
+            "x": 0.3,
+            "y": 0.72,
+            "width": 1.2,
+            "height": 0.16,
+            "peaks": 5,
+            "color": "#152430",
+            "opacity": 0.9,
+            "blur": 2.4
+          },
+          {
+            "kind": "mist",
+            "y": 0.66,
+            "thickness": 0.14,
+            "color": "#2E5A6B",
+            "opacity": 0.5
+          },
+          {
+            "kind": "shaft",
+            "from": [
+              0.16,
+              0.02
+            ],
+            "to": [
+              0.5,
+              0.78
+            ],
+            "spread": 0.34,
+            "color": "#4F86A0",
+            "opacity": 0.3
+          },
+          {
+            "kind": "figure",
+            "x": 0.78,
+            "y": 0.73,
+            "height": 0.3,
+            "color": "#050A0E",
+            "accent": "#050A0E",
+            "rim": "#6FA8C4",
+            "rimSide": "left",
+            "raise": false
+          },
+          {
+            "kind": "particles",
+            "count": 46,
+            "color": "#8FC4DA",
+            "size": 0.24,
+            "speed": 1.6,
+            "opacity": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "sun",
+      "durationSeconds": 3,
+      "eyebrow": "太阳",
+      "heading": "光一暖，他自己解开了扣子",
+      "emphasis": "解开",
+      "description": "",
+      "keyPoints": [],
+      "caveat": "示意画面，非实拍。",
+      "sourceIds": [
+        "aesop"
+      ],
+      "motion": "scale",
+      "anchor": "overlay",
+      "direction": {
+        "role": "moral",
+        "subject": "阳光下的旅人",
+        "action": "暖光铺满，旅人脱衣",
+        "takeaway": "温和引发配合"
+      },
+      "narration": [
+        {
+          "text": "太阳再来。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#12100A",
+            "opacity": 1
+          },
+          {
+            "kind": "mountain",
+            "x": 0.28,
+            "y": 0.72,
+            "width": 1.2,
+            "height": 0.15,
+            "peaks": 5,
+            "color": "#3A2C18",
+            "opacity": 0.9,
+            "blur": 2.2
+          },
+          {
+            "kind": "sun",
+            "x": 0.74,
+            "y": 0.14,
+            "r": 0.07,
+            "color": "#FFD89A",
+            "glow": 1
+          },
+          {
+            "kind": "shaft",
+            "from": [
+              0.74,
+              0.16
+            ],
+            "to": [
+              0.44,
+              0.8
+            ],
+            "spread": 0.42,
+            "color": "#FFC97A",
+            "opacity": 0.42
+          },
+          {
+            "kind": "figure",
+            "x": 0.78,
+            "y": 0.73,
+            "height": 0.3,
+            "color": "#0A0806",
+            "accent": "#0A0806",
+            "rim": "#FFD89A",
+            "rimSide": "right",
+            "raise": true
+          },
+          {
+            "kind": "particles",
+            "count": 34,
+            "color": "#FFCE8A",
+            "size": 0.22,
+            "speed": 0.5,
+            "opacity": 0.5
+          }
+        ]
+      }
+    }
+  ]
+}

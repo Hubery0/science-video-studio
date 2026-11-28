@@ -1,0 +1,1013 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920" shape-rendering="crispEdges">
+<defs>
+  <filter id="carve" x="-10%" y="-14%" width="120%" height="132%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05 0.09" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+
+<rect width="1080" height="1920" fill="#EFE6D2"/>
+<rect width="1080" height="1920" filter="url(#grain)" opacity="0.07"/>
+
+<!-- 木纹：横向细线 -->
+<rect x="0" y="0" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="83" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="166" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="222" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="305" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="388" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="444" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="527" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="610" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="666" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="749" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="832" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="888" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="971" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1054" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1110" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1193" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1276" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1332" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1415" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1498" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1554" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1637" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1720" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1776" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/><rect x="0" y="1859" width="1080" height="1.6" fill="#D8CCB4" opacity="0.5"/>
+
+<!-- 日：红色刻圆 + 刻痕缺口 -->
+<g>
+  <circle cx="720" cy="430" r="150" fill="#B3341F"/>
+  <circle cx="720" cy="430" r="150" fill="none" stroke="#17130F" stroke-width="10"/>
+  <rect x="600" y="330" width="240" height="4" fill="#EFE6D2"/><rect x="610" y="364" width="218" height="4" fill="#EFE6D2"/><rect x="620" y="398" width="196" height="4" fill="#EFE6D2"/><rect x="630" y="432" width="174" height="4" fill="#EFE6D2"/><rect x="640" y="466" width="152" height="4" fill="#EFE6D2"/><rect x="650" y="500" width="130" height="4" fill="#EFE6D2"/><rect x="660" y="534" width="108" height="4" fill="#EFE6D2"/>
+  <circle cx="720" cy="430" r="120" fill="none" stroke="#17130F" stroke-width="4" opacity="0.5"/>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="8s" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite"/>
+</g>
+
+<!-- 远山 -->
+<g filter="url(#carve)">
+  <path d="M-60,1014 L60,930 L180,927 L300,990 L420,918 L540,941 L660,916 L780,959 L900,936 L1020,934 L1140,987 L1140,1960 L-60,1960 Z" fill="#3A3128" opacity="0.55"/>
+</g>
+<path d="M47,989 l10,19" stroke="#3A3128" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M66,975 l10,19" stroke="#3A3128" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M92,981 l10,19" stroke="#3A3128" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M110,973 l10,19" stroke="#3A3128" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M128,984 l10,19" stroke="#3A3128" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M131,982 l10,19" stroke="#3A3128" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M149,991 l10,19" stroke="#3A3128" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M162,983 l10,19" stroke="#3A3128" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M190,989 l10,19" stroke="#3A3128" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M209,982 l10,19" stroke="#3A3128" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M230,989 l10,19" stroke="#3A3128" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M227,988 l10,19" stroke="#3A3128" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M242,990 l10,19" stroke="#3A3128" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M283,989 l10,19" stroke="#3A3128" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M280,993 l10,19" stroke="#3A3128" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M298,985 l10,19" stroke="#3A3128" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M326,983 l10,19" stroke="#3A3128" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M326,980 l10,19" stroke="#3A3128" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M348,982 l10,19" stroke="#3A3128" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M356,981 l10,19" stroke="#3A3128" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M392,987 l10,19" stroke="#3A3128" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M411,987 l10,19" stroke="#3A3128" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M427,990 l10,19" stroke="#3A3128" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M437,996 l10,19" stroke="#3A3128" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M440,995 l10,19" stroke="#3A3128" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M452,1001 l10,19" stroke="#3A3128" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M482,989 l10,19" stroke="#3A3128" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M495,999 l10,19" stroke="#3A3128" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M497,1001 l10,19" stroke="#3A3128" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M527,990 l10,19" stroke="#3A3128" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M545,986 l10,19" stroke="#3A3128" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M555,992 l10,19" stroke="#3A3128" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M582,997 l10,19" stroke="#3A3128" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M574,991 l10,19" stroke="#3A3128" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M608,992 l10,19" stroke="#3A3128" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M631,1006 l10,19" stroke="#3A3128" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M622,991 l10,19" stroke="#3A3128" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M643,997 l10,19" stroke="#3A3128" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M669,994 l10,19" stroke="#3A3128" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M686,996 l10,19" stroke="#3A3128" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M706,998 l10,19" stroke="#3A3128" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M711,1006 l10,19" stroke="#3A3128" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M741,1007 l10,19" stroke="#3A3128" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M758,997 l10,19" stroke="#3A3128" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M767,999 l10,19" stroke="#3A3128" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M772,997 l10,19" stroke="#3A3128" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M802,1001 l10,19" stroke="#3A3128" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M800,998 l10,19" stroke="#3A3128" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M840,1007 l10,19" stroke="#3A3128" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M839,1004 l10,19" stroke="#3A3128" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M862,1000 l10,19" stroke="#3A3128" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M863,1013 l10,19" stroke="#3A3128" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M891,1001 l10,19" stroke="#3A3128" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M919,1011 l10,19" stroke="#3A3128" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M916,1013 l10,19" stroke="#3A3128" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M944,1014 l10,19" stroke="#3A3128" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M950,1004 l10,19" stroke="#3A3128" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M970,1002 l10,19" stroke="#3A3128" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M977,1000 l10,19" stroke="#3A3128" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1002,1007 l10,19" stroke="#3A3128" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path>
+
+<!-- 中山：实心 + 白色刻痕 -->
+<g filter="url(#carve)">
+  <path d="M-60,1101 L36,1125 L132,1117 L228,1134 L324,1071 L420,1130 L516,1153 L612,1099 L708,1130 L804,1028 L900,1120 L996,1088 L1092,1074 L1140,1960 L-60,1960 Z" fill="#17130F" opacity="0.92"/>
+  <rect x="40" y="1130" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="104" y="1156" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="168" y="1182" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="232" y="1208" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="296" y="1130" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="360" y="1156" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="424" y="1182" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="488" y="1208" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="552" y="1130" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="616" y="1156" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="680" y="1182" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="744" y="1208" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="808" y="1130" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="872" y="1156" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="936" y="1182" width="34" height="7" fill="#EFE6D2" opacity="0.9"/><rect x="1000" y="1208" width="34" height="7" fill="#EFE6D2" opacity="0.9"/>
+</g>
+<path d="M26,1108 l14,26" stroke="#17130F" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M45,1109 l14,26" stroke="#17130F" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M65,1094 l14,26" stroke="#17130F" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M68,1108 l14,26" stroke="#17130F" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M102,1101 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M108,1096 l14,26" stroke="#17130F" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M123,1107 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M152,1109 l14,26" stroke="#17130F" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M159,1100 l14,26" stroke="#17130F" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M154,1099 l14,26" stroke="#17130F" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M182,1106 l14,26" stroke="#17130F" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M186,1104 l14,26" stroke="#17130F" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M201,1098 l14,26" stroke="#17130F" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M229,1102 l14,26" stroke="#17130F" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M226,1109 l14,26" stroke="#17130F" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M247,1115 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M259,1102 l14,26" stroke="#17130F" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M271,1107 l14,26" stroke="#17130F" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M305,1103 l14,26" stroke="#17130F" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M312,1114 l14,26" stroke="#17130F" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M321,1110 l14,26" stroke="#17130F" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M335,1105 l14,26" stroke="#17130F" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M343,1104 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M349,1115 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M378,1105 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M394,1119 l14,26" stroke="#17130F" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M402,1120 l14,26" stroke="#17130F" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M422,1123 l14,26" stroke="#17130F" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M417,1118 l14,26" stroke="#17130F" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M438,1118 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M446,1118 l14,26" stroke="#17130F" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M456,1112 l14,26" stroke="#17130F" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M495,1113 l14,26" stroke="#17130F" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M498,1127 l14,26" stroke="#17130F" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M507,1114 l14,26" stroke="#17130F" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M524,1125 l14,26" stroke="#17130F" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M537,1125 l14,26" stroke="#17130F" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M546,1114 l14,26" stroke="#17130F" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M582,1122 l14,26" stroke="#17130F" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M567,1115 l14,26" stroke="#17130F" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M586,1125 l14,26" stroke="#17130F" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M613,1123 l14,26" stroke="#17130F" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M614,1128 l14,26" stroke="#17130F" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M623,1128 l14,26" stroke="#17130F" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M661,1116 l14,26" stroke="#17130F" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M664,1122 l14,26" stroke="#17130F" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M691,1119 l14,26" stroke="#17130F" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M690,1118 l14,26" stroke="#17130F" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M703,1122 l14,26" stroke="#17130F" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M725,1129 l14,26" stroke="#17130F" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M747,1127 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M755,1130 l14,26" stroke="#17130F" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M767,1127 l14,26" stroke="#17130F" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M784,1134 l14,26" stroke="#17130F" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M790,1123 l14,26" stroke="#17130F" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M803,1129 l14,26" stroke="#17130F" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M817,1123 l14,26" stroke="#17130F" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M841,1130 l14,26" stroke="#17130F" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M840,1137 l14,26" stroke="#17130F" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M865,1140 l14,26" stroke="#17130F" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M860,1128 l14,26" stroke="#17130F" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M895,1127 l14,26" stroke="#17130F" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M896,1133 l14,26" stroke="#17130F" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M916,1140 l14,26" stroke="#17130F" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M918,1138 l14,26" stroke="#17130F" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M929,1138 l14,26" stroke="#17130F" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M942,1129 l14,26" stroke="#17130F" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M956,1134 l14,26" stroke="#17130F" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M977,1139 l14,26" stroke="#17130F" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M988,1130 l14,26" stroke="#17130F" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1020,1144 l14,26" stroke="#17130F" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1025,1141 l14,26" stroke="#17130F" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path>
+
+<!-- 近山：最重的黑块 + 密集刻线 -->
+<g filter="url(#carve)">
+  <path d="M-60,1316 L20,1265 L100,1161 L180,1192 L260,1287 L340,1276 L420,1295 L500,1234 L580,1187 L660,1252 L740,1157 L820,1215 L900,1255 L980,1211 L1060,1296 L1140,1211 L1140,1960 L-60,1960 Z" fill="#17130F"/>
+</g>
+<path d="M-54,1236 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M-41,1247 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M-17,1237 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M-10,1241 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M-1,1240 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M-21,1240 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M-10,1246 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M11,1253 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M11,1255 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M9,1241 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M12,1243 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M39,1250 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M29,1249 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M38,1246 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M63,1255 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M54,1245 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M74,1248 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M65,1260 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M88,1256 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M71,1259 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M91,1257 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M84,1259 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M98,1255 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M116,1253 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M115,1267 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M107,1267 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M132,1269 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M139,1255 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M132,1263 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M161,1271 l25,48" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M158,1259 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M169,1269 l25,48" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M165,1263 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M181,1275 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M190,1271 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M190,1278 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M193,1266 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M198,1281 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M191,1272 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M213,1272 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M227,1267 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M220,1273 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M244,1277 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M246,1280 l25,48" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M252,1283 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M256,1288 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M269,1275 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M266,1280 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M259,1276 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M283,1283 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M271,1278 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M300,1287 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M300,1283 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M298,1296 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M299,1289 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M329,1285 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M309,1291 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M331,1289 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M344,1288 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M331,1291 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M344,1288 l25,48" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M344,1289 l25,48" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M370,1304 l25,48" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M379,1288 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M360,1294 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M369,1301 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M388,1292 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M400,1302 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M406,1301 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M400,1297 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M421,1304 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M419,1302 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M415,1301 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M420,1304 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M438,1313 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M431,1308 l25,48" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M447,1299 l25,48" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M449,1308 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M475,1310 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M465,1316 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M475,1311 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M475,1319 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M475,1304 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M488,1310 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M510,1310 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M520,1311 l25,48" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M500,1325 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M534,1320 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M517,1318 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M527,1326 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M537,1315 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M536,1323 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M554,1331 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M566,1315 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M561,1315 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M561,1318 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M577,1323 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M573,1324 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M593,1324 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M608,1321 l25,48" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M608,1333 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M625,1331 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M603,1331 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M614,1340 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M630,1336 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M637,1337 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M631,1335 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M663,1343 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M661,1336 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M677,1335 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M662,1330 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M667,1335 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M679,1344 l25,48" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M685,1343 l25,48" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M687,1333 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M688,1347 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M713,1337 l25,48" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M717,1350 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M712,1352 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M736,1347 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M722,1356 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M726,1344 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M744,1357 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M757,1353 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M754,1355 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M758,1345 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M769,1343 l25,48" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M774,1360 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M794,1352 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M788,1362 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M785,1363 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M819,1359 l25,48" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M812,1360 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M812,1356 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M824,1359 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M833,1365 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M828,1362 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M830,1366 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M836,1354 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M863,1361 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M868,1365 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M872,1364 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M862,1374 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M871,1364 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M898,1360 l25,48" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M899,1371 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M894,1373 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M919,1367 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M915,1369 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M921,1370 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M942,1381 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M934,1378 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M930,1378 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M946,1374 l25,48" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M961,1380 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M951,1383 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M959,1379 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M962,1378 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M987,1375 l25,48" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M973,1378 l25,48" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1002,1376 l25,48" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M993,1388 l25,48" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1001,1377 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1008,1383 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1029,1385 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1016,1393 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1035,1385 l25,48" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1046,1382 l25,48" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1034,1384 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1052,1384 l25,48" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1063,1396 l25,48" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1066,1388 l25,48" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1082,1387 l25,48" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1075,1397 l25,48" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1087,1390 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1092,1392 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1084,1395 l25,48" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1093,1391 l25,48" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1105,1402 l25,48" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1109,1401 l25,48" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path>
+<path d="M27,1503 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M52,1496 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M46,1496 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M66,1508 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M72,1504 l22,41" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M83,1507 l22,41" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M64,1502 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M88,1500 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M87,1501 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M112,1512 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M95,1497 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M108,1501 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.16s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M104,1510 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M134,1503 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M123,1506 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M133,1499 l22,41" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M152,1502 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M158,1508 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.32s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M161,1502 l22,41" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M167,1501 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M154,1505 l22,41" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M188,1510 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M189,1504 l22,41" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M200,1509 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.48s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M184,1515 l22,41" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M189,1502 l22,41" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M203,1510 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M213,1506 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M210,1509 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M228,1513 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.64s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M223,1520 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M225,1512 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M234,1507 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M266,1508 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M260,1511 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M269,1516 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.80s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M284,1513 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M272,1514 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M295,1514 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M292,1515 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M306,1514 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M290,1513 l22,41" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="0.96s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M309,1521 l22,41" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M305,1525 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M336,1523 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M336,1525 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M338,1518 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M328,1526 l22,41" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.12s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M349,1515 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M360,1525 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M346,1518 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M376,1512 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M384,1521 l22,41" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M372,1518 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.28s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M386,1519 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M392,1512 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M400,1524 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M410,1523 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M406,1529 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M405,1529 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.44s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M414,1528 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M441,1523 l22,41" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M436,1521 l22,41" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M458,1527 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M450,1531 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M451,1516 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.60s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M454,1527 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M472,1528 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M489,1525 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M484,1520 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M499,1529 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M496,1523 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.76s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M515,1527 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M500,1527 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M529,1522 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M533,1526 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M536,1534 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M548,1522 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="1.92s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M537,1531 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M548,1525 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M555,1524 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M565,1524 l22,41" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M558,1529 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M577,1539 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.08s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M584,1534 l22,41" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M572,1527 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M587,1538 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M592,1526 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M591,1537 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M609,1532 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.24s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M628,1528 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M614,1528 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M630,1542 l22,41" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M635,1534 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M633,1542 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M643,1535 l22,41" stroke="#EFE6D2" stroke-width="1.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.40s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M659,1529 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M655,1536 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M659,1535 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M680,1531 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M680,1537 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M700,1537 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.56s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M705,1538 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M713,1546 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M716,1541 l22,41" stroke="#EFE6D2" stroke-width="1.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M708,1544 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M706,1544 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M735,1536 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.72s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M726,1540 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M749,1546 l22,41" stroke="#EFE6D2" stroke-width="1.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M742,1539 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M763,1545 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M745,1546 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M768,1535 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="2.88s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M774,1539 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M776,1553 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M798,1542 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M796,1546 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M788,1546 l22,41" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M805,1553 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.04s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M812,1540 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M818,1551 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M819,1547 l22,41" stroke="#EFE6D2" stroke-width="1.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M833,1547 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M829,1554 l22,41" stroke="#EFE6D2" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M844,1544 l22,41" stroke="#EFE6D2" stroke-width="2.0" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.20s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M844,1543 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M865,1544 l22,41" stroke="#EFE6D2" stroke-width="2.1" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M862,1543 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M854,1546 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M865,1547 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M890,1556 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.36s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M888,1556 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M879,1549 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M910,1544 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M919,1556 l22,41" stroke="#EFE6D2" stroke-width="2.8" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M925,1545 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M925,1548 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.52s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M916,1560 l22,41" stroke="#EFE6D2" stroke-width="1.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M930,1548 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M938,1554 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M947,1548 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M965,1557 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M952,1546 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.68s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M967,1564 l22,41" stroke="#EFE6D2" stroke-width="2.3" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M967,1560 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M988,1564 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M992,1563 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M995,1551 l22,41" stroke="#EFE6D2" stroke-width="2.7" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M980,1565 l22,41" stroke="#EFE6D2" stroke-width="2.2" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="3.84s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M988,1551 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1004,1558 l22,41" stroke="#EFE6D2" stroke-width="1.9" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1024,1551 l22,41" stroke="#EFE6D2" stroke-width="2.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1024,1552 l22,41" stroke="#EFE6D2" stroke-width="1.6" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1015,1559 l22,41" stroke="#EFE6D2" stroke-width="2.4" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path><path d="M1028,1564 l22,41" stroke="#EFE6D2" stroke-width="2.5" opacity="0">
+      <animate attributeName="opacity" values="0;0.85;0.85;0" dur="6s" begin="4.00s" calcMode="discrete" keyTimes="0;0.08;0.7;1" repeatCount="indefinite"/>
+    </path>
+
+<!-- 天际留白处的小舟与飞鸟（刀刻感） -->
+<g opacity="0.9">
+  <path d="M470,760 q60,18 120,0 q-60,10 -120,0 Z" fill="#17130F"/>
+  <path d="M530,752 l0,-46" stroke="#17130F" stroke-width="4"/>
+  <path d="M300,300 q14,-12 28,0 M340,320 q12,-10 24,0" stroke="#17130F" stroke-width="4" fill="none">
+    <animateTransform attributeName="transform" type="translate" values="0 0;60 -14;120 0" dur="9s" calcMode="discrete" keyTimes="0;0.5;1" repeatCount="indefinite"/>
+  </path>
+</g>
+
+<!-- 标题：白字压在黑块上，刀口效果 -->
+<g font-family="'Noto Serif SC',Songti SC,serif">
+  <text x="96" y="250" font-size="132" font-weight="900" fill="#17130F" letter-spacing="6">木刻</text>
+  <text x="96" y="380" font-size="44" fill="#B3341F" letter-spacing="12">WOODCUT / 6s LOOP</text>
+</g>
+
+<!-- 朱印 -->
+<g transform="translate(880 1620)" transform-origin="center">
+  <rect width="104" height="104" fill="none" stroke="#B3341F" stroke-width="10"/>
+  <text x="52" y="76" text-anchor="middle" font-size="56" font-family="'Noto Serif SC',Songti SC,serif" fill="#B3341F">刀</text>
+</g>
+
+<!-- 纸张白边：版画印在纸上，四边留白让黑块有归处 -->
+<g>
+  <rect x="0" y="0" width="1080" height="56" fill="#EFE6D2"/>
+  <rect x="0" y="1864" width="1080" height="56" fill="#EFE6D2"/>
+  <rect x="0" y="0" width="56" height="1920" fill="#EFE6D2"/>
+  <rect x="1024" y="0" width="56" height="1920" fill="#EFE6D2"/>
+  <rect x="56" y="56" width="968" height="1808" fill="none" stroke="#17130F" stroke-width="2.5" opacity="0.65"/>
+</g>
+
+<!-- 套准十字 -->
+<g stroke="#17130F" stroke-width="3" opacity="0.5"><path d="M42,60 h36 M60,42 v36"/></g><g stroke="#17130F" stroke-width="3" opacity="0.5"><path d="M1002,60 h36 M1020,42 v36"/></g><g stroke="#17130F" stroke-width="3" opacity="0.5"><path d="M42,1860 h36 M60,1842 v36"/></g><g stroke="#17130F" stroke-width="3" opacity="0.5"><path d="M1002,1860 h36 M1020,1842 v36"/></g>
+</svg>

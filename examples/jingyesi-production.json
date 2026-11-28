@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "project": "jingyesi.json",
+  "narrationProfile": {
+    "preset": "documentary",
+    "speaker": "melo-zh"
+  },
+  "durationRange": {
+    "minSeconds": 35,
+    "maxSeconds": 95
+  },
+  "scenes": [
+    {"id": "night", "engine": "local-neural", "tailSeconds": 1.1, "events": []},
+    {"id": "twenty", "engine": "local-neural", "tailSeconds": 0.9, "events": []},
+    {"id": "why", "engine": "local-neural", "tailSeconds": 1, "events": []},
+    {"id": "line-one", "engine": "local-neural", "tailSeconds": 1.2, "events": []},
+    {"id": "line-two", "engine": "local-neural", "tailSeconds": 1, "events": []},
+    {"id": "line-three", "engine": "local-neural", "tailSeconds": 1.2, "events": []},
+    {"id": "turn", "engine": "local-neural", "tailSeconds": 1.1, "events": []},
+    {"id": "leave", "engine": "local-neural", "tailSeconds": 1.2, "events": []},
+    {"id": "now", "engine": "local-neural", "tailSeconds": 1.4, "events": []}
+  ]
+}

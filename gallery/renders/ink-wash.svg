@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="brush" x="-12%" y="-16%" width="124%" height="136%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.014 0.05" numOctaves="3" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="15" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="brushSoft" x="-16%" y="-20%" width="132%" height="144%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.007 0.028" numOctaves="4" seed="23" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.6"/>
+  </filter>
+  <filter id="wet" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="0.7"/>
+  </filter>
+  <filter id="fog" x="-45%" y="-130%" width="190%" height="360%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <radialGradient id="blotGrad"><stop offset="0%" stop-color="#2E2B24" stop-opacity="0.9"/><stop offset="60%" stop-color="#8C8678" stop-opacity="0.35"/><stop offset="100%" stop-color="#C6BFAF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="moonHalo"><stop offset="40%" stop-color="#FFFDF6" stop-opacity="0.92"/><stop offset="100%" stop-color="#FFFDF6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCFAF3"/><stop offset="58%" stop-color="#F7F4EB"/><stop offset="100%" stop-color="#EFE9DA"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C6BFAF" stop-opacity="0.35"/><stop offset="100%" stop-color="#F7F4EB" stop-opacity="0"/></linearGradient>
+</defs>
+
+<rect width="1080" height="1920" fill="url(#sky)"/>
+<rect width="1080" height="1920" filter="url(#paper)" opacity="0.05"/>
+
+<circle cx="806" cy="268" r="130" fill="url(#moonHalo)" opacity="0.8">
+  <animate attributeName="opacity" values="0.65;0.9;0.65" dur="9s" repeatCount="indefinite"/>
+</circle>
+<circle cx="806" cy="268" r="54" fill="#F5F1E3" stroke="#C6BFAF" stroke-width="1.4"/>
+
+<!-- 苍松：枯笔树干 + 逐簇点叶 -->
+<g opacity="0.92">
+  <path d="M-40,150 C120,190 210,150 330,205" fill="none" stroke="#171613" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+    <animate attributeName="stroke-dashoffset" from="1" to="0" dur="2.2s" begin="0.2s" fill="freeze"/>
+  </path>
+  <path d="M150,180 C170,120 210,92 258,74" fill="none" stroke="#2E2B24" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+    <animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.6s" begin="1.1s" fill="freeze"/>
+  </path>
+  <g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="1.8s" fill="freeze"/>
+    <path d="M250,78 l-16,-12 M250,78 l-4,-20 M250,78 l12,-14 M250,78 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="2.0s" fill="freeze"/>
+    <path d="M276,96 l-16,-12 M276,96 l-4,-20 M276,96 l12,-14 M276,96 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="2.1s" fill="freeze"/>
+    <path d="M296,120 l-16,-12 M296,120 l-4,-20 M296,120 l12,-14 M296,120 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="2.3s" fill="freeze"/>
+    <path d="M300,154 l-16,-12 M300,154 l-4,-20 M300,154 l12,-14 M300,154 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="2.4s" fill="freeze"/>
+    <path d="M318,176 l-16,-12 M318,176 l-4,-20 M318,176 l12,-14 M318,176 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="2.6s" fill="freeze"/>
+    <path d="M252,118 l-16,-12 M252,118 l-4,-20 M252,118 l12,-14 M252,118 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="2.8s" fill="freeze"/>
+    <path d="M228,150 l-16,-12 M228,150 l-4,-20 M228,150 l12,-14 M228,150 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="2.9s" fill="freeze"/>
+    <path d="M210,96 l-16,-12 M210,96 l-4,-20 M210,96 l12,-14 M210,96 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="3.1s" fill="freeze"/>
+    <path d="M232,66 l-16,-12 M232,66 l-4,-20 M232,66 l12,-14 M232,66 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="3.2s" fill="freeze"/>
+    <path d="M280,140 l-16,-12 M280,140 l-4,-20 M280,140 l12,-14 M280,140 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="3.4s" fill="freeze"/>
+    <path d="M330,198 l-16,-12 M330,198 l-4,-20 M330,198 l12,-14 M330,198 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g><g opacity="0"><animate attributeName="opacity" values="0;0.85" dur="0.5s" begin="3.6s" fill="freeze"/>
+    <path d="M196,118 l-16,-12 M196,118 l-4,-20 M196,118 l12,-14 M196,118 l18,-4" stroke="#171613" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- 远山：清墨 + 淡彩花青 -->
+<g filter="url(#brushSoft)" opacity="0.42">
+  <path d="M-80,986 L50,1008 L180,918 L310,970 L440,982 L570,990 L700,955 L830,927 L960,898 L1090,919 L1160,1960 L-80,1960 Z" fill="#C6BFAF"/>
+  <path d="M-80,986 L50,1008 L180,918 L310,970 L440,982 L570,990 L700,955 L830,927 L960,898 L1090,919 L1160,1960 L-80,1960 Z" fill="#8FA79E" opacity="0.22"/>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-12 0;0 0" dur="24s" repeatCount="indefinite"/>
+</g>
+<ellipse cx="540" cy="1035" rx="740" ry="66" fill="#FFFFFF" opacity="0.9" filter="url(#fog)"/>
+
+<!-- 中山：淡墨 + 皴法 -->
+<g opacity="0.62">
+  <g filter="url(#brush)"><path d="M-80,1058 L20,1070 L120,1099 L220,1066 L320,1024 L420,1100 L520,1022 L620,1100 L720,1045 L820,1036 L920,1094 L1020,1095 L1120,1072 L1160,1960 L-80,1960 Z" fill="#8C8678"/></g>
+  <g><path d="M266,1103 l-8,41" stroke="#2E2B24" stroke-width="0.8" opacity="0.17" stroke-linecap="round"/><path d="M627,1126 l-20,51" stroke="#2E2B24" stroke-width="1.4" opacity="0.18" stroke-linecap="round"/><path d="M779,1134 l-5,27" stroke="#2E2B24" stroke-width="2.2" opacity="0.26" stroke-linecap="round"/><path d="M779,1148 l-6,24" stroke="#2E2B24" stroke-width="2.2" opacity="0.22" stroke-linecap="round"/><path d="M871,1017 l-4,21" stroke="#2E2B24" stroke-width="1.3" opacity="0.27" stroke-linecap="round"/><path d="M731,1135 l-6,23" stroke="#2E2B24" stroke-width="1.9" opacity="0.18" stroke-linecap="round"/><path d="M604,1064 l-4,44" stroke="#2E2B24" stroke-width="1.8" opacity="0.12" stroke-linecap="round"/><path d="M916,1006 l-17,42" stroke="#2E2B24" stroke-width="1.1" opacity="0.28" stroke-linecap="round"/><path d="M876,1146 l-14,31" stroke="#2E2B24" stroke-width="2.1" opacity="0.20" stroke-linecap="round"/><path d="M816,1112 l-15,37" stroke="#2E2B24" stroke-width="1.0" opacity="0.20" stroke-linecap="round"/><path d="M952,1090 l-16,36" stroke="#2E2B24" stroke-width="1.8" opacity="0.20" stroke-linecap="round"/><path d="M303,1108 l-21,48" stroke="#2E2B24" stroke-width="0.9" opacity="0.32" stroke-linecap="round"/><path d="M628,1105 l-7,43" stroke="#2E2B24" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/><path d="M698,1038 l-16,41" stroke="#2E2B24" stroke-width="1.7" opacity="0.29" stroke-linecap="round"/><path d="M446,1008 l-4,39" stroke="#2E2B24" stroke-width="1.1" opacity="0.14" stroke-linecap="round"/><path d="M549,1021 l-14,39" stroke="#2E2B24" stroke-width="0.9" opacity="0.22" stroke-linecap="round"/><path d="M171,1140 l-6,38" stroke="#2E2B24" stroke-width="2.2" opacity="0.31" stroke-linecap="round"/><path d="M596,1115 l-2,19" stroke="#2E2B24" stroke-width="2.1" opacity="0.26" stroke-linecap="round"/><path d="M197,1145 l-20,52" stroke="#2E2B24" stroke-width="0.8" opacity="0.25" stroke-linecap="round"/><path d="M473,1086 l-8,41" stroke="#2E2B24" stroke-width="1.1" opacity="0.28" stroke-linecap="round"/><path d="M697,1006 l-9,40" stroke="#2E2B24" stroke-width="2.1" opacity="0.27" stroke-linecap="round"/><path d="M316,1058 l-5,29" stroke="#2E2B24" stroke-width="1.2" opacity="0.28" stroke-linecap="round"/><path d="M873,1111 l-12,26" stroke="#2E2B24" stroke-width="0.8" opacity="0.24" stroke-linecap="round"/><path d="M117,1098 l-15,35" stroke="#2E2B24" stroke-width="1.1" opacity="0.22" stroke-linecap="round"/><path d="M644,1055 l-18,43" stroke="#2E2B24" stroke-width="0.9" opacity="0.17" stroke-linecap="round"/><path d="M490,1031 l-10,27" stroke="#2E2B24" stroke-width="2.0" opacity="0.18" stroke-linecap="round"/><path d="M538,1040 l-12,50" stroke="#2E2B24" stroke-width="1.3" opacity="0.20" stroke-linecap="round"/><path d="M90,1101 l-14,43" stroke="#2E2B24" stroke-width="1.9" opacity="0.31" stroke-linecap="round"/><path d="M110,1120 l-14,30" stroke="#2E2B24" stroke-width="1.7" opacity="0.15" stroke-linecap="round"/><path d="M441,1053 l-8,44" stroke="#2E2B24" stroke-width="1.8" opacity="0.24" stroke-linecap="round"/><path d="M877,1114 l-20,51" stroke="#2E2B24" stroke-width="1.0" opacity="0.13" stroke-linecap="round"/><path d="M548,1048 l-5,36" stroke="#2E2B24" stroke-width="0.8" opacity="0.25" stroke-linecap="round"/><path d="M424,1029 l-7,49" stroke="#2E2B24" stroke-width="1.1" opacity="0.11" stroke-linecap="round"/><path d="M533,1129 l-22,47" stroke="#2E2B24" stroke-width="0.8" opacity="0.22" stroke-linecap="round"/></g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-26 0;0 0" dur="18s" repeatCount="indefinite"/>
+</g>
+<ellipse cx="540" cy="1180" rx="780" ry="52" fill="#FFFFFF" opacity="0.85" filter="url(#fog)"/>
+
+<!-- 近山：浓墨 + 赭石浅绛 -->
+<g opacity="0.86">
+  <g filter="url(#brush)"><path d="M-80,1194 L4,1217 L88,1127 L172,1134 L256,1236 L340,1143 L424,1224 L508,1281 L592,1210 L676,1288 L760,1260 L844,1289 L928,1188 L1012,1141 L1096,1179 L1160,1960 L-80,1960 Z" fill="#2E2B24"/></g>
+  <g filter="url(#brush)"><path d="M-80,1194 L4,1217 L88,1127 L172,1134 L256,1236 L340,1143 L424,1224 L508,1281 L592,1210 L676,1288 L760,1260 L844,1289 L928,1188 L1012,1141 L1096,1179 L1160,1960 L-80,1960 Z" fill="#C9A27A" opacity="0.16"/></g>
+  <path d="M-80,1194 L4,1217 L88,1127 L172,1134 L256,1236 L340,1143 L424,1224 L508,1281 L592,1210 L676,1288 L760,1260 L844,1289 L928,1188 L1012,1141 L1096,1179" fill="none" stroke="#171613" stroke-width="2.4" opacity="0.55" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+    <animate attributeName="stroke-dashoffset" from="1" to="0" dur="2.6s" begin="0.5s" fill="freeze"/>
+  </path>
+  <g><path d="M63,1222 l-11,26" stroke="#2E2B24" stroke-width="1.0" opacity="0.23" stroke-linecap="round"/><path d="M653,1268 l-9,36" stroke="#2E2B24" stroke-width="1.1" opacity="0.24" stroke-linecap="round"/><path d="M273,1260 l-15,50" stroke="#2E2B24" stroke-width="1.4" opacity="0.16" stroke-linecap="round"/><path d="M346,1211 l-8,24" stroke="#2E2B24" stroke-width="2.0" opacity="0.17" stroke-linecap="round"/><path d="M705,1148 l-16,49" stroke="#2E2B24" stroke-width="2.1" opacity="0.22" stroke-linecap="round"/><path d="M575,1214 l-18,46" stroke="#2E2B24" stroke-width="1.7" opacity="0.18" stroke-linecap="round"/><path d="M655,1183 l-15,31" stroke="#2E2B24" stroke-width="0.9" opacity="0.13" stroke-linecap="round"/><path d="M228,1165 l-4,21" stroke="#2E2B24" stroke-width="1.9" opacity="0.26" stroke-linecap="round"/><path d="M712,1143 l-16,34" stroke="#2E2B24" stroke-width="2.0" opacity="0.24" stroke-linecap="round"/><path d="M932,1210 l-7,43" stroke="#2E2B24" stroke-width="2.1" opacity="0.16" stroke-linecap="round"/><path d="M338,1180 l-10,22" stroke="#2E2B24" stroke-width="1.1" opacity="0.19" stroke-linecap="round"/><path d="M173,1184 l-6,28" stroke="#2E2B24" stroke-width="1.3" opacity="0.10" stroke-linecap="round"/><path d="M844,1206 l-22,45" stroke="#2E2B24" stroke-width="2.0" opacity="0.12" stroke-linecap="round"/><path d="M394,1201 l-19,46" stroke="#2E2B24" stroke-width="1.7" opacity="0.22" stroke-linecap="round"/><path d="M839,1172 l-10,25" stroke="#2E2B24" stroke-width="1.8" opacity="0.20" stroke-linecap="round"/><path d="M922,1159 l-25,50" stroke="#2E2B24" stroke-width="2.0" opacity="0.29" stroke-linecap="round"/><path d="M289,1271 l-7,46" stroke="#2E2B24" stroke-width="0.8" opacity="0.27" stroke-linecap="round"/><path d="M471,1268 l-7,21" stroke="#2E2B24" stroke-width="0.9" opacity="0.22" stroke-linecap="round"/><path d="M397,1186 l-15,38" stroke="#2E2B24" stroke-width="1.9" opacity="0.15" stroke-linecap="round"/><path d="M400,1187 l-16,35" stroke="#2E2B24" stroke-width="1.1" opacity="0.30" stroke-linecap="round"/><path d="M546,1228 l-13,49" stroke="#2E2B24" stroke-width="1.4" opacity="0.12" stroke-linecap="round"/><path d="M295,1152 l-10,22" stroke="#2E2B24" stroke-width="1.7" opacity="0.24" stroke-linecap="round"/><path d="M871,1151 l-23,49" stroke="#2E2B24" stroke-width="0.8" opacity="0.24" stroke-linecap="round"/><path d="M190,1246 l-12,26" stroke="#2E2B24" stroke-width="1.5" opacity="0.13" stroke-linecap="round"/><path d="M1010,1279 l-13,48" stroke="#2E2B24" stroke-width="1.2" opacity="0.22" stroke-linecap="round"/><path d="M414,1204 l-8,35" stroke="#2E2B24" stroke-width="1.6" opacity="0.30" stroke-linecap="round"/><path d="M195,1213 l-6,34" stroke="#2E2B24" stroke-width="1.7" opacity="0.19" stroke-linecap="round"/><path d="M593,1243 l-4,22" stroke="#2E2B24" stroke-width="1.6" opacity="0.17" stroke-linecap="round"/><path d="M918,1288 l-7,25" stroke="#2E2B24" stroke-width="2.1" opacity="0.18" stroke-linecap="round"/><path d="M475,1173 l-8,25" stroke="#2E2B24" stroke-width="0.9" opacity="0.27" stroke-linecap="round"/><path d="M968,1205 l-9,46" stroke="#2E2B24" stroke-width="2.0" opacity="0.25" stroke-linecap="round"/><path d="M781,1275 l-9,34" stroke="#2E2B24" stroke-width="0.8" opacity="0.23" stroke-linecap="round"/><path d="M736,1226 l-11,45" stroke="#2E2B24" stroke-width="1.1" opacity="0.13" stroke-linecap="round"/><path d="M159,1214 l-13,50" stroke="#2E2B24" stroke-width="1.5" opacity="0.14" stroke-linecap="round"/><path d="M937,1150 l-3,20" stroke="#2E2B24" stroke-width="1.3" opacity="0.22" stroke-linecap="round"/><path d="M75,1201 l-14,46" stroke="#2E2B24" stroke-width="1.1" opacity="0.25" stroke-linecap="round"/><path d="M531,1228 l-6,37" stroke="#2E2B24" stroke-width="2.2" opacity="0.13" stroke-linecap="round"/><path d="M642,1226 l-11,27" stroke="#2E2B24" stroke-width="1.7" opacity="0.15" stroke-linecap="round"/><path d="M912,1161 l-7,24" stroke="#2E2B24" stroke-width="1.3" opacity="0.18" stroke-linecap="round"/><path d="M969,1274 l-5,19" stroke="#2E2B24" stroke-width="2.2" opacity="0.17" stroke-linecap="round"/><path d="M491,1206 l-19,47" stroke="#2E2B24" stroke-width="2.1" opacity="0.30" stroke-linecap="round"/><path d="M609,1229 l-5,18" stroke="#2E2B24" stroke-width="2.1" opacity="0.24" stroke-linecap="round"/><path d="M229,1279 l-7,18" stroke="#2E2B24" stroke-width="1.0" opacity="0.14" stroke-linecap="round"/><path d="M1020,1146 l-5,22" stroke="#2E2B24" stroke-width="1.0" opacity="0.22" stroke-linecap="round"/><path d="M963,1155 l-14,47" stroke="#2E2B24" stroke-width="1.1" opacity="0.23" stroke-linecap="round"/><path d="M943,1199 l-15,36" stroke="#2E2B24" stroke-width="1.5" opacity="0.16" stroke-linecap="round"/></g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;-46 0;0 0" dur="14s" repeatCount="indefinite"/>
+</g>
+
+<!-- 亭台剪影 -->
+<g opacity="0.85" transform="translate(742 1252)">
+  <path d="M0,0 L34,-26 L68,0 Z" fill="#171613"/>
+  <path d="M6,0 L62,0 L58,10 L10,10 Z" fill="#171613"/>
+  <rect x="14" y="10" width="4" height="34" fill="#171613"/>
+  <rect x="50" y="10" width="4" height="34" fill="#171613"/>
+  <path d="M14,44 L54,44" stroke="#171613" stroke-width="4"/>
+</g>
+
+<!-- 溪水 + 山石 -->
+<!-- 溪水：不透明纸色水带，盖住山的填充，山只到岸线 -->
+<rect x="0" y="1470" width="1080" height="450" fill="#F7F4EB"/>
+<rect x="0" y="1470" width="1080" height="270" fill="url(#water)"/>
+<ellipse cx="540" cy="1478" rx="720" ry="52" fill="#FFFFFF" opacity="0.92" filter="url(#fog)"/>
+<!-- 岸边山石：只在左下角一小块，不要横贯画面 -->
+<g filter="url(#wet)" opacity="0.92">
+  <path d="M-20,1470 L60,1400 L150,1440 L210,1470 Z" fill="#2E2B24"/>
+  <path d="M900,1470 L980,1418 L1060,1450 L1100,1470 Z" fill="#2E2B24" opacity="0.8"/>
+</g>
+<path d="M120,1560 q40,-8 80,0" stroke="#8C8678" stroke-width="1.4" fill="none" opacity="0.2">
+  <animate attributeName="opacity" values="0;0.34;0" dur="5s" begin="0s" repeatCount="indefinite"/>
+</path><path d="M330,1594 q40,-8 80,0" stroke="#8C8678" stroke-width="1.4" fill="none" opacity="0.2">
+  <animate attributeName="opacity" values="0;0.29;0" dur="6s" begin="0.5s" repeatCount="indefinite"/>
+</path><path d="M540,1628 q40,-8 80,0" stroke="#8C8678" stroke-width="1.4" fill="none" opacity="0.2">
+  <animate attributeName="opacity" values="0;0.24;0" dur="7s" begin="1s" repeatCount="indefinite"/>
+</path><path d="M750,1662 q40,-8 80,0" stroke="#8C8678" stroke-width="1.4" fill="none" opacity="0.2">
+  <animate attributeName="opacity" values="0;0.19;0" dur="8s" begin="1.5s" repeatCount="indefinite"/>
+</path><path d="M960,1696 q40,-8 80,0" stroke="#8C8678" stroke-width="1.4" fill="none" opacity="0.2">
+  <animate attributeName="opacity" values="0;0.14;0" dur="9s" begin="2s" repeatCount="indefinite"/>
+</path>
+
+<!-- 孤舟 + 涟漪 -->
+<g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 9;0 0" dur="6s" repeatCount="indefinite"/>
+  <path d="M262,1580 Q320,1600 378,1580 Q320,1588 262,1580 Z" fill="#171613"/>
+  <path d="M314,1578 L314,1528" stroke="#171613" stroke-width="2.2"/>
+  <path d="M314,1528 Q352,1540 328,1568" fill="#2E2B24" opacity="0.85"/>
+</g>
+<circle cx="320" cy="1592" r="8" fill="none" stroke="#8C8678" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="6;70" dur="4.4s" begin="0.00s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.42;0;0" dur="4.4s" begin="0.00s" repeatCount="indefinite"/>
+    </circle><circle cx="320" cy="1592" r="8" fill="none" stroke="#8C8678" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="6;92" dur="4.4s" begin="1.45s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.42;0;0" dur="4.4s" begin="1.45s" repeatCount="indefinite"/>
+    </circle><circle cx="320" cy="1592" r="8" fill="none" stroke="#8C8678" stroke-width="1.1" opacity="0">
+      <animate attributeName="r" values="6;114" dur="4.4s" begin="2.90s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.42;0;0" dur="4.4s" begin="2.90s" repeatCount="indefinite"/>
+    </circle>
+
+<!-- 飞鸟 -->
+<g opacity="0.85">
+    <animateMotion dur="17s" begin="0s" repeatCount="indefinite" path="M-120,520 C240,440 620,470 1180,360" rotate="auto"/>
+    <g transform="scale(1.8)">
+      <path d="M-11,1 Q-6,-5 0,0 Q6,-5 11,1" fill="none" stroke="#2E2B24" stroke-width="1.8" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.6s" repeatCount="indefinite" additive="sum"/>
+    </g>
+  </g>
+<g opacity="0.7">
+    <animateMotion dur="21s" begin="2.4s" repeatCount="indefinite" path="M-140,590 C260,520 640,540 1200,430" rotate="auto"/>
+    <g transform="scale(1.4)">
+      <path d="M-11,1 Q-6,-5 0,0 Q6,-5 11,1" fill="none" stroke="#2E2B24" stroke-width="1.8" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.6s" repeatCount="indefinite" additive="sum"/>
+    </g>
+  </g>
+<g opacity="0.55">
+    <animateMotion dur="25s" begin="5.1s" repeatCount="indefinite" path="M-100,470 C300,400 680,430 1180,320" rotate="auto"/>
+    <g transform="scale(1.2)">
+      <path d="M-11,1 Q-6,-5 0,0 Q6,-5 11,1" fill="none" stroke="#2E2B24" stroke-width="1.8" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.6s" repeatCount="indefinite" additive="sum"/>
+    </g>
+  </g>
+
+<!-- 墨晕 -->
+<circle cx="300" cy="780" r="90" fill="url(#blotGrad)" opacity="0.12">
+    <animate attributeName="r" values="62.99999999999999;112.5;62.99999999999999" dur="11s" begin="0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.05;0.16;0.05" dur="11s" begin="0s" repeatCount="indefinite"/>
+  </circle>
+<circle cx="820" cy="900" r="76" fill="url(#blotGrad)" opacity="0.12">
+    <animate attributeName="r" values="53.199999999999996;95;53.199999999999996" dur="13s" begin="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.05;0.16;0.05" dur="13s" begin="2s" repeatCount="indefinite"/>
+  </circle>
+<circle cx="540" cy="1180" r="120" fill="url(#blotGrad)" opacity="0.12">
+    <animate attributeName="r" values="84;150;84" dur="15s" begin="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.05;0.16;0.05" dur="15s" begin="4s" repeatCount="indefinite"/>
+  </circle>
+
+<!-- 竖排题字 -->
+<g transform="translate(896 430)" font-family="Noto Serif SC, Songti SC, serif" opacity="0.94">
+  <g writing-mode="vertical-rl" text-orientation="upright">
+    <text x="0" y="0" font-size="104" font-weight="600" letter-spacing="12" fill="#171613">空山</text>
+  </g>
+  <g transform="translate(-132 16)" writing-mode="vertical-rl" text-orientation="upright">
+    <text x="0" y="0" font-size="30" letter-spacing="7" fill="#8C8678">雨过山如洗</text>
+  </g>
+</g>
+
+<!-- 朱文印 -->
+<g transform="translate(858 690)" opacity="0.96">
+  <g transform="rotate(-2)">
+    <rect width="86" height="86" rx="3" fill="none" stroke="#A6301F" stroke-width="6"/>
+    <text x="43" y="61" text-anchor="middle" font-size="46" font-family="Noto Serif SC, Songti SC, serif" fill="#A6301F">墨</text>
+  </g>
+</g>
+
+<rect x="1032" y="210" width="1.6" height="1240" fill="#C6BFAF" opacity="0.4"/>
+<rect x="1032" y="210" width="1.6" height="0" fill="#A6301F">
+  <animate attributeName="height" values="0;1240" dur="8s" repeatCount="indefinite"/>
+</rect>
+</svg>
