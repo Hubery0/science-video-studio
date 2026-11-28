@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "id": "make-mx03ocli",
+  "title": "短 前三秒为什么重要",
+  "domain": "自建选题",
+  "audience": "目标观众",
+  "mode": "deconstruct",
+  "style": {
+    "pack": "cyberpunk",
+    "motion": "calm"
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "targetDurationSeconds": 42,
+  "voice": {
+    "mode": "none"
+  },
+  "subtitles": {
+    "enabled": true,
+    "fontSize": 32
+  },
+  "sources": [
+    {
+      "id": "placeholder",
+      "title": "待补来源",
+      "url": "https://example.com",
+      "supports": "占位来源，替换成真实出处。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook-1",
+      "durationSeconds": 6,
+      "eyebrow": "第 1 段",
+      "heading": "短 前三秒为什么重要：开场钩子",
+      "emphasis": "开场钩子",
+      "description": "这里写这一段的结论句（一句话说完）。",
+      "keyPoints": [],
+      "caveat": "占位内容，请替换为真实信息与来源。",
+      "sourceIds": [
+        "placeholder"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "hook",
+        "subject": "短 前三秒为什么重要",
+        "action": "冲击入画，立刻定住",
+        "takeaway": "这一段要让观众记住什么"
+      },
+      "narration": [
+        {
+          "text": "这里是第一段的讲解，请替换成真实内容。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#1B1B18",
+            "opacity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "question-2",
+      "durationSeconds": 6,
+      "eyebrow": "第 2 段",
+      "heading": "短 前三秒为什么重要：提出问题",
+      "emphasis": "提出问题",
+      "description": "这里写这一段的结论句（一句话说完）。",
+      "keyPoints": [],
+      "caveat": "占位内容，请替换为真实信息与来源。",
+      "sourceIds": [
+        "placeholder"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "question",
+        "subject": "短 前三秒为什么重要",
+        "action": "固定机位，只做极轻的浮动",
+        "takeaway": "这一段要让观众记住什么"
+      },
+      "narration": [
+        {
+          "text": "这里是第二段的讲解，请替换成真实内容。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#1B1B18",
+            "opacity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "unfold-3",
+      "durationSeconds": 6,
+      "eyebrow": "第 3 段",
+      "heading": "短 前三秒为什么重要：展开",
+      "emphasis": "展开",
+      "description": "这里写这一段的结论句（一句话说完）。",
+      "keyPoints": [],
+      "caveat": "占位内容，请替换为真实信息与来源。",
+      "sourceIds": [
+        "placeholder"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "unfold",
+        "subject": "短 前三秒为什么重要",
+        "action": "缓慢横移跟拍，前景掠过",
+        "takeaway": "这一段要让观众记住什么"
+      },
+      "narration": [
+        {
+          "text": "这里是第三段的讲解，请替换成真实内容。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#1B1B18",
+            "opacity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "evidence-4",
+      "durationSeconds": 6,
+      "eyebrow": "第 4 段",
+      "heading": "短 前三秒为什么重要：证据",
+      "emphasis": "证据",
+      "description": "这里写这一段的结论句（一句话说完）。",
+      "keyPoints": [],
+      "caveat": "占位内容，请替换为真实信息与来源。",
+      "sourceIds": [
+        "placeholder"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "evidence",
+        "subject": "短 前三秒为什么重要",
+        "action": "机位不动，焦点从前移到后",
+        "takeaway": "这一段要让观众记住什么"
+      },
+      "narration": [
+        {
+          "text": "这里是第四段的讲解，请替换成真实内容。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#1B1B18",
+            "opacity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "turn-5",
+      "durationSeconds": 6,
+      "eyebrow": "第 5 段",
+      "heading": "短 前三秒为什么重要：转折",
+      "emphasis": "转折",
+      "description": "这里写这一段的结论句（一句话说完）。",
+      "keyPoints": [],
+      "caveat": "占位内容，请替换为真实信息与来源。",
+      "sourceIds": [
+        "placeholder"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "turn",
+        "subject": "短 前三秒为什么重要",
+        "action": "机位缓慢升起，视角转为轻微俯视",
+        "takeaway": "这一段要让观众记住什么"
+      },
+      "narration": [
+        {
+          "text": "这里是第五段的讲解，请替换成真实内容。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#1B1B18",
+            "opacity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer-6",
+      "durationSeconds": 6,
+      "eyebrow": "第 6 段",
+      "heading": "短 前三秒为什么重要：给出答案",
+      "emphasis": "给出答案",
+      "description": "这里写这一段的结论句（一句话说完）。",
+      "keyPoints": [],
+      "caveat": "占位内容，请替换为真实信息与来源。",
+      "sourceIds": [
+        "placeholder"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "answer",
+        "subject": "短 前三秒为什么重要",
+        "action": "缓慢拉远，露出全貌",
+        "takeaway": "这一段要让观众记住什么"
+      },
+      "narration": [
+        {
+          "text": "这里是第六段的讲解，请替换成真实内容。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#1B1B18",
+            "opacity": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "limits-7",
+      "durationSeconds": 6,
+      "eyebrow": "第 7 段",
+      "heading": "短 前三秒为什么重要：边界",
+      "emphasis": "边界",
+      "description": "这里写这一段的结论句（一句话说完）。",
+      "keyPoints": [],
+      "caveat": "占位内容，请替换为真实信息与来源。",
+      "sourceIds": [
+        "placeholder"
+      ],
+      "motion": "reveal",
+      "anchor": "overlay",
+      "direction": {
+        "role": "limits",
+        "subject": "短 前三秒为什么重要",
+        "action": "固定机位，几乎不动",
+        "takeaway": "这一段要让观众记住什么"
+      },
+      "narration": [
+        {
+          "text": "这里是第七段的讲解，请替换成真实内容。",
+          "evidence": {
+            "kind": "transition",
+            "sourceIds": []
+          }
+        }
+      ],
+      "visual": {
+        "type": "illustration",
+        "layers": [
+          {
+            "kind": "ground",
+            "y": 0.72,
+            "color": "#1B1B18",
+            "opacity": 0.9
+          }
+        ]
+      }
+    }
+  ]
+}

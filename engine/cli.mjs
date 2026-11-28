@@ -16,6 +16,14 @@ import {stylePromptCard, promptCatalog} from './promptcard.mjs';
 import {sampleProject, galleryHtml, artSvgFor} from './gallery.mjs';
 import {composeShot, remotionSnippet, MOVES, STYLE_IDS as MOTION_STYLES} from './motion_vocab.mjs';
 import {synthSfx, wavFromSamples, SFX_PRESETS} from './sfx.mjs';
+import {detectEnvironment, installBlender, environmentAdvice} from './setup_env.mjs';
+import {makeProject, parsePrompt} from './make.mjs';
+
+/** fps 参数做一次范围保护，避免用户传 0 或 999 */
+const pickFps = values => {
+  const n = Number(values.fps ?? 30);
+  return n >= 12 && n <= 60 ? n : 30;
+};
 import {styleCatalog, showStyle, validateRegistry, STYLE_IDS} from './styles.mjs';
 import {modeCatalog, planMode, validateModes, MODE_IDS} from './modes.mjs';
 import {validateGrammar, GRAMMAR_IDS, PRIMITIVE_IDS} from './grammar.mjs';
@@ -293,7 +301,7 @@ async function batch(manifest, options) {
 
 try {
   const {values, positionals} = parseArgs({allowPositionals: true, options: {
-    runtime: {type: 'string'}, model: {type: 'string'}, blender: {type: 'string'}, browser: {type: 'string'}, quality: {type: 'string'}, style: {type: 'string'}, output: {type: 'string'}, scene: {type: 'string'}, mute: {type: 'boolean'}, 'prepare-only': {type: 'boolean'}, 'stills-only': {type: 'boolean'}, 'dry-run': {type: 'boolean'}, 'axes': {type: 'string'}, 'duration': {type: 'string'}, 'limit': {type: 'string'}, 'tag': {type: 'string'}, 'search': {type: 'string'}, 'executor': {type: 'string'}, 'only': {type: 'string'}, 'bpm': {type: 'string'}, 'preset': {type: 'string'}, 'styles': {type: 'string'}, 'all': {type: 'boolean'}, 'move': {type: 'string'}, 'speed': {type: 'string'}, 'size': {type: 'string'}, 'transition': {type: 'string'}, 'list': {type: 'boolean'}, 'kind': {type: 'string'}, help: {type: 'boolean'},
+    runtime: {type: 'string'}, model: {type: 'string'}, blender: {type: 'string'}, browser: {type: 'string'}, quality: {type: 'string'}, style: {type: 'string'}, output: {type: 'string'}, scene: {type: 'string'}, mute: {type: 'boolean'}, 'prepare-only': {type: 'boolean'}, 'stills-only': {type: 'boolean'}, 'dry-run': {type: 'boolean'}, 'axes': {type: 'string'}, 'duration': {type: 'string'}, 'limit': {type: 'string'}, 'tag': {type: 'string'}, 'search': {type: 'string'}, 'executor': {type: 'string'}, 'only': {type: 'string'}, 'bpm': {type: 'string'}, 'preset': {type: 'string'}, 'styles': {type: 'string'}, 'all': {type: 'boolean'}, 'move': {type: 'string'}, 'speed': {type: 'string'}, 'size': {type: 'string'}, 'transition': {type: 'string'}, 'list': {type: 'boolean'}, 'kind': {type: 'string'}, 'install': {type: 'boolean'}, 'prompt': {type: 'string'}, 'blender-version': {type: 'string'}, help: {type: 'boolean'},
   }});
   const [command, second, third] = positionals;
   if (values['dry-run'] && !['batch', 'produce'].includes(command)) throw new Error('--dry-run 仅用于 batch 或 produce');
@@ -411,6 +419,46 @@ try {
     await saveJson(path.join(directory, 'generation-report.json'), result);
     emit(result);
     if (!result.ok || !verify.ok) process.exitCode = 1;
+  } else if (command === 'setup') {
+    // 一条命令装环境：默认只体检，--install 尝试自动安装
+    const report = await detectEnvironment({root});
+    if (values.install) {
+      if (!report.blender.ok) {
+        progress('安装 Blender 便携版…');
+        const installed = await installBlender({root, version: values['blender-version'] ?? '4.5.16', log: progress});
+        report.blender = {ok: true, path: installed.path, version: installed.version, note: null};
+      } else {
+        progress('Blender 已存在，跳过');
+      }
+    }
+    emit({
+      ok: report.node.ok,
+      report,
+      next: environmentAdvice(report),
+      ready: report.node.ok && report.blender.ok && report.speech.ok,
+    });
+  } else if (command === 'make') {
+    // 自然语言 → 项目骨架
+    const prompt = values.prompt ?? values._?.join(' ') ?? second;
+    if (!prompt) throw new Error('用法：node engine/cli.mjs make "做一条 40 秒的赛博朋克视频，讲清楚短视频前三秒为什么重要"');
+    const plan = parsePrompt(prompt);
+    const project = makeProject(prompt, {fps: pickFps(values)});
+    const outDir = path.resolve(values.output ?? path.join(root, 'examples', 'generated'));
+    await mkdir(outDir, {recursive: true});
+    const file = path.join(outDir, `${project.id}.json`);
+    await writeFile(file, `${JSON.stringify(project, null, 2)}\n`);
+    emit({
+      ok: true,
+      file,
+      plan,
+      scenes: project.scenes.length,
+      seconds: project.targetDurationSeconds,
+      next: [
+        `打开 ${file} 替换占位文案（heading / description / narration）`,
+        `node engine/cli.mjs validate ${file}`,
+        `node engine/cli.mjs render ${file} --stills-only --output output/preview`,
+      ],
+    });
   } else if (command === 'sfx') {
     // 程序化音效：whoosh / hit / riser / tick，写进 assets/sfx 供 mix 阶段叠加
     const kinds = values.kind ? [values.kind] : Object.keys(SFX_PRESETS);

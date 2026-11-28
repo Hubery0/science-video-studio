@@ -24,6 +24,7 @@
 
 ```sh
 npm install
+node engine/cli.mjs setup --install     # 装环境（自动下载 Blender 到 .tools/）
 
 # 环境自检（Blender、语音模型、字体、目录）
 node engine/cli.mjs doctor
@@ -38,6 +39,32 @@ node engine/cli.mjs render examples/pirates.json --stills-only --output output/s
 产出的 mp4 在 `output/demo/<时间戳>/`，同目录还有 `delivery.json`（时长、帧数、响度、检查项）。
 
 ---
+
+## 一条命令装环境
+
+```sh
+node engine/cli.mjs setup              # 体检：Node / Blender / 语音模型 / Python
+node engine/cli.mjs setup --install    # 自动下载缺失项（Blender 便携版）
+```
+
+Blender 会被解压到 `.tools/`，项目自动识别；装好后 `setup` 会报 `ready: true`。
+语音模型与 Python 依赖仍走各自流程，`setup` 会告诉你缺什么。
+
+## 用自然语言生成骨架
+
+```sh
+node engine/cli.mjs make "做一条 40 秒的赛博朋克视频，讲清楚短视频前三秒为什么重要"
+```
+
+它会解析出**时长 / 风格 / 叙事模式 / 主题**，并按模式的段落结构生成项目 JSON：
+
+```json
+{"plan": {"seconds": 40, "style": "cyberpunk", "mode": "deconstruct", "topic": "短视频前三秒为什么重要"},
+ "scenes": 7, "seconds": 42}
+```
+
+每个镜头自带**运镜描述**（冲击入画 / 缓慢推近 / 缓慢拉远…），文案是占位句。
+把占位文案换成真实内容，就能直接 `validate` + `render`。
 
 ## 九项能力
 

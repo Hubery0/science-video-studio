@@ -310,3 +310,25 @@ test('转场音效按镜头语义自动规划', () => {
     assert.ok(cue.gainDb < 0, '音效增益必须是负数，别盖过旁白');
   }
 });
+
+import {parsePrompt, makeProject} from '../engine/make.mjs';
+
+test('自然语言可解析成风格 / 模式 / 时长', () => {
+  const plan = parsePrompt('做一条 40 秒的赛博朋克视频，讲清楚短视频前三秒为什么重要');
+  assert.equal(plan.seconds, 40);
+  assert.equal(plan.style, 'cyberpunk');
+  assert.equal(plan.mode, 'deconstruct');
+  assert.match(plan.topic, /前三秒/);
+
+  const ink = parsePrompt('来一条 60 秒的水墨国风视频，讲古诗');
+  assert.equal(ink.style, 'ink-wash');
+  assert.equal(ink.seconds, 60);
+
+  const clamped = parsePrompt('做一个 5 秒的像素视频');
+  assert.equal(clamped.seconds, 12, '过短的时长应被抬到 12 秒');
+
+  const project = makeProject('做一条 30 秒的赛博视频，讲清楚原理');
+  assert.ok(project.scenes.length >= 4, '镜头数不能太少');
+  assert.equal(project.style.pack, 'cyberpunk');
+  assert.ok(project.scenes.every(scene => scene.direction.action.length > 0), '每个镜头都要有运镜描述');
+});

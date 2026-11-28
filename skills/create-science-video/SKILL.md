@@ -174,6 +174,8 @@ node engine/cli.mjs render examples/plate-demo.json --stills-only   # 素材叠�
 
 | 能力 | 入口 | 说明 |
 |---|---|---|
+| 环境一键安装 | `cli setup --install` | 体检 Node/Blender/语音模型，自动下载 Blender |
+| 自然语言生成骨架 | `cli make "…"` | 解析时长/风格/模式/主题，产出带运镜的项目 JSON |
 | 48 个风格包 + 4 种版式 | `node engine/cli.mjs styles` | editorial / vertical / poster / cinematic |
 | 风格卡库（9 张动态 SVG） | `gallery/index.html` | 卡片画面由渲染器真出，提示词同源 |
 | 运镜词库（18 条） | `motion/index.html` | 术语 + 参数 + 专业描述 + Remotion 片段 |
